@@ -109,7 +109,7 @@ export async function loadPyramid(fetchJson) {
   };
 }
 
-/** Indicadores provinciales para el mapa y el duelo. */
+/** Indicadores provinciales para el mapa y «Cara a cara». */
 export async function loadProvincial(fetchJson) {
   const [popA, popB, edad, enve, esp, paro] = await Promise.all([
     fetchJson(`DATOS_TABLA/${TABLES.popProv}?tv=356:15668&tv=18:451&date=19710101:20101231&tip=AM`, { timeoutMs: 60000 }),
