@@ -15,7 +15,12 @@
     "viz:map": "node scripts/build-map.mjs",
     "cruces:data": "node scripts/build-cruces.mjs",
     "calor:data": "node scripts/build-calor.mjs",
-    "carburantes:data": "node scripts/build-carburantes.mjs"
+    "carburantes:data": "node scripts/build-carburantes.mjs",
+    "v8:data": "node scripts/build-v8.mjs",
+    "gasto:data": "node scripts/build-v8.mjs gasto",
+    "turismo:data": "node scripts/build-v8.mjs turismo",
+    "vaciado:data": "node scripts/build-v8.mjs vaciado",
+    "test:v8": "node scripts/check-v8.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
