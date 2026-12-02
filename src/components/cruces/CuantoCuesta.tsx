@@ -12,8 +12,8 @@ export type CuantoData = {
   euribor: { v: number; label: string }; rentYear: number; rentaYear: number | null;
 };
 
-const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
-const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
 const eur = (v: number) => `${n0.format(v)} €`;
 const pct = (v: number) => `${n1.format(v * 100)} %`;
 const tone = (p: number) => (p < 0.25 ? "var(--ok)" : p < 0.3 ? "var(--warn)" : "var(--danger)");

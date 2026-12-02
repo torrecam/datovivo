@@ -6,8 +6,8 @@ import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
 type Region = { c: string; n: string; v: Record<string, number> };
 export type EuropaData = { regions: Region[]; eu: Record<string, number>; years: Record<string, string> };
 
-const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
-const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
 const IND = [
   { k: "pib", t: "PIB por habitante", u: " PPS", f: (v: number) => n0.format(v), better: 1, help: "En paridad de poder de compra (PPS): corrige las diferencias de precios entre países." },
   { k: "paro", t: "Tasa de paro", u: " %", f: (v: number) => n1.format(v), better: -1, help: "Población de 15 a 74 años (Encuesta de Población Activa armonizada)." },

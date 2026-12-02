@@ -13,8 +13,8 @@ export type HipotecaData = {
   euribor: Record<string, number>; ipc: Record<string, number>; ipcAlq: Record<string, number>;
   rentYear: number; lastEuribor: { k: string; v: number }; lastIpc: string;
 };
-const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
-const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
 const eur = (v: number) => `${n0.format(v)} €`;
 const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 const yearAvg = (o: Record<string, number>, y: number) => avg(Object.entries(o).filter(([k]) => k.startsWith(`${y}-`)).map(([, v]) => v));
