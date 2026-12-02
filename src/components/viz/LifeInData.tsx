@@ -14,6 +14,8 @@ const CCAA: Record<string, string> = {
 export type LifeProps = {
   ages: ProvAges; life: Pick<LifeBase, "ex" | "sv" | "mortYear" | "salaries" | "salYear" | "ipc" | "ipcAlq">;
   provinces: { code: string; name: string }[]; provCcaa: Record<string, string>;
+  /** Provincia fija (dentro de la ficha). */
+  lock?: string;
 };
 
 /** Percentil aproximado: interpolación lineal entre los percentiles publicados (P10, P25, P50, P75, P90); colas extrapoladas. */
@@ -24,16 +26,16 @@ function percentile(s: number, t: LifeBase["salaries"][string]) {
   return 99.5;
 }
 
-export function LifeInData({ ages, life, provinces, provCcaa }: LifeProps) {
+export function LifeInData({ ages, life, provinces, provCcaa, lock }: LifeProps) {
   const refYear = Number((ages.date ?? "2026").slice(0, 4));
   // los campos guardan el texto tal cual (se puede borrar y reescribir); el cálculo usa el último valor válido
   const [byTxt, setByTxt] = useState("1990");
   const [salTxt, setSalTxt] = useState("26000");
   const [sinceTxt, setSinceTxt] = useState("2010");
   const [sex, setSex] = useState<"H" | "M">("H");
-  const [prov, setProv] = useState("26");
+  const [prov, setProv] = useState(lock ?? "26");
   // solo la provincia puede venir en el enlace (desde la portada); el resto de datos nunca sale del navegador
-  useEffect(() => { const p = new URLSearchParams(window.location.search).get("p") ?? getPlace()?.p ?? null; if (p && provinces.some((x) => x.code === p)) setProv(p); }, [provinces]);
+  useEffect(() => { if (lock) return; const p = new URLSearchParams(window.location.search).get("p") ?? getPlace()?.p ?? null; if (p && provinces.some((x) => x.code === p)) setProv(p); }, [provinces, lock]);
   const months = useMemo(() => Object.keys(life.ipc).sort(), [life.ipc]);
   const firstY = Number(months[0].slice(0, 4)), lastM = months[months.length - 1];
   const num = (t: string, lo: number, hi: number, d: number) => { const v = Number(t.replace(/\./g, "").replace(",", ".")); return t.trim() !== "" && Number.isFinite(v) && v >= lo && v <= hi ? v : d; };
@@ -89,7 +91,7 @@ export function LifeInData({ ages, life, provinces, provCcaa }: LifeProps) {
             <button type="button" className="dv-chip py-2" aria-pressed={sex === "M"} onClick={() => setSex("M")}>Mujer</button>
           </div>
         </fieldset>
-        <ProvincePicker label="Provincia" options={provinces} value={prov} onChange={setProv} className="text-sm" />
+        {lock ? null : <ProvincePicker label="Provincia" options={provinces} value={prov} onChange={setProv} className="text-sm" />}
         <label className="text-sm text-muted">Sueldo bruto anual (€)
           <input className="dv-field mt-1" type="text" inputMode="numeric" value={salTxt} aria-describedby="sal-help" onChange={(e) => setSalTxt(e.target.value.replace(/[^\d.]/g, ""))} />
           <span id="sal-help" className="mt-1 block text-[12px] text-faint">Antes de impuestos, todo el año</span>

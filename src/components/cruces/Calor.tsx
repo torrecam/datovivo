@@ -7,14 +7,14 @@ import { HeatStripes } from "./Bars";
 import { getPlace } from "@/lib/place";
 
 type P = { cap: string; d35a: number; d35b: number; n20a: number; n20b: number; d40b: number; series: number[]; pop: number; pct65: number | null; pct80: number | null; pop80: number };
-export type CalorProps = { prov: Record<string, P>; first: number; last: number; names: Record<string, string>; geo: { w: number; h: number; canarias: number[]; paths: Record<string, string> } };
+export type CalorProps = { prov: Record<string, P>; first: number; last: number; names: Record<string, string>; geo: { w: number; h: number; canarias: number[]; paths: Record<string, string> }; init?: string };
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
 const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 const heat = (t: number) => { const st = [[254, 240, 138], [251, 191, 36], [249, 115, 22], [220, 38, 38], [153, 27, 27]]; const x = Math.max(0, Math.min(1, t)) * 4; const i = Math.min(3, Math.floor(x)); const f = x - i; return `rgb(${st[i].map((c, k) => Math.round(c + (st[i + 1][k] - c) * f)).join(",")})`; };
 
 export function Calor({ data }: { data: CalorProps }) {
-  const [sel, setSel] = useState("26");
+  const [sel, setSel] = useState(data.init && data.prov[data.init] ? data.init : "26");
   const [mounted, setMounted] = useState(false);
   useEffect(() => { const p = new URLSearchParams(window.location.search).get("p") ?? getPlace()?.p; if (p && data.prov[p]) setSel(p); setMounted(true); }, [data.prov]);
   useEffect(() => { if (mounted) syncUrl({ p: sel }); }, [sel, mounted]);

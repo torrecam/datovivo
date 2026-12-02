@@ -11,6 +11,8 @@ export type Row = [string, string, string, number, number | null, number | null,
 export type CuantoData = {
   munis: Row[]; provNames: Record<string, string>; tasado: Record<string, { v: number; q: string }>;
   euribor: { v: number; label: string }; rentYear: number; rentaYear: number | null;
+  /** Municipio fijo (dentro de la ficha): sin selector ni lectura de la URL. */
+  lock?: string;
 };
 
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -36,13 +38,13 @@ function Gauge({ p, label }: { p: number; label: string }) {
 export function CuantoCuesta({ data }: { data: CuantoData }) {
   const by = useMemo(() => Object.fromEntries(data.munis.map((m) => [m[0], m])), [data.munis]);
   const base: Supuestos = { ...SUPUESTOS_BASE, euribor: data.euribor.v };
-  const [code, setCode] = useState("26089");
+  const [code, setCode] = useState(data.lock ?? "26089");
   const [inc, setInc] = useState<number | null>(null);
   const [s, setS] = useState<Supuestos>(base);
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const m = q.get("m") ?? getPlace()?.m; if (m && /^\d{5}$/.test(m) && by[m]) setCode(m);
+    const m = data.lock ?? q.get("m") ?? getPlace()?.m; if (m && /^\d{5}$/.test(m) && by[m]) setCode(m);
     const i = Number(q.get("i")); if (q.has("i") && Number.isFinite(i) && i >= 300 && i <= 20000) setInc(Math.round(i));
     setS(supuestosDesdeUrl(q, base));
     setMounted(true);
@@ -50,8 +52,8 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
   useEffect(() => {
     if (!mounted) return;
     const d = (k: keyof Supuestos) => (s[k] === base[k] ? null : s[k]);
-    if (by[code]) setPlace({ m: code, n: by[code][1], p: by[code][2] });
-    syncUrl({ m: code, i: inc, ent: d("entrada"), pla: d("plazo"), dif: d("diferencial"), eur: d("euribor"), gas: d("gastos") });
+    if (by[code] && !data.lock) setPlace({ m: code, n: by[code][1], p: by[code][2] });
+    syncUrl({ m: data.lock ? null : code, i: inc, ent: d("entrada"), pla: d("plazo"), dif: d("diferencial"), eur: d("euribor"), gas: d("gastos") });
   }, [code, inc, s, mounted]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const m = by[code] ?? data.munis[0];
@@ -75,7 +77,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
   return (
     <div>
       <div className="card grid gap-4 p-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-end">
-        <ProvincePicker options={options} value={code} onChange={(c) => { setCode(c); setInc(null); }} label={`Tu municipio (${n0.format(data.munis.length)} con datos de alquiler y renta)`} size="lg" max={60} noun="municipio" accent="#6366f1" />
+        {data.lock ? <p className="font-display text-2xl font-bold">{name} <span className="text-base font-normal text-muted">· {provName}</span></p> : <ProvincePicker options={options} value={code} onChange={(c) => { setCode(c); setInc(null); }} label={`Tu municipio (${n0.format(data.munis.length)} con datos de alquiler y renta)`} size="lg" max={60} noun="municipio" accent="#6366f1" />}
         <div>
           <label htmlFor="cc-inc" className="mb-1 block text-sm text-muted">Ingresos netos del hogar al mes: <b className="text-text tabular-nums">{eur(I)}</b></label>
           <input id="cc-inc" type="range" min={600} max={8000} step={50} value={Math.round(I / 50) * 50} className="w-full accent-[#6366f1]"

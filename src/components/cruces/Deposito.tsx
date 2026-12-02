@@ -11,6 +11,8 @@ export type MuniFuel = { m: string; name: string; prov: string; provName: string
 export type DepositoData = {
   fecha: string; n: number; es: { g: Stat; s: Stat }; prov: Record<string, { g: Stat; s: Stat }>; hist: { g: number[]; s: number[] }; provHist: Record<string, { g: number[]; s: number[] }>;
   bin0: number; bin: number; names: Record<string, string>; rp: Record<string, number>; geo: { w: number; h: number; canarias: number[]; paths: Record<string, string> }; initial: MuniFuel;
+  /** Municipio fijo (dentro de la ficha): sin buscador. */
+  lock?: boolean;
 };
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
@@ -40,10 +42,10 @@ export function Deposito({ data }: { data: DepositoData }) {
     const q = new URLSearchParams(window.location.search);
     const f = q.get("c"); if (f === "s" || f === "g") setFuel(f);
     const l = Number(q.get("l")); if (q.has("l") && l >= 20 && l <= 100) setLiters(Math.round(l));
-    const m = q.get("m") ?? getPlace()?.m; if (m) load(m);
+    if (!data.lock) { const m = q.get("m") ?? getPlace()?.m; if (m) load(m); }
     setMounted(true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (mounted) syncUrl({ m: mf.m, c: fuel === "g" ? null : fuel, l: liters === 50 ? null : liters }); }, [mf.m, fuel, liters, mounted]);
+  useEffect(() => { if (mounted) syncUrl({ m: data.lock ? null : mf.m, c: fuel === "g" ? null : fuel, l: liters === 50 ? null : liters }); }, [mf.m, fuel, liters, mounted, data.lock]);
 
   const P = data.prov[mf.prov]?.[fuel]; const E = data.es[fuel]; const list = mf[fuel];
   const best = list.items[0];
@@ -60,7 +62,7 @@ export function Deposito({ data }: { data: DepositoData }) {
   return (
     <div>
       <div className="flex flex-wrap items-end gap-3">
-        <MuniSearch current={mf.name} label="Tu municipio" onPick={(it) => load(it.code)} />
+        {data.lock ? null : <MuniSearch current={mf.name} label="Tu municipio" onPick={(it) => load(it.code)} />}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Carburante">
           {(["g", "s"] as const).map((f) => <button key={f} type="button" className="dv-chip" aria-pressed={fuel === f} onClick={() => setFuel(f)}>⛽ {FUEL[f]}</button>)}
         </div>

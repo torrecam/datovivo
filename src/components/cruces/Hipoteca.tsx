@@ -13,6 +13,8 @@ export type HipotecaData = {
   tasado: Record<string, Record<string, number>>; // provincia → "AAAA-T" → €/m²
   euribor: Record<string, number>; ipc: Record<string, number>; ipcAlq: Record<string, number>;
   rentYear: number; lastEuribor: { k: string; v: number }; lastIpc: string;
+  /** Provincia fija (dentro de la ficha). */
+  lock?: string;
 };
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
@@ -22,13 +24,13 @@ const yearAvg = (o: Record<string, number>, y: number) => avg(Object.entries(o).
 
 export function Hipoteca({ data }: { data: HipotecaData }) {
   const base: Supuestos = { ...SUPUESTOS_BASE, euribor: data.lastEuribor.v };
-  const [p, setP] = useState("26");
+  const [p, setP] = useState(data.lock && data.prov[data.lock] && data.tasado[data.lock] ? data.lock : "26");
   const [m2Txt, setM2Txt] = useState<string | null>(null);
   const [s, setS] = useState<Supuestos>(base);
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const pp = q.get("p") ?? getPlace()?.p ?? null; if (pp && /^\d{2}$/.test(pp) && data.prov[pp] && data.tasado[pp]) setP(pp);
+    const pp = data.lock ?? q.get("p") ?? getPlace()?.p ?? null; if (pp && /^\d{2}$/.test(pp) && data.prov[pp] && data.tasado[pp]) setP(pp);
     const m = Number(q.get("m2")); if (q.has("m2") && m >= 20 && m <= 300) setM2Txt(String(Math.round(m)));
     setS(supuestosDesdeUrl(q, base)); setMounted(true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -40,7 +42,7 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
   useEffect(() => {
     if (!mounted) return;
     const d = (k: keyof Supuestos) => (s[k] === base[k] ? null : s[k]);
-    syncUrl({ p, m2: m2 === m2Def ? null : m2, ent: d("entrada"), pla: d("plazo"), dif: d("diferencial"), eur: d("euribor"), gas: d("gastos") });
+    syncUrl({ p: data.lock ? null : p, m2: m2 === m2Def ? null : m2, ent: d("entrada"), pla: d("plazo"), dif: d("diferencial"), eur: d("euribor"), gas: d("gastos") });
   }, [p, m2, s, mounted]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rows = useMemo(() => {
@@ -79,8 +81,8 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
   return (
     <div>
       <div className="card grid gap-4 p-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:items-end">
-        <ProvincePicker options={Object.entries(data.prov).filter(([c]) => data.tasado[c]).map(([code, x]) => ({ code, name: x.n }))} value={p}
-          onChange={(c) => { setP(c); setM2Txt(null); }} label="Tu provincia" size="lg" accent="#f59e0b" />
+        {data.lock ? <div><p className="text-sm text-muted">Precios de la provincia</p><p className="font-display text-2xl font-bold">{P.n}</p></div> : <ProvincePicker options={Object.entries(data.prov).filter(([c]) => data.tasado[c]).map(([code, x]) => ({ code, name: x.n }))} value={p}
+          onChange={(c) => { setP(c); setM2Txt(null); }} label="Tu provincia" size="lg" accent="#f59e0b" />}
         <div>
           <label htmlFor="hp-m2" className="mb-1 block text-sm text-muted">Superficie de la vivienda (m²)</label>
           <input id="hp-m2" type="text" inputMode="numeric" className="dv-field tabular-nums" value={m2Txt ?? String(m2Def)} aria-describedby="hp-m2-h" aria-invalid={m2Txt != null && m2 !== m2n ? true : undefined}

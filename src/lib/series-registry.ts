@@ -13,9 +13,9 @@ export type AlertableSeries = {
 };
 
 const KINDS = [
-  { key: "paro", field: "paro", label: "Tasa de paro (EPA)", unit: "%", table: TABLES.paroEpa, pub: PUBLICATIONS.epa, path: "/panel" },
-  { key: "ipc", field: "ipc", label: "IPC, variación anual", unit: "%", table: TABLES.ipcCcaa, pub: PUBLICATIONS.ipc, path: "/panel" },
-  { key: "poblacion", field: "poblacion", label: "Población residente", unit: "personas", table: TABLES.poblacion, pub: PUBLICATIONS.poblacion, path: "/panel" },
+  { key: "paro", field: "paro", label: "Tasa de paro (EPA)", unit: "%", table: TABLES.paroEpa, pub: PUBLICATIONS.epa, path: "/explorar/comunidades" },
+  { key: "ipc", field: "ipc", label: "IPC, variación anual", unit: "%", table: TABLES.ipcCcaa, pub: PUBLICATIONS.ipc, path: "/explorar/comunidades" },
+  { key: "poblacion", field: "poblacion", label: "Población residente", unit: "personas", table: TABLES.poblacion, pub: PUBLICATIONS.poblacion, path: "/explorar/comunidades" },
 ] as const;
 
 export const ALERTABLE: AlertableSeries[] = catalog.ccaa.flatMap((c) =>

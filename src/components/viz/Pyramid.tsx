@@ -247,7 +247,7 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
           </div>
         </div>
       ) : (
-        <p className="mt-4"><Link href="/piramide" className="font-semibold text-accent">Abrir la pirámide completa, con la proyección del INE hasta {projUntil ?? years[years.length - 1]} →</Link></p>
+        <p className="mt-4"><Link href="/explorar/piramide" className="font-semibold text-accent">Abrir la pirámide completa, con la proyección del INE hasta {projUntil ?? years[years.length - 1]} →</Link></p>
       )}
     </div>
   );

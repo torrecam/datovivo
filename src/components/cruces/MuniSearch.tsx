@@ -5,7 +5,8 @@ import { muniHref, setPlace } from "@/lib/place";
 
 export type Item = { code: string; name: string; prov: string };
 /** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
-export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void }) {
+/** `vista`: abre esa pestaña de la ficha (p. ej. «comprar»). */
+export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string }) {
   const id = useId(); const router = useRouter();
   const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
@@ -23,7 +24,7 @@ export function MuniSearch({ current, path = "/municipio", label = "Busca tu mun
   const pick = (it: Item) => {
     setOpen(false); setQ(it.name); setPlace({ m: it.code, n: it.name, p: it.code.slice(0, 2) });
     if (onPick) { onPick(it); return; }
-    router.push(path === "/municipio" ? muniHref(it.code, it.name) : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
+    router.push(path === "/municipio" ? `${muniHref(it.code, it.name)}${vista && /^[a-z]+$/.test(vista) ? `/${vista}` : ""}` : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
   };
   return (
     <div className="relative w-full max-w-xl">
