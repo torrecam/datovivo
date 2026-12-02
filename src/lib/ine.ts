@@ -70,14 +70,18 @@ export function periodOf(p: InePoint): { period: string; label: string; longLabe
   const t = per.match(/^T(\d)$/);
   if (t) return { period: `${p.Anyo}-T${t[1]}`, label: `${t[1]}T ${p.Anyo}`, longLabel: `${t[1]}.º trimestre de ${p.Anyo}` };
   if (per === "A") return { period: `${p.Anyo}`, label: `${p.Anyo}`, longLabel: `${p.Anyo}` };
-  // Población: "1 de enero de", "1 de julio de"... -> usamos la fecha
-  const d = new Date(p.Fecha);
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  return {
-    period: `${p.Anyo}-${mm}-01`,
-    label: `1 ${MONTHS[d.getMonth()]} ${p.Anyo}`,
-    longLabel: `1 de ${MONTHS_LONG[d.getMonth()]} de ${p.Anyo}`,
-  };
+  // Población: "1 de enero de", "1 de julio de"... El INE da medianoche en CET/CEST;
+  // no usar getMonth() del Date (en UTC adelanta un día atrás).
+  const pob = per.match(/^1 de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de$/);
+  if (pob) {
+    const i = MONTHS_LONG.indexOf(pob[1]);
+    const mm = String(i + 1).padStart(2, "0");
+    return { period: `${p.Anyo}-${mm}-01`, label: `1 ${MONTHS[i]} ${p.Anyo}`, longLabel: `1 de ${pob[1]} de ${p.Anyo}` };
+  }
+  const madrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit" }).format(new Date(p.Fecha));
+  const [y, mm2] = madrid.split("-");
+  const i2 = Number(mm2) - 1;
+  return { period: `${y}-${mm2}-01`, label: `1 ${MONTHS[i2]} ${y}`, longLabel: `1 de ${MONTHS_LONG[i2]} de ${y}` };
 }
 
 /** Normaliza: ordena por fecha ascendente y descarta periodos sin valor (p. ej. último periodo vacío). */
