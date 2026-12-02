@@ -1,0 +1,51 @@
+"use client";
+import { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+
+type Item = { code: string; name: string; prov: string };
+/** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
+export function MuniSearch({ current, path = "/radar", label = "Busca tu municipio" }: { current: string; path?: string; label?: string }) {
+  const id = useId(); const router = useRouter();
+  const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
+  const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
+  const ctrl = useRef<AbortController | null>(null);
+  useEffect(() => { setQ(current); }, [current]);
+  useEffect(() => {
+    if (!open || q.trim().length < 2 || q === current) { setItems([]); return; }
+    const t = setTimeout(async () => {
+      ctrl.current?.abort(); const c = new AbortController(); ctrl.current = c; setBusy(true);
+      try { const r = await fetch(`/api/municipios?q=${encodeURIComponent(q)}`, { signal: c.signal }); const j = await r.json(); setItems(j.items ?? []); setActive(0); }
+      catch { /* cancelada */ } finally { setBusy(false); }
+    }, 150);
+    return () => clearTimeout(t);
+  }, [q, open, current]);
+  const pick = (it: Item) => { setOpen(false); setQ(it.name); router.push(`${path}?m=${it.code}`, { scroll: false }); };
+  return (
+    <div className="relative max-w-xl">
+      <label htmlFor={`${id}-i`} className="mb-1 block text-sm text-muted">{label}</label>
+      <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list"
+        aria-activedescendant={open && items[active] ? `${id}-o-${items[active].code}` : undefined} autoComplete="off" spellCheck={false}
+        className="dv-field font-display text-lg font-bold sm:text-2xl" style={{ borderColor: "#14b8a6", boxShadow: "inset 4px 0 0 #14b8a6" }}
+        value={q} placeholder="Escribe al menos dos letras"
+        onFocus={(e) => { e.currentTarget.select(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(items.length - 1, a + 1)); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+          else if (e.key === "Enter" && items[active]) { e.preventDefault(); pick(items[active]); }
+          else if (e.key === "Escape") { setOpen(false); setQ(current); }
+        }} />
+      <span role="status" aria-live="polite" className="sr-only">{open && q !== current && q.length >= 2 ? (busy ? "Buscando…" : `${items.length} municipios encontrados`) : ""}</span>
+      {open && items.length ? (
+        <ul id={`${id}-l`} role="listbox" aria-label={label} className="absolute z-30 mt-1 max-h-80 w-full overflow-auto rounded-xl border border-border bg-surface p-1 shadow-xl">
+          {items.map((it, i) => (
+            <li key={it.code} id={`${id}-o-${it.code}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); pick(it); }} onMouseEnter={() => setActive(i)}
+              className={`cursor-pointer rounded-lg px-3 py-2 text-[15px] ${i === active ? "bg-surface-2" : ""}`}>
+              {it.name} <span className="text-[13px] text-muted">· {it.prov}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
