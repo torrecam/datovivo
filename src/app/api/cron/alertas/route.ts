@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { env } from "@/lib/env";
 import { runAlertsCron } from "@/lib/alerts";
+import { safeEqual } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -11,7 +12,7 @@ export const maxDuration = 60;
  */
 export async function GET(req: Request) {
   if (!env.cronSecret) return NextResponse.json({ ok: false, error: "CRON_SECRET no configurado" }, { status: 503 });
-  if (req.headers.get("authorization") !== `Bearer ${env.cronSecret}`) {
+  if (!safeEqual(req.headers.get("authorization") ?? "", `Bearer ${env.cronSecret}`)) {
     return NextResponse.json({ ok: false, error: "No autorizado" }, { status: 401 });
   }
   const url = new URL(req.url);

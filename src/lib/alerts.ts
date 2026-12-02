@@ -76,6 +76,8 @@ export async function subscribe(input: SubscribeInput) {
     .limit(20);
   const dup = (existing ?? []).length > 0 && input.kind === "nuevo_dato";
   if (dup) return { ok: true as const };
+  // Tope de alertas por email (evita abuso y crecimiento ilimitado de la tabla)
+  if ((existing ?? []).length >= 20) return { ok: true as const };
 
   const { error } = await sb.from("alerts").insert(row);
   if (error && !/duplicate key/i.test(error.message)) {

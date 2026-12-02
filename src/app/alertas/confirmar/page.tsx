@@ -11,16 +11,16 @@ async function confirmAction(fd: FormData) {
   const token = String(fd.get("token") ?? "");
   if (!isToken(token)) redirect("/alertas/confirmar?estado=invalido");
   const r = await confirmAlert(token);
-  redirect(r.ok ? `/alertas/confirmar?estado=ok&d=${encodeURIComponent(r.description)}` : `/alertas/confirmar?estado=${r.reason === "disabled" ? "off" : "invalido"}`);
+  redirect(r.ok ? "/alertas/confirmar?estado=ok" : `/alertas/confirmar?estado=${r.reason === "disabled" ? "off" : "invalido"}`);
 }
 
-export default async function ConfirmarPage({ searchParams }: { searchParams: Promise<{ token?: string; estado?: string; d?: string }> }) {
-  const { token, estado, d } = await searchParams;
+export default async function ConfirmarPage({ searchParams }: { searchParams: Promise<{ token?: string; estado?: string }> }) {
+  const { token, estado } = await searchParams;
   return (
     <div className="mx-auto max-w-xl card p-6">
       <h1 className="text-2xl font-bold">Confirmar alerta</h1>
       {estado === "ok" ? (
-        <p className="mt-3" role="status">✅ Alerta activada. Te avisaremos {d}. Cada email incluye un enlace para darte de baja.</p>
+        <p className="mt-3" role="status">✅ Alerta activada. Cada email incluye un enlace para darte de baja.</p>
       ) : estado === "invalido" ? (
         <p className="mt-3" role="alert">El enlace no es válido o ya se usó. Si han pasado más de 7 días, crea la alerta de nuevo.</p>
       ) : estado === "off" ? (
