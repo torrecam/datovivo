@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { searchMunicipios } from "@/lib/cruces/municipios";
 import { clientIp, rateLimit } from "@/lib/security";
 
-/** Buscador de municipios para el radar: solo lectura sobre la lista local (sin peticiones a terceros). */
+/** Buscador de municipios: solo lectura sobre la lista local (sin peticiones a terceros). */
 export async function GET(req: Request) {
   if (!rateLimit(`muni:ip:${clientIp(req)}`, 120, 60_000)) {
     return NextResponse.json({ items: [], error: "Demasiadas solicitudes." }, { status: 429, headers: { "Cache-Control": "no-store" } });
