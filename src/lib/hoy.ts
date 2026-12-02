@@ -5,6 +5,7 @@ import { getCalor } from "@/lib/cruces/calor";
 import { getPanelData } from "@/lib/data/panel";
 import { provinciaNames } from "@/lib/catalog";
 import { muniHref } from "@/lib/place";
+import { fiesta, getGasto } from "@/lib/cruces/v8-data";
 
 /** «Hoy en los datos»: tarjetas de la portada calculadas en el servidor con los últimos datos (nada fijo a mano). */
 export type HoyCard = {
@@ -58,7 +59,20 @@ export async function getHoy(): Promise<HoyCard[]> {
   if (eff.length) out.push({ id: "alq", topic: "Vivienda", color: "#6366f1", title: "Lo que se lleva el alquiler", value: n1.format(med(eff) * 100), unit: "% del ingreso",
     caption: big ? `Mediana de ${n0.format(eff.length)} municipios. Entre los de 50.000 hab. o más, el máximo: ${big.m[1]} (${n1.format(big.e * 100)} %).` : `Mediana de ${n0.format(eff.length)} municipios.`,
     href: big ? muniHref(big.m[0], big.m[1]) + "/vivienda" : "/municipio?v=alquilar", source: `MIVAU ${V.rentYear} · INE ${V.rentaYear ?? ""}` });
-  // 6 · Población (INE)
+  // 6 · Calendario del gasto (INE, CDMGE): el día del año en que más se vende
+  try {
+    const g = await getGasto("28");
+    const years = [...new Set(g.days.map((d) => d[0].slice(0, 4)))].filter((y) => g.days.filter((d) => d[0].startsWith(y) && d[1] != null).length >= 360);
+    const y = years.at(-1);
+    if (y) {
+      const ds = g.days.filter((d) => d[0].startsWith(y) && d[1] != null && !d[2]); const top = [...ds].sort((a, b) => b[1]! - a[1]!)[0];
+      const [, mm, dd] = top[0].split("-").map(Number);
+      out.push({ id: "gasto", topic: "Precios", color: "#f59e0b", title: `El día que más se compró en ${y}`, value: `×${n1.format(top[1]! / 100)}`, unit: "un día medio",
+        caption: `${fiesta(top[0]) ?? "Día"} (${dd}/${mm}): ventas del comercio minorista de grandes empresas frente al día medio del año.`,
+        viz: { kind: "bars", v: ds.filter((d) => d[0] >= `${y}-11-01`).map((d) => d[1]!) }, href: "/municipio?v=gasto", source: "INE · CDMGE (experimental)" });
+    }
+  } catch (e) { console.error(e); }
+  // 7 · Población (INE)
   if (panel) {
     const pb = panel.poblacion; const ch = (pb.latest.value / pb.first.value - 1) * 100;
     out.push({ id: "pob", topic: "Población", color: "#f43f5e", title: "Vivimos en España", value: n0.format(pb.latest.value), unit: "personas",

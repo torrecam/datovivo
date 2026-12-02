@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProvincial, getPyramid } from "@/lib/viz/data";
 import { getCalor } from "@/lib/cruces/calor";
+import { turismoSnap } from "@/lib/cruces/v8-data";
 import { getPanelData } from "@/lib/data/panel";
 import { EXPLORAR } from "@/lib/site";
 import { fixName } from "@/components/viz/indicators";
@@ -10,7 +11,7 @@ import { Spark } from "@/components/Spark";
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: "Explorar España: mapa provincial, pirámide, calor y comunidades",
+  title: "Explorar España: mapa provincial, pirámide, calor, turismo y comunidades",
   description: "España de un vistazo con datos oficiales: medio siglo provincia a provincia, la pirámide de 1971 a 2076, los días de calor y el panel de cada comunidad.",
   alternates: { canonical: "/explorar" },
 };
@@ -30,10 +31,13 @@ export default async function ExplorarPage() {
   const iObs = pyr.years.indexOf(pyr.obsLast), iEnd = pyr.years.length - 1;
   const avg = (k: "d35a" | "d35b") => Object.values(K.prov).reduce((s, x) => s + x[k], 0) / Object.keys(K.prov).length;
   const mean = Object.keys(K.prov).length ? K.prov[Object.keys(K.prov)[0]].series.map((_, i) => Object.values(K.prov).reduce((s, x) => s + (x.series[i] ?? 0), 0) / Object.keys(K.prov).length) : [];
+  const TS = turismoSnap(); const tL = TS.periods.length - 1;
+  const vtSum = (i: number) => Object.values(TS.munis).reduce((s, r) => s + (r[1][i] ?? 0), 0);
   const facts: Record<string, { big: string; unit: string; cap: string; viz?: { v: number[]; kind: "line" | "bars" } }> = {
     "/explorar/mapa": grow[0] ? { big: `+${n0.format(grow[0].g!)}`, unit: "%", cap: `${fixName(grow[0].p.name)}, la provincia que más ha crecido (${L[0]}–${L[L.length - 1]})`, viz: { v: (pv["00"] ?? []).filter((x): x is number => x != null), kind: "line" } } : { big: "52", unit: "provincias", cap: "" },
     "/explorar/piramide": { big: n1.format(share65(iObs)), unit: "% con 65+", cap: `en ${pyr.obsLast}; en ${pyr.years[iEnd]}, ${n1.format(share65(iEnd))} % según el INE`, viz: { v: pyr.years.map((_, i) => share65(i)), kind: "line" } },
     "/explorar/calor": { big: n1.format(avg("d35b")), unit: "días ≥35 °C", cap: `al año en una capital media; eran ${n1.format(avg("d35a"))} en 1961-1990`, viz: { v: mean, kind: "bars" } },
+    "/explorar/turismo": { big: n0.format(vtSum(tL)), unit: "viviendas turísticas", cap: `en España (${TS.periods[tL].slice(5)}/${TS.periods[tL].slice(0, 4)}, INE experimental)`, viz: { v: TS.periods.map((_, i) => vtSum(i)), kind: "bars" } },
     "/explorar/comunidades": panel ? { big: n2.format(panel.paro.latest.value), unit: "% de paro", cap: `en España (EPA, ${panel.paro.latest.label}); IPC ${n1.format(panel.ipc.latest.value)} % (${panel.ipc.latest.label})`, viz: { v: panel.paro.rows.map((r) => r.spain).filter((x): x is number => x != null), kind: "line" } } : { big: "19", unit: "comunidades y ciudades", cap: "" },
   };
   return (

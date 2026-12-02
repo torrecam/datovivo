@@ -10,10 +10,10 @@ export default function Metodologia() {
       <h2>Cómo está organizada la web</h2>
       <p>
         Todo parte de la <strong>ficha de tu municipio</strong> (<code>/municipio/código-nombre</code>), con siete pestañas, cada una en su propia pantalla:
-        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión), Precios (Depósito · Mi inflación), Trabajo, Población (Pirámide · Tu quinta), Clima y Comparar.
+        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión · Turismo), Precios (Depósito · Mi inflación · Calendario), Trabajo, Población (Pirámide · Tu quinta · Vaciado), Clima y Comparar.
         Cada pestaña y subpestaña tiene su dirección (<code>/municipio/código-nombre/vivienda/comprar</code>…) y solo carga lo que necesita.
         Las direcciones de la versión anterior (<code>/municipio/código-nombre/comprar</code>…) redirigen (301) a la nueva. Lo que no depende de un municipio está en <strong>Explorar España</strong>
-        (mapa provincial, pirámide, calor y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
+        (mapa provincial, pirámide, calor, huella del turismo y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
         Las direcciones antiguas (<code>/cuanto-cuesta</code>, <code>/hipoteca</code>, <code>/alquiler</code>, <code>/deposito</code>, <code>/inflacion</code>, <code>/tu-vida</code>,
         <code>/panel</code>, <code>/piramide</code>, <code>/calor</code>, <code>/mapa</code>, <code>/cara-a-cara</code>, <code>/europa</code>, <code>/duelo</code> y <code>/radar</code>)
         redirigen de forma permanente (301) a su nuevo sitio conservando los parámetros.
@@ -23,6 +23,7 @@ export default function Metodologia() {
         Las tarjetas de la portada se calculan en el servidor con el último dato disponible y se renuevan cada 30 minutos: mediana nacional del gasóleo A (MITECO) multiplicada por 50 litros y las provincias con la mediana más baja y más alta;
         tasa de paro de la EPA y su cambio frente al mismo trimestre del año anterior; IPC general y su cambio frente al mes anterior; capital con más días de 35 °C (ERA5) y la media de las 52 capitales;
         mediana del esfuerzo del alquiler (alquiler mediano de SERPAVI ÷ renta neta media por hogar del ADRH / 12) entre los municipios con ambos datos y el máximo entre los de 50.000 habitantes o más;
+        el día del último año completo con más ventas del comercio minorista de grandes empresas (CDMGE, ver «Calendario del gasto»);
         y población residente de España (Estadística Continua de Población).
       </p>
       <h2>Mi inflación personal <small>(ficha · Precios)</small></h2>
@@ -115,6 +116,34 @@ export default function Metodologia() {
         La población por edad es la de la Estadística Continua de Población del INE a 1 de enero. «Doble riesgo» = provincia por encima de la mediana en porcentaje de 65 años o más y en días ganados.
         Es una instantánea anual que se regenera con <code>npm run calor:data</code>. Contiene información modificada del Copernicus Climate Change Service; ni la Comisión Europea ni el ECMWF responden de su uso.
       </p>
+      <h2>Calendario del gasto <small>(ficha · Precios · Calendario)</small></h2>
+      <p>
+        <strong>Sustitución declarada.</strong> El INE no publica el gasto con tarjeta por provincia ni por semana o día: su estadística experimental de pagos con tarjeta solo cubre a visitantes extranjeros, por comunidad y trimestre.
+        La serie provincial mensual de pagos con tarjeta que difunde Dataestur (SEGITTUR) procede de un proveedor privado y su{" "}
+        <a href="https://www.dataestur.es/aviso-legal/">aviso legal</a> prohíbe la reproducción sin autorización expresa, así que no se usa.
+        En su lugar: (1) la estadística experimental del INE <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=37808">Comercio diario al por menor de grandes empresas</a> (tabla 37808, nacional y diaria desde 2019),
+        que da el porcentaje acumulado de las ventas del mes a cada día; la diferencia entre días consecutivos es la cuota de cada día, que se multiplica por el nivel del mes
+        (Índice de Comercio al por Menor nacional, cifra de negocio a precios corrientes sin estaciones de servicio, serie original) y se expresa frente al día medio de su año (=100).
+        El último día de cada mes cierra el acumulado al 100 % e incluye ajustes del mes (un salto de unas tres veces un día normal): se sustituye por la media de ese mismo día de la semana en el mes y no entra en el podio.
+        (2) El <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=74015">ICM por comunidades autónomas</a> (tabla 74015), mes a mes frente a la media de su año, para la comunidad del municipio.
+        Ninguna de las dos es un dato municipal ni provincial (salvo en las comunidades uniprovinciales, como La Rioja, donde comunidad y provincia coinciden).
+      </p>
+      <h2>Huella del turismo <small>(ficha · Vivienda · Turismo y Explorar España)</small></h2>
+      <p>
+        Viviendas turísticas por municipio y su porcentaje sobre el total de viviendas: estadística experimental del INE <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=39363">Medición del número de viviendas turísticas en España</a>
+        (tablas 39363 y 39366, semestral desde agosto de 2020), elaborada con los anuncios de grandes plataformas. Alquiler: mediana de vivienda colectiva de SERPAVI (MIVAU, 2011–último año).
+        La nube compara la variación de viviendas turísticas de agosto de 2020 a agosto de 2024 con la del alquiler de 2020 a 2024 en los municipios con al menos 10 viviendas turísticas en ambas fechas;
+        «¿Suben juntos?» es la correlación de rangos de Spearman en los que tienen 50 o más. El INE publica también el dato por distritos, pero solo como fichero descargable: aquí se usa el municipio.
+      </p>
+      <h2>Termómetro del vaciado <small>(ficha · Población · Vaciado)</small></h2>
+      <p>
+        Población de cada municipio año a año desde 1996 según las <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">cifras oficiales de la revisión del padrón</a> (tabla 29005; 1997 no existe porque no hubo revisión).
+        Los 100 puntos representan la población máxima de la serie; cada punto apagado es un 1 % de ese máximo que ya no está.
+        <strong> Sustitución declarada:</strong> no existe un histórico abierto, municipio a municipio y con licencia de reutilización, de aperturas y cierres de farmacias, colegios o gasolineras.
+        Se usa lo que sí existe: las empresas activas por municipio y sección de actividad del <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=4721">Directorio Central de Empresas</a> (DIRCE, tabla 4721, desde 2012:
+        total, «comercio, transporte y hostelería» —secciones G a I— y «educación y sanidad» —P y Q—) por cada 1.000 habitantes del mismo año, y el número de gasolineras que publican precio hoy en el MITECO.
+        El DIRCE cuenta empresas con sede en el municipio, no establecimientos; en municipios pequeños el INE omite secciones por secreto estadístico.
+      </p>
       <h2>Tu región en Europa <small>(Comparar)</small></h2>
       <p>
         Cinco indicadores regionales NUTS 2 de Eurostat (nama_10r_2gdp, lfst_r_lfu3rt, demo_r_pjanind2, demo_r_mlifexp y edat_lfse_04), último año disponible de cada uno,
@@ -128,7 +157,7 @@ export default function Metodologia() {
       </p>
       <h2>Caché y actualización</h2>
       <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, cara a cara y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
-      <p>Los precios de carburantes (MITECO) se consultan desde el servidor cada 30 minutos. El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. El navegador nunca contacta con servidores de terceros.</p>
+      <p>Los precios de carburantes (MITECO) se consultan desde el servidor cada 30 minutos. El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. Los cruces del calendario del gasto, la huella del turismo y el termómetro del vaciado piden sus series a la API del INE desde el servidor con revalidación diaria (24 horas) y, si falla, usan la copia del código que regenera <code>npm run v8:data</code> (el ranking y la nube nacional del turismo y el desglose sectorial del DIRCE salen siempre de esa copia). El navegador nunca contacta con servidores de terceros.</p>
     </Prose>
   );
 }
