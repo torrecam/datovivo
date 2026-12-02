@@ -17,7 +17,16 @@ import { CrossSource } from "@/components/cruces/CrossSource";
 import { CompareLineChart } from "@/components/charts";
 import { DataTable } from "@/components/DataTable";
 import { ShareButton } from "@/components/viz/ShareButton";
-import { NextSteps } from "@/components/NextSteps";
+import { BLOCKS, isVista, VISTAS, type Block } from "@/lib/site";
+import { PROV_CCAA } from "@/lib/viz/data";
+import { FichaRail } from "@/components/cruces/FichaRail";
+import { CuantoCuestaView } from "@/components/views/CuantoCuestaView";
+import { HipotecaView } from "@/components/views/HipotecaView";
+import { AlquilerView } from "@/components/views/AlquilerView";
+import { DepositoView } from "@/components/views/DepositoView";
+import { InflacionView } from "@/components/views/InflacionView";
+import { PiramideView } from "@/components/views/PiramideView";
+import { TuVidaView } from "@/components/views/TuVidaView";
 
 export const revalidate = 1800;
 export const dynamicParams = true;
@@ -29,27 +38,41 @@ const n2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFra
 const n3 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: "always" });
 const cnt = (v: number | null | undefined) => (v == null ? "—" : v < 0 ? "<5" : n0.format(v));
 const ok = (v: number | null | undefined): v is number => v != null && v >= 0;
-const C = { sitio: "#14b8a6", casa: "#6366f1", bolsillo: "#f59e0b", gente: "#f43f5e", comparar: "#3b82f6" };
+const B = Object.fromEntries(BLOCKS.map((b) => [b.id, b])) as Record<string, Block>;
+const C = { sitio: "#14b8a6", casa: B.vivienda.color, bolsillo: B.precios.color, trabajo: B.trabajo.color, gente: B.poblacion.color, clima: B.clima.color, comparar: B.comparar.color };
 
 function parse(slug: string) {
   const code = validMuni(/^(\d{5})(?:-|$)/.exec(slug)?.[1], getRadar().munis);
   return code ? { code, name: getRadar().munis[code][0] } : null;
 }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = parse((await params).slug); if (!p) return { title: "Municipio no encontrado" };
+type Params = Promise<{ slug: string; vista?: string[] }>;
+const vistaOf = (v?: string[]) => (v == null ? null : v.length === 1 && isVista(v[0]) ? v[0] : undefined);
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug, vista } = await params;
+  const p = parse(slug); const v = vistaOf(vista); if (!p || v === undefined) return { title: "Municipio no encontrado" };
   const prov = provinciaNames[p.code.slice(0, 2)] ?? "";
+  const tab = v ? VISTAS.find((x) => x.v === v) : null;
+  const base = muniHref(p.code, p.name);
+  if (tab) return {
+    title: `${p.name}: ${tab.label.toLowerCase()} · ${BLOCKS.find((b) => b.id === tab.block)?.title}`,
+    description: `${tab.label} en ${p.name} (${prov}) con datos oficiales, dentro de su ficha completa.`,
+    alternates: { canonical: `${base}/${v}` },
+  };
   return {
-    title: `${p.name} en datos: alquiler, paro, renta, carburantes y calor`,
+    title: `${p.name} en datos: vivienda, precios, trabajo, población y clima`,
     description: `Ficha de ${p.name} (${prov}) con datos oficiales: alquiler e hipoteca frente a la renta, paro registrado, gasolina de hoy, días de calor, población mayor y su municipio gemelo.`,
-    alternates: { canonical: muniHref(p.code, p.name) },
-    openGraph: { title: `${p.name} en datos · DatoVivo`, description: `Casa, bolsillo, trabajo, gente y clima de ${p.name}, en una pantalla.` },
+    alternates: { canonical: base },
+    openGraph: { title: `${p.name} en datos · DatoVivo`, description: `Vivienda, precios, trabajo, población y clima de ${p.name}, en una ficha.` },
   };
 }
 
-export default async function FichaPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const p = parse(slug); if (!p) notFound();
-  const canon = `${p.code}-${slugify(p.name)}`; if (slug !== canon) permanentRedirect(`/municipio/${canon}`);
+export default async function FichaPage({ params }: { params: Params }) {
+  const { slug, vista } = await params;
+  const p = parse(slug); const v = vistaOf(vista); if (!p || v === undefined) notFound();
+  // «/municipio/26089» (solo código, destino de las redirecciones antiguas) se sirve tal cual con su canónica; un nombre equivocado se corrige.
+  const canon = `${p.code}-${slugify(p.name)}`; if (slug !== canon && slug !== p.code) permanentRedirect(`/municipio/${canon}${v ? `/${v}` : ""}`);
+  const base = `/municipio/${canon}`;
   const { code, name } = p;
   const [eur, tas, eu, carb] = await Promise.all([getEuribor(), getTasado(), getEuropa(), getCarburantes()]);
   const R = getRadar(), V = getVivienda(), K = getCalor(), F = summarize(carb);
@@ -72,55 +95,75 @@ export default async function FichaPage({ params }: { params: Promise<{ slug: st
   const rentHist = histYears.map((y) => hist![y]);
   const yoy = ok(last) && ok(prevY) && prevY > 0 ? (last / prevY - 1) * 100 : null;
 
-  const tabs = [["resumen", "Resumen"], ["casa", "🏠 Casa"], ["bolsillo", "💶 Bolsillo"], ["trabajo", "💼 Trabajo"], ["gente", "👥 Gente"], ["clima", "🌡️ Clima"], ["comparar", "🌍 Comparar"]];
-  const H2 = ({ id, icon, children, color }: { id: string; icon: string; children: React.ReactNode; color: string }) => (
-    <h2 id={`${id}-t`} className="font-display flex items-center gap-2 text-2xl font-bold tracking-tight"><i aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: color }} /><span aria-hidden="true">{icon}</span>{children}</h2>
+  const active = v ? VISTAS.find((x) => x.v === v)!.block : null;
+  const sect = "scroll-mt-32 lg:scroll-mt-20";
+  const Head = ({ b, lead }: { b: Block; lead?: string }) => (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div>
+        <h2 id={`${b.id}-t`} className="font-display flex items-center gap-2 text-2xl font-bold tracking-tight"><i aria-hidden="true" className="h-3 w-3 rounded" style={{ background: b.color }} /><span aria-hidden="true">{b.icon}</span>{b.title}</h2>
+        {lead ? <p className="mt-0.5 text-[14.5px] text-muted">{lead}</p> : null}
+      </div>
+      {b.tabs ? (
+        <nav aria-label={`${b.title}: vistas`} className="dv-seg">
+          <Link href={`${base}#${b.id}`} scroll={false} aria-current={active !== b.id ? "page" : undefined}>Resumen</Link>
+          {b.tabs.map((t) => <Link key={t.v} href={`${base}/${t.v}#${b.id}`} scroll={false} aria-current={v === t.v ? "page" : undefined}>{t.label}</Link>)}
+        </nav>
+      ) : null}
+    </div>
   );
-  const sect = "mt-8 scroll-mt-32";
+  const Close = ({ b }: { b: Block }) => <p className="mt-3 text-sm font-semibold"><Link href={`${base}#${b.id}`} scroll={false} className="text-accent">← Volver al resumen de {b.title.toLowerCase()}</Link></p>;
 
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <RememberPlace m={code} n={name} />
-      <header>
+      <header id="resumen-h">
         <nav aria-label="Estás en" className="dv-eyebrow flex flex-wrap items-center gap-2">
           <Link href="/" className="text-accent no-underline hover:underline">Inicio</Link><span aria-hidden="true">/</span>
-          <span className="inline-flex items-center gap-1.5 text-muted"><i aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: C.sitio }} />Mi sitio</span>
+          <span className="inline-flex items-center gap-1.5 text-muted"><i aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: C.sitio }} />Ficha · {provName}</span>
         </nav>
-        <div className="mt-2 flex flex-wrap items-end gap-x-5 gap-y-1">
-          <h1 className="dv-display text-4xl sm:text-6xl">{name} <span className="dv-grad">en datos</span></h1>
-          <p className="pb-1 text-muted">📍 {provName} · 👥 {pop ? `${n0.format(pop)} hab. (${R.pobYear})` : "sin dato de padrón"}</p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+          <div>
+            <h1 className="dv-display text-4xl sm:text-6xl">{name}</h1>
+            <p className="mt-1 text-muted">📍 {provName} · 👥 {pop ? `${n0.format(pop)} hab. (${R.pobYear})` : "sin dato de padrón"}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <ShareButton title={`${name} en datos · DatoVivo`} label="Compartir" className="dv-chip" />
+            <Link href="/alertas" className="dv-chip no-underline">🔔 Avísame</Link>
+          </div>
         </div>
-        <p className="dv-one mt-2">Todo lo que sabemos de tu municipio, en una pantalla. Toca una cifra para ir al detalle.</p>
-        <div className="mt-4 flex flex-wrap items-end gap-3"><MuniSearch current={name} path="/municipio" label="Cambiar de municipio" /><ShareButton title={`${name} en datos · DatoVivo`} label="Compartir" className="dv-chip" /></div>
+        <div className="mt-4 max-w-md"><MuniSearch current={name} path="/municipio" vista={v ?? undefined} label="Cambiar de municipio" /></div>
       </header>
 
-      <nav aria-label="Secciones de la ficha" className="dv-tabs sticky top-14 z-30 -mx-4 mt-5 bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] px-4 py-2 backdrop-blur">
-        {tabs.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}
-      </nav>
+      <div className="mt-5 lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-8">
+        <FichaRail items={BLOCKS.map(({ id, title, icon, color }) => ({ id, title, icon, color }))} initial={active} />
+        <div className="min-w-0 space-y-8 pt-3 lg:pt-0">
 
-      <section id="resumen" aria-label="Resumen" className="mt-3 grid scroll-mt-32 grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi color={C.casa} icon="🏠" label="Alquiler mediano" value={viv ? n0.format(viv[3]) : "—"} unit={viv ? "€/mes" : undefined} href="#casa"
+      <section id="resumen" aria-label="Resumen" className={`grid grid-cols-2 gap-3 lg:grid-cols-4 ${sect}`}>
+        <Kpi color={C.casa} icon="🏠" label="Alquiler mediano" value={viv ? n0.format(viv[3]) : "—"} unit={viv ? "€/mes" : undefined} href="#vivienda"
           delta={viv ? vs(viv[3], esRent, "la mediana") : null} hint={viv && inc ? `${n1.format((viv[3] / inc) * 100)} % de lo que ingresa un hogar` : "SERPAVI no publica dato aquí"} />
-        <Kpi color={C.casa} icon="🔑" label="Hipoteca nueva" value={q ? n0.format(q) : "—"} unit={q ? "€/mes" : undefined} href="#casa"
+        <Kpi color={C.casa} icon="🔑" label="Hipoteca nueva" value={q ? n0.format(q) : "—"} unit={q ? "€/mes" : undefined} href="#vivienda"
           hint={q && inc && price ? `${n1.format((q / inc) * 100)} % de los ingresos · ${n0.format(viv![6]!)} m²` : "Sin valor tasado o superficie"} />
-        <Kpi color={C.bolsillo} icon="💶" label="Renta neta por hogar" value={viv ? n0.format(viv[8]) : "—"} unit={viv ? "€/año" : undefined} href="#bolsillo"
-          delta={viv ? vs(viv[8], esRenta, "la mediana", { lowerIsBetter: false }) : null} />
-        <Kpi color={C.bolsillo} icon="⛽" label={`50 L de gasóleo${fuel.scope === "prov" ? " (provincia)" : ""}`} value={fuel.items[0] ? n2.format(fuel.items[0].v * 50) : "—"} unit="€" href="#bolsillo"
+        <Kpi color={C.bolsillo} icon="⛽" label={`50 L de gasóleo${fuel.scope === "prov" ? " (provincia)" : ""}`} value={fuel.items[0] ? n2.format(fuel.items[0].v * 50) : "—"} unit="€" href="#precios"
           delta={fuel.items[0] ? vs(fuel.items[0].v, F.es.g.med, "España") : null} hint={fuel.items[0] ? `en la más barata: ${fuel.items[0].r}` : undefined} />
-        <Kpi color={C.sitio} icon="💼" label={`Paro registrado · ${monthShort(R.months[L])}`} value={cnt(last)} href="#trabajo"
+        <Kpi color={C.bolsillo} icon="💶" label="Renta neta por hogar" value={viv ? n0.format(viv[8]) : "—"} unit={viv ? "€/año" : undefined} href="#precios"
+          delta={viv ? vs(viv[8], esRenta, "la mediana", { lowerIsBetter: false }) : null} />
+        <Kpi color={C.trabajo} icon="💼" label={`Paro registrado · ${monthShort(R.months[L])}`} value={cnt(last)} href="#trabajo"
           delta={yoy != null ? { text: `${n1.format(Math.abs(yoy))} % en un año`, dir: yoy > 0 ? "up" : yoy < 0 ? "down" : "eq", good: yoy === 0 ? null : yoy < 0 } : null}
           hint={per100 != null ? `${n2.format(per100)} por 100 hab. · España ${n2.format(esPer100)}` : undefined} />
-        <Kpi color={C.gente} icon="👵" label={`65 años o más · ${provName}`} value={k?.pct65 != null ? n1.format(k.pct65) : "—"} unit="%" href="#gente"
+        <Kpi color={C.gente} icon="👵" label={`65 años o más · ${provName}`} value={k?.pct65 != null ? n1.format(k.pct65) : "—"} unit="%" href="#poblacion"
           hint={k?.pct80 != null ? `${n1.format(k.pct80)} % tiene 80 o más` : undefined} />
-        <Kpi color={C.gente} icon="🌡️" label={`Días de 35 °C al año · ${k?.cap ?? ""}`} value={k ? n1.format(k.d35b) : "—"} href="#clima"
+        <Kpi color={C.clima} icon="🌡️" label={`Días de 35 °C al año · ${k?.cap ?? ""}`} value={k ? n1.format(k.d35b) : "—"} href="#clima"
           delta={k ? { text: `antes ${n1.format(k.d35a)} (1961-90)`, dir: k.d35b > k.d35a ? "up" : "down", good: k.d35b > k.d35a ? false : true } : null} />
-        <Kpi color={C.comparar} icon="🇪🇺" label={reg ? `${reg.n} en la UE` : "Tu región en la UE"} value={reg ? n1.format(reg.v.vida) : "—"} unit="años" href="#comparar"
-          delta={reg ? vs(reg.v.vida, eu.eu.vida, "la UE", { unit: "abs", digits: 1, lowerIsBetter: false }) : null} hint="esperanza de vida al nacer" />
+        <Kpi color={C.comparar} icon="🪞" label="Su municipio gemelo" value={twins[0] ? twins[0].r[0] : "—"} href="#comparar"
+          hint={twins[0] ? `${provinciaNames[twins[0].code.slice(0, 2)]} · ${twins[0].sim} % parecido` : `necesita ${n0.format(GEMELO_MIN_POP)} hab. y datos completos`} />
       </section>
 
-      <section id="casa" aria-labelledby="casa-t" className={sect}>
-        <H2 id="casa" icon="🏠" color={C.casa}>Casa</H2>
-        {viv && inc ? (
+      <section id="vivienda" aria-labelledby="vivienda-t" className={sect}>
+        <Head b={B.vivienda} lead="Alquilar o comprar, frente a lo que ingresa un hogar." />
+        {v === "alquilar" ? <div className="mt-4"><CuantoCuestaView lock={code} /><Close b={B.vivienda} /></div>
+        : v === "comprar" ? <div className="mt-4"><HipotecaView lock={prov} /><Close b={B.vivienda} /></div>
+        : v === "evolucion" || v === "tension" ? <div className="mt-4"><AlquilerView code={code} part={v} /><Close b={B.vivienda} /></div>
+        : viv && inc ? (
           <div className="card mt-3 p-5">
             <div className="grid gap-4 sm:grid-cols-3">
               <Kpi size="md" label="El alquiler se lleva" value={n1.format((viv[3] / inc) * 100)} unit="% de los ingresos" tone={viv[3] / inc < 0.25 ? "ok" : viv[3] / inc < 0.3 ? "warn" : "danger"} />
@@ -131,36 +174,38 @@ export default async function FichaPage({ params }: { params: Promise<{ slug: st
               <CompareLineChart xKey="year" decimals={0} unit="€/mes" height={200} data={histYears.map((y) => ({ year: y, alq: hist![y] }))}
                 series={[{ key: "alq", name: `Alquiler mediano en ${name}`, color: "var(--series-b)" }]} ariaLabel={`Alquiler mediano en ${name} de ${histYears[0]} a ${histYears[histYears.length - 1]}`} />
             ) : null}
-            <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold"><Link href={`/cuanto-cuesta?m=${code}`} className="text-accent">Cambiar ingresos y supuestos →</Link><Link href={`/hipoteca?p=${prov}`} className="text-accent">Hipoteca o alquiler en {provName} →</Link></p>
             <How>Alquiler: mediana de vivienda colectiva de SERPAVI ({V.rentYear}) ÷ renta neta media del hogar (ADRH {V.rentaYear}) / 12. Hipoteca: valor tasado de {provName} ({t?.q}) × superficie mediana, {100 - SUPUESTOS_BASE.entrada} % financiado a {SUPUESTOS_BASE.plazo} años con Euríbor ({n3.format(e.v)} %) + {n1.format(SUPUESTOS_BASE.diferencial)}. Son medianas: no es una tasación.</How>
           </div>
-        ) : <p className="card mt-3 p-5 text-muted">SERPAVI no publica alquiler (menos de 10 viviendas declaradas) o el INE no publica renta para {name}.</p>}
+        ) : <p className="card mt-3 p-5 text-muted">SERPAVI no publica alquiler (menos de 10 viviendas declaradas) o el INE no publica renta para {name}. Prueba las pestañas Comprar o Evolución.</p>}
       </section>
 
-      <section id="bolsillo" aria-labelledby="bolsillo-t" className={sect}>
-        <H2 id="bolsillo" icon="💶" color={C.bolsillo}>Bolsillo</H2>
-        <div className="mt-3 grid items-start gap-4 lg:grid-cols-[1fr_1.2fr]">
-          <div className="grid grid-cols-2 gap-3">
-            <Kpi size="md" icon="💶" label={`Renta neta por hogar (${V.rentaYear})`} value={viv ? n0.format(viv[8]) : "—"} unit="€" />
-            <Kpi size="md" icon="🧍" label="Renta neta por persona" value={viv?.[9] ? n0.format(viv[9]) : "—"} unit="€" />
-            <Kpi size="md" icon="⛽" label="Gasóleo A, mediana" value={fuel.med != null ? n3.format(fuel.med) : "—"} unit="€/l" hint={fuel.scope === "prov" ? `provincia (sin gasolineras en ${name})` : `${fuel.n} gasolineras en ${name}`} />
-            <Kpi size="md" icon="⛽" label="Gasolina 95, mediana" value={fuelS.med != null ? n3.format(fuelS.med) : "—"} unit="€/l" hint={`España: ${F.es.s.med != null ? n3.format(F.es.s.med) : "—"} €/l`} />
+      <section id="precios" aria-labelledby="precios-t" className={sect}>
+        <Head b={B.precios} lead="Lo que cuesta el día a día aquí." />
+        {v === "deposito" ? <div className="mt-4"><DepositoView lock={code} /><Close b={B.precios} /></div>
+        : v === "inflacion" ? <div className="mt-4"><InflacionView prov={prov} /><Close b={B.precios} /></div>
+        : (
+          <div className="mt-3 grid items-start gap-4 lg:grid-cols-[1fr_1.2fr]">
+            <div className="grid grid-cols-2 gap-3">
+              <Kpi size="md" icon="💶" label={`Renta neta por hogar (${V.rentaYear})`} value={viv ? n0.format(viv[8]) : "—"} unit="€" />
+              <Kpi size="md" icon="🧍" label="Renta neta por persona" value={viv?.[9] ? n0.format(viv[9]) : "—"} unit="€" />
+              <Kpi size="md" icon="⛽" label="Gasóleo A, mediana" value={fuel.med != null ? n3.format(fuel.med) : "—"} unit="€/l" hint={fuel.scope === "prov" ? `provincia (sin gasolineras en ${name})` : `${fuel.n} gasolineras en ${name}`} />
+              <Kpi size="md" icon="⛽" label="Gasolina 95, mediana" value={fuelS.med != null ? n3.format(fuelS.med) : "—"} unit="€/l" hint={`España: ${F.es.s.med != null ? n3.format(F.es.s.med) : "—"} €/l`} />
+            </div>
+            <div className="card p-5">
+              <h3 className="font-display text-lg font-bold">Las más baratas hoy{fuel.scope === "prov" ? ` en ${provName}` : ` en ${name}`}</h3>
+              <ol className="mt-2 divide-y divide-border">
+                {fuel.items.map((s, i) => (
+                  <li key={i} className="flex items-center justify-between gap-3 py-2 text-[14.5px]"><span className="min-w-0"><b>{s.r}</b><span className="block truncate text-[12.5px] text-muted">{s.d}</span></span><span className="tabular-nums font-bold">{n3.format(s.v)} €/l</span></li>
+                ))}
+              </ol>
+              <How>Precios publicados por las gasolineras en el MITECO ({F.fecha}). Se cruzan con el municipio por su nombre; si no hay ninguna, se muestra la provincia.</How>
+            </div>
           </div>
-          <div className="card p-5">
-            <h3 className="font-display text-lg font-bold">Las más baratas hoy{fuel.scope === "prov" ? ` en ${provName}` : ` en ${name}`}</h3>
-            <ol className="mt-2 divide-y divide-border">
-              {fuel.items.map((s, i) => (
-                <li key={i} className="flex items-center justify-between gap-3 py-2 text-[14.5px]"><span className="min-w-0"><b>{s.r}</b><span className="block truncate text-[12.5px] text-muted">{s.d}</span></span><span className="tabular-nums font-bold">{n3.format(s.v)} €/l</span></li>
-              ))}
-            </ol>
-            <p className="mt-2 text-sm font-semibold"><Link href={`/deposito?m=${code}`} className="text-accent">Ver el mapa de precios de hoy →</Link></p>
-            <How>Precios publicados por las gasolineras en el MITECO ({F.fecha}). Se cruzan con el municipio por su nombre; si no hay ninguna, se muestra la provincia.</How>
-          </div>
-        </div>
+        )}
       </section>
 
       <section id="trabajo" aria-labelledby="trabajo-t" className={sect}>
-        <H2 id="trabajo" icon="💼" color={C.sitio}>Trabajo</H2>
+        <Head b={B.trabajo} />
         <div className="card mt-3 p-5">
           <p className="text-[15px]"><b className="dv-bignum text-2xl">{cnt(last)}</b> parados registrados en {monthLabel(R.months[L])} · <b>{per100 != null ? n2.format(per100) : "—"}</b> por 100 habitantes (provincia {provPer100 != null ? n2.format(provPer100) : "—"}, España {n2.format(esPer100)})</p>
           <CompareLineChart xKey="mes" decimals={1} height={240}
@@ -175,36 +220,40 @@ export default async function FichaPage({ params }: { params: Promise<{ slug: st
               <Bars title="Por sector del último empleo" color="var(--series-b)" items={[{ label: "Agricultura", v: sec[0] }, { label: "Industria", v: sec[1] }, { label: "Construcción", v: sec[2] }, { label: "Servicios", v: sec[3] }, { label: "Sin empleo anterior", v: sec[4] }]} />
             </div>
           ) : null}
+          <p className="mt-3 text-sm font-semibold"><Link href={`/explorar/comunidades?ccaa=${PROV_CCAA[prov] ?? "00"}`} className="text-accent">Tasa de paro (EPA), IPC y población de tu comunidad →</Link></p>
           <How>Índice base 100 = {firstOk >= 0 ? monthLabel(R.months[firstOk]) : "primer mes"}. Paro registrado del SEPE (demandantes inscritos el último día del mes), no la tasa de paro de la EPA. «Por 100 habitantes» usa toda la población empadronada. El SEPE oculta los valores menores de 5 («&lt;5»).</How>
         </div>
       </section>
 
-      <section id="gente" aria-labelledby="gente-t" className={sect}>
-        <H2 id="gente" icon="👥" color={C.gente}>Gente</H2>
-        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
-          <Kpi size="md" icon="👥" label={`Habitantes (${R.pobYear})`} value={pop ? n0.format(pop) : "—"} />
-          <Kpi size="md" icon="👵" label={`65 o más en ${provName}`} value={k?.pct65 != null ? n1.format(k.pct65) : "—"} unit="%" />
-          <Kpi size="md" icon="🧓" label={`80 o más en ${provName}`} value={k ? n0.format(k.pop80) : "—"} unit="personas" />
-        </div>
-        <p className="mt-2 text-sm font-semibold"><Link href={`/tu-vida?p=${prov}`} className="text-accent">Tu quinta y tu esperanza de vida en {provName} →</Link></p>
+      <section id="poblacion" aria-labelledby="poblacion-t" className={sect}>
+        <Head b={B.poblacion} lead={v === "piramide" ? "España de 1971 a 2076: la pirámide nacional del INE." : undefined} />
+        {v === "piramide" ? <div className="mt-4"><PiramideView /><Close b={B.poblacion} /></div>
+        : v === "quinta" ? <div className="mt-4"><TuVidaView lock={prov} /><Close b={B.poblacion} /></div>
+        : (
+          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <Kpi size="md" icon="👥" label={`Habitantes (${R.pobYear})`} value={pop ? n0.format(pop) : "—"} />
+            <Kpi size="md" icon="👵" label={`65 o más en ${provName}`} value={k?.pct65 != null ? n1.format(k.pct65) : "—"} unit="%" />
+            <Kpi size="md" icon="🧓" label={`80 o más en ${provName}`} value={k ? n0.format(k.pop80) : "—"} unit="personas" />
+          </div>
+        )}
       </section>
 
       <section id="clima" aria-labelledby="clima-t" className={sect}>
-        <H2 id="clima" icon="🌡️" color={C.gente}>Clima</H2>
+        <Head b={B.clima} />
         {k ? (
           <div className="card mt-3 p-5">
             <p className="text-[15px]">En <b>{k.cap}</b>, de <b>{n1.format(k.d35a)}</b> días de 35 °C al año (1961-1990) a <b className="text-danger">{n1.format(k.d35b)}</b> (1996-2025). Noches tropicales: {n1.format(k.n20a)} → <b>{n1.format(k.n20b)}</b>.</p>
             <HeatStripes series={k.series} first={K.first} label={`Días con máxima de 35 °C o más en ${k.cap} cada año de ${K.first} a ${K.last}`} />
-            <p className="mt-2 text-sm font-semibold"><Link href={`/calor?p=${prov}`} className="text-accent">Calor y envejecimiento en todas las provincias →</Link></p>
+            <p className="mt-2 text-sm font-semibold"><Link href={`/explorar/calor?p=${prov}`} className="text-accent">Calor y población mayor en las 52 provincias →</Link></p>
             <How>Temperaturas diarias del reanálisis ERA5 (Copernicus) en la celda de la capital de provincia, vía Open-Meteo. Es un dato de rejilla (unos 25 km), no de una estación: los valores absolutos pueden diferir de los de AEMET; la tendencia es comparable.</How>
           </div>
-        ) : null}
+        ) : <p className="card mt-3 p-5 text-muted">Sin serie de temperatura para esta provincia.</p>}
       </section>
 
       <section id="comparar" aria-labelledby="comparar-t" className={sect}>
-        <H2 id="comparar" icon="🌍" color={C.comparar}>Comparar</H2>
+        <Head b={B.comparar} lead="Municipios que se le parecen y su región frente a Europa." />
         <div className="card mt-3 p-5">
-          <h3 className="font-display text-lg font-bold">🪞 Tu municipio gemelo</h3>
+          <h3 className="font-display text-lg font-bold">🪞 Su municipio gemelo</h3>
           {twins.length ? (
             <>
               <p className="text-sm text-muted">Los de otras provincias que más se parecen a {name} en tamaño, renta, alquiler y paro.</p>
@@ -231,10 +280,11 @@ export default async function FichaPage({ params }: { params: Promise<{ slug: st
             <Kpi size="md" icon="🎓" label="Con estudios superiores (25-64)" value={n1.format(reg.v.univ)} unit="%" delta={vs(reg.v.univ, eu.eu.univ, "la UE", { unit: "pp", digits: 1, lowerIsBetter: false })} />
           </div>
         ) : null}
-        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold"><Link href={`/cara-a-cara?a=${prov}`} className="text-accent">{provName} cara a cara con otra provincia →</Link><Link href={`/europa?r=${PROV_NUTS2[prov]}`} className="text-accent">Tu región en Europa →</Link></p>
+        <p className="mt-3 flex flex-wrap gap-2 text-sm font-semibold"><Link href={`/comparar?a=${prov}`} className="dv-chip no-underline">🆚 {provName} cara a cara</Link><Link href={`/comparar/europa?r=${PROV_NUTS2[prov]}`} className="dv-chip no-underline">🇪🇺 Tu región en Europa</Link><Link href={`/comparar/gemelo?m=${code}`} className="dv-chip no-underline">🪞 Todos sus gemelos</Link></p>
       </section>
 
-      <NextSteps from="/municipio" />
+        </div>
+      </div>
       <CrossSource
         sources={[
           { key: "sepe", period: `${monthLabel(R.months[0])} a ${monthLabel(R.months[L])}`, fetchedAt: R.fetchedAt, live: false },
