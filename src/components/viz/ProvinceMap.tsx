@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProvincialData } from "@/lib/viz/data";
 import { INDICATORS, nameMap, type IndKey } from "./indicators";
 import { f0, f1 } from "./fmt";
+import { ProvincePicker } from "./ProvincePicker";
+import { ShareButton, syncUrl } from "./ShareButton";
 
 type MapGeo = { w: number; h: number; canarias: number[]; paths: Record<string, string> };
 
@@ -17,6 +19,8 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
   const [sel, setSel] = useState("26");
   const [playing, setPlaying] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; c: string } | null>(null);
+  const [allRank, setAllRank] = useState(false);
+  const [ready, setReady] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
@@ -24,7 +28,14 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
     const q = new URLSearchParams(window.location.search);
     const i = q.get("i") as IndKey | null; if (i && INDICATORS.some((d) => d.key === i)) { setKey(i); setIdx(data[i].labels.length - 1); }
     const p = q.get("p"); if (p && NAME[p]) setSel(p);
+    const t = q.get("t"); const k = i && INDICATORS.some((d) => d.key === i) ? i : "pop";
+    if (t) { const ti = data[k].labels.indexOf(t); if (ti >= 0) setIdx(ti); }
+    setReady(true);
   }, [data, NAME]);
+  useEffect(() => {
+    if (!ready || playing) return;
+    syncUrl({ i: key === "pop" ? null : key, p: sel === "26" ? null : sel, t: idx >= data[key].labels.length - 1 ? null : data[key].labels[idx] });
+  }, [ready, playing, key, sel, idx, data]);
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
 
   const stop = () => { if (timer.current) clearInterval(timer.current); timer.current = null; setPlaying(false); };
@@ -69,7 +80,7 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
   const [cx0, cy0, cx1, cy1] = geo.canarias;
   const Row = ({ c, v: x }: { c: string; v: number }) => (
     <button key={c} type="button" onClick={() => setSel(c)} className={`grid w-full grid-cols-[minmax(0,8.5rem)_1fr_auto] items-center gap-2 rounded-lg px-2 py-1 text-left text-[13.5px] hover:bg-surface-2 ${c === sel ? "bg-surface-2 font-semibold" : ""}`}>
-      <span className="truncate">{nm(c)}</span>
+      <span className="truncate">{allRank ? `${rows.findIndex((r) => r.c === c) + 1}. ` : ""}{nm(c)}</span>
       <span className="h-2 overflow-hidden rounded-full bg-surface-2"><i className="block h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, ((x - ind.bar.min) / (ind.bar.max - ind.bar.min)) * 100))}%`, background: ind.color(x) }} /></span>
       <span className="tabular-nums">{ind.fmt(x)}</span>
     </button>
@@ -87,7 +98,7 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
               <span className="dv-bignum dv-year block text-5xl leading-none sm:text-7xl" aria-live="polite">{lab}</span>
               <span className="text-sm text-muted">{ind.name} · {ind.unit}</span>
             </div>
-            <button type="button" className="dv-play" onClick={play}>{playing ? "❚❚ Pausa" : "▶ Reproducir"}</button>
+            <button type="button" className="dv-play" onClick={play} aria-label={playing ? "Pausar la animación" : `Reproducir la evolución desde ${series.labels[0]}`}>{playing ? "❚❚ Pausa" : "▶ Reproducir"}</button>
           </div>
           <svg viewBox={`0 0 ${geo.w} ${geo.h}`} className="dv-map mt-2 block h-auto w-full" role="img" aria-label={`Mapa de ${ind.name.toLowerCase()} por provincia en ${lab}`}
             onMouseLeave={() => setTip(null)}>
@@ -107,22 +118,20 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
             <div className="pointer-events-none absolute z-10 rounded-lg border border-border bg-surface px-3 py-2 text-[13px] shadow-lg" style={{ left: Math.min(tip.x + 14, (box.current?.clientWidth ?? 400) - 190), top: tip.y + 14 }}>
               <b className="block">{NAME[tip.c]}</b>{x == null ? "sin dato" : <>{ind.fmt(x)} <span className="text-muted">{ind.unit}</span></>}
             </div>); })() : null}
-          <input type="range" min={0} max={n - 1} step={1} value={i} aria-label="Periodo" className="mt-2 w-full" onChange={(e) => { stop(); setIdx(Number(e.target.value)); }} />
+          <input type="range" min={0} max={n - 1} step={1} value={i} aria-label="Periodo" aria-valuetext={lab} className="mt-2 w-full" onChange={(e) => { stop(); setIdx(Number(e.target.value)); }} />
           <div className="flex justify-between font-mono text-[11px] text-faint"><span>{series.labels[0]}</span><span>{series.labels[n - 1]}</span></div>
           <div className="mt-3 max-w-sm">
             <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(90deg,${legend})` }} />
             <div className="mt-1 flex justify-between text-[12px] text-muted">{ind.scale.map((s) => <span key={s[0]}>{s[0]}</span>)}</div>
           </div>
           <p className="mt-2 text-[13px] text-muted">{ind.desc}</p>
+          <div className="mt-3"><ShareButton title={`${ind.name} por provincia · DatoVivo`} label="Compartir este mapa" className="dv-chip" /></div>
         </div>
 
         <div className="space-y-4">
           <div className="card p-5">
             <p className="dv-eyebrow">Provincia seleccionada</p>
-            <label className="sr-only" htmlFor="prov-sel">Provincia</label>
-            <select id="prov-sel" className="dv-field mt-2 font-display text-xl font-bold" value={sel} onChange={(e) => setSel(e.target.value)}>
-              {[...codes].sort((a, b) => NAME[a].localeCompare(NAME[b], "es")).map((c) => <option key={c} value={c}>{NAME[c]}</option>)}
-            </select>
+            <ProvincePicker label="Provincia" hideLabel options={codes.map((c) => ({ code: c, name: NAME[c] }))} value={sel} onChange={setSel} className="mt-2" size="lg" />
             <div className="mt-2 flex items-baseline gap-3">
               <span className="dv-bignum text-4xl">{v == null ? "–" : ind.fmt(v)}</span>
               {rankPos ? <span className="text-sm text-muted">n.º {rankPos} de {rows.length}</span> : null}
@@ -138,10 +147,15 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
           <div className="card p-5">
             <p className="dv-eyebrow">Ranking · {lab}</p>
             <div className="mt-2 space-y-0.5">
-              {rows.slice(0, 6).map(Row)}
-              <div className="text-center leading-none text-faint">⋮</div>
-              {rows.slice(-6).map(Row)}
+              {allRank ? rows.map(Row) : <>
+                {rows.slice(0, 6).map(Row)}
+                <div className="text-center leading-none text-faint" aria-hidden="true">⋮</div>
+                {rows.slice(-6).map(Row)}
+              </>}
             </div>
+            <button type="button" className="mt-2 text-sm font-semibold text-accent" aria-expanded={allRank} onClick={() => setAllRank(!allRank)}>
+              {allRank ? "Ver solo las 6 primeras y las 6 últimas" : `Ver las ${rows.length} provincias`}
+            </button>
           </div>
           <div className="card border-l-4 p-5 text-[15px]" style={{ borderLeftColor: "var(--viz-warm)" }}>
             <p className="dv-eyebrow mb-1">Dato curioso (calculado)</p>{fact}
