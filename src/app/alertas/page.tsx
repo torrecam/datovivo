@@ -35,7 +35,7 @@ export default async function AlertasPage({ searchParams }: { searchParams: Prom
     <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <PageHeader href="/alertas" compact title="Alertas" highlight="por email"
-          lead="Te escribimos el mismo día en que el INE publica el dato. Solo guardamos tu email y la alerta que elijas; tienes que confirmarla desde tu correo (doble confirmación) y puedes darte de baja con un clic desde cualquier aviso." />
+          lead="Te escribimos el día en que el INE publica. Solo tu email, con doble confirmación y baja en un clic." />
         <div className="mt-6">
           <AlertForm series={series} enabled={alertsEnabled()} defaultSeries={def} consentText={CONSENT_TEXT} />
         </div>

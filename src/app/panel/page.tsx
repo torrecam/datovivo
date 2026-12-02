@@ -6,6 +6,7 @@ import { AutoSelect } from "@/components/AutoSelect";
 import { SourceNote } from "@/components/SourceNote";
 import { CompareLineChart } from "@/components/charts";
 import { DataTable } from "@/components/DataTable";
+import { vs } from "@/components/ui";
 import { Stat } from "@/components/Stat";
 import { ErrorBox } from "@/components/ErrorBox";
 import { fmt1, fmt2, fmtInt, fmtSigned } from "@/lib/format";
@@ -44,7 +45,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
   return (
     <div>
       <PageHeader href="/panel" compact title="Panel de" highlight={name}
-        lead="Paro, inflación y población de la comunidad autónoma comparados con el total de España, desde 2015.">
+        lead="Paro, IPC y población de tu comunidad frente a España, desde 2015.">
         <AutoSelect name="ccaa" label="Comunidad o ciudad autónoma" value={ccaa.code}>
           {catalog.ccaa.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </AutoSelect>
@@ -53,11 +54,12 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
       {!d ? <ErrorBox /> : (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label={`Tasa de paro · ${d.paro.latest.label}${d.paro.latest.provisional ? " (provisional)" : ""}`} value={`${fmt2(d.paro.latest.value)} %`}
+            <Stat icon="💼" label={`Tasa de paro · ${d.paro.latest.label}${d.paro.latest.provisional ? " (provisional)" : ""}`} value={`${fmt2(d.paro.latest.value)} %`}
+              delta={d.isSpain ? null : vs(d.paro.latest.value, d.paro.latestEs.value, "España", { unit: "pp", digits: 1 })}
               hint={d.isSpain ? undefined : `España: ${fmt2(d.paro.latestEs.value)} %`} />
-            <Stat label={`IPC anual · ${d.ipc.latest.label}${d.ipc.latest.provisional ? " (avance)" : ""}`} value={`${fmt1(d.ipc.latest.value)} %`}
+            <Stat icon="🛒" label={`IPC anual · ${d.ipc.latest.label}${d.ipc.latest.provisional ? " (avance)" : ""}`} value={`${fmt1(d.ipc.latest.value)} %`}
               hint={ipcHint} />
-            <Stat label={`Población · ${d.poblacion.latest.label}${d.poblacion.latest.provisional ? " (provisional)" : ""}`} value={fmtInt(d.poblacion.latest.value)}
+            <Stat icon="👥" label={`Población · ${d.poblacion.latest.label}${d.poblacion.latest.provisional ? " (provisional)" : ""}`} value={fmtInt(d.poblacion.latest.value)}
               hint={`${fmtSigned(((d.poblacion.latest.value / d.poblacion.first.value) - 1) * 100)} % desde ${d.poblacion.first.label}`} />
           </div>
 

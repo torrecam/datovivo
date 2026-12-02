@@ -24,11 +24,21 @@ export default function AvisoLegal() {
         Cada vista indica la tabla de origen, su fecha de última actualización y el enlace a la tabla oficial.
       </p>
       <p>Tablas utilizadas: {tables.map((t, i) => <span key={t}>{i ? ", " : ""}<a href={`https://www.ine.es/jaxiT3/Tabla.htm?t=${t}`} rel="noopener noreferrer">{t}</a></span>)} y las tablas provinciales del Atlas de Distribución de Renta de los Hogares.</p>
-      <h2>Sin relación con el INE</h2>
+      <h2>Otras fuentes</h2>
+      <ul>
+        <li>Ministerio de Vivienda y Agenda Urbana: SERPAVI y valor tasado (<a href="https://www.mivau.gob.es/ministerio/aviso-legal" rel="noopener noreferrer">aviso legal</a>).</li>
+        <li>Banco de España: Euríbor a un año (<a href="https://www.bde.es/wbe/es/pie/aviso-legal/" rel="noopener noreferrer">aviso legal</a>).</li>
+        <li>SEPE: paro registrado por municipios (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener noreferrer">CC BY 4.0</a>).</li>
+        <li>Eurostat: indicadores regionales (<a href="https://ec.europa.eu/eurostat/help/copyright-notice" rel="noopener noreferrer">aviso de copyright</a>).</li>
+        <li>Ministerio para la Transición Ecológica y el Reto Demográfico: precios de carburantes (<a href="https://www.datosabiertos.miteco.gob.es/es/aviso-legal.html" rel="noopener noreferrer">aviso legal</a>).</li>
+        <li>Open-Meteo.com, con datos ERA5 del Copernicus Climate Change Service: temperaturas diarias (<a href="https://open-meteo.com/en/licence" rel="noopener noreferrer">CC BY 4.0</a>; API gratuita solo para uso no comercial, <a href="https://open-meteo.com/en/terms" rel="noopener noreferrer">condiciones</a>). Contiene información modificada del Copernicus Climate Change Service.</li>
+        <li>Instituto Geográfico Nacional: contornos provinciales (CC BY 4.0).</li>
+      </ul>
+      <h2>Sin relación con el INE ni con los demás organismos</h2>
       <p>
         El Instituto Nacional de Estadística <strong>no participa, no patrocina ni respalda</strong> DatoVivo, ni los cálculos, cruces e
         indicadores que aquí se publican (por ejemplo, la inflación personal o el indicador de tensión del alquiler), que son
-        responsabilidad exclusiva de DatoVivo. Este sitio no usa logotipos ni signos distintivos del INE.
+        responsabilidad exclusiva de DatoVivo. Tampoco participan ni patrocinan esta web los demás organismos citados. Este sitio no usa logotipos ni signos distintivos del INE.
       </p>
       <h2>Exactitud</h2>
       <p>

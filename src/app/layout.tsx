@@ -9,10 +9,11 @@ const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "DatoVivo · estadísticas oficiales a tu medida", template: "%s · DatoVivo" },
+  title: { default: "DatoVivo · tu municipio en datos oficiales", template: "%s · DatoVivo" },
   description:
-    "Estadísticas oficiales explicadas y cruzadas: la pirámide de población animada, el mapa provincial, tu vida en datos, tu inflación personal, el termómetro del alquiler por municipio y un panel por comunidad autónoma, con alertas por email. Sin fines comerciales.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    "Busca tu municipio y mira en una pantalla su alquiler, renta, paro, gasolina de hoy, calor y población, con datos oficiales del INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus. Sin fines comerciales.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://datovivo-chi.vercel.app"),
+  openGraph: { siteName: "DatoVivo", locale: "es_ES", type: "website" },
 };
 
 export const viewport: Viewport = {

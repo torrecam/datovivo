@@ -17,7 +17,7 @@ export default async function MapaPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/mapa" title="España se mueve:" highlight="medio siglo, provincia a provincia"
-        lead={<>Elige un indicador y pulsa <b className="text-text">Reproducir</b>. Toca una provincia o búscala por su nombre para ver su evolución frente a España y su puesto en el ranking.</>} />
+        lead={<>Elige un indicador y pulsa <b className="text-text">▶ Reproducir</b>: medio siglo en 52 provincias.</>} />
       <div><ProvinceMap data={d} geo={geo} /></div>
       <NextSteps from="/mapa" />
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live} map

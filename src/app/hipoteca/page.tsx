@@ -25,7 +25,7 @@ export default async function HipotecaPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/hipoteca" title="Hipoteca contra" highlight="alquiler"
-        lead="¿Qué sale más barato al mes: la cuota de una hipoteca nueva o el alquiler de una vivienda igual? Lo calculamos para tu provincia desde 2011 con el Euríbor, el valor tasado y el IPC. Cambia los supuestos y comparte el enlace." />
+        lead="¿Qué sale más barato al mes, la cuota o el alquiler? Tu provincia, desde 2011." />
       <Hipoteca data={{ prov: viv.prov, tasado, euribor: eur.m, ipc: life.ipc, ipcAlq: life.ipcAlq, rentYear: viv.rentYear, lastEuribor: { k: e.k, v: e.v }, lastIpc }} />
       <NextSteps from="/hipoteca" />
       <CrossSource

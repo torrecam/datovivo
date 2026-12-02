@@ -1,98 +1,80 @@
 import Link from "next/link";
-import { Pyramid } from "@/components/viz/Pyramid";
-import { QuickStart } from "@/components/viz/QuickStart";
-import { nameMap } from "@/components/viz/indicators";
-import { getProvincial, getPyramid } from "@/lib/viz/data";
-import { SECTIONS, type SiteItem } from "@/lib/site";
+import { getRadar } from "@/lib/cruces/data";
+import { cheapest, getCarburantes } from "@/lib/cruces/fuel";
+import { getCalor } from "@/lib/cruces/calor";
+import { viviendaOf } from "@/lib/cruces/ficha";
+import { monthShort } from "@/lib/cruces/format";
+import { muniHref } from "@/lib/place";
+import { SECTIONS } from "@/lib/site";
+import { Kpi } from "@/components/ui";
+import { MuniSearch } from "@/components/cruces/MuniSearch";
+import { MyPlaceLink } from "@/components/cruces/MyPlaceLink";
 
-function Card({ i, color }: { i: SiteItem; color: string }) {
-  return (
-    <Link href={i.href} className="card group flex h-full flex-col p-5 no-underline transition hover:border-accent" style={{ boxShadow: `inset 0 3px 0 ${color}` }}>
-      <span className="flex items-center gap-2">
-        <b className="font-display text-lg tracking-tight text-text">{i.title}</b>
-        {i.isNew ? <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--on-accent)]">nuevo</span> : null}
-      </span>
-      <span className="mt-2 flex-1 text-[15px] text-muted">{i.desc}</span>
-      <span className="mt-3 font-semibold text-accent">{i.cta} <span aria-hidden="true" className="inline-block transition group-hover:translate-x-0.5">→</span></span>
-    </Link>
-  );
-}
-
-export const revalidate = 86400;
+export const revalidate = 1800;
+const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
+const n2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
 
 export default async function Home() {
-  const [pyr, prov] = await Promise.all([getPyramid(), getProvincial()]);
-  const names = nameMap(prov);
-  const provinces = prov.provinces.filter((p) => p.code !== "00").map((p) => ({ code: p.code, name: names[p.code] }));
-  const hero = { ...pyr, years: pyr.years.filter((y) => y <= pyr.obsLast) };
-  hero.men = pyr.men.slice(0, hero.years.length);
-  hero.women = pyr.women.slice(0, hero.years.length);
-  const nViews = SECTIONS.reduce((n, s) => n + s.items.length, 0) - 1;
+  const R = getRadar(); const code = "26089"; const [name, prov, , paro] = R.munis[code];
+  const L = R.months.length - 1; const v = viviendaOf(code); const k = getCalor().prov[prov];
+  const fuel = cheapest(await getCarburantes(), code, "g", 1);
+  const yoy = paro[L] != null && paro[L - 12] ? (paro[L]! / paro[L - 12]! - 1) * 100 : null;
+  const quick = ["28079", "08019", "41091", "46250", "26089", "50297"].filter((c) => R.munis[c]);
+  const themes = SECTIONS.filter((s) => s.id !== "alertas");
 
   return (
     <div className="space-y-12">
-      <section className="dv-glow -mx-4 -mt-8 px-4 pt-8" aria-labelledby="hero-t">
-        <div className="grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:pt-6">
-            <p className="dv-eyebrow">Estadística oficial, sin pelearte con tablas</p>
-            <h1 id="hero-t" className="dv-display mt-3 text-4xl sm:text-6xl">
-              {hero.years[0]} → {pyr.obsLast}: <span className="dv-grad">así ha envejecido España</span>
-            </h1>
-            <p className="mt-4 text-lg text-muted">
-              DatoVivo cruza estadísticas oficiales que se publican por separado (INE, Ministerio de Vivienda, Banco de España, SEPE y Eurostat), las adapta a tu caso y te avisa cuando cambian.
-              {` ${nViews} vistas`} en cuatro temas, sin registro y sin fines comerciales.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/tu-vida" className="btn-primary no-underline">Ver mi vida en datos</Link>
-              <Link href="#temas" className="btn-ghost no-underline">Todas las vistas</Link>
-            </div>
-            <p className="mt-4 text-xs text-faint">Pirámide: INE, Estadística Continua de Población, a 1 de enero de cada año. Ningún organismo citado participa ni patrocina esta web.</p>
-          </div>
-          <div className="card p-4 sm:p-5"><Pyramid data={hero} variant="hero" projUntil={pyr.years[pyr.years.length - 1]} /></div>
+      <section className="dv-glow -mx-4 -mt-8 px-4 pb-2 pt-10 text-center" aria-labelledby="hero-t">
+        <h1 id="hero-t" className="dv-display text-4xl sm:text-7xl">Tu municipio, <span className="dv-grad">en datos vivos</span></h1>
+        <p className="dv-one mx-auto mt-4">Escribe dónde vives: casa, bolsillo, trabajo, gente y clima, con datos oficiales.</p>
+        <div className="mx-auto mt-6 flex max-w-xl justify-center text-left"><MuniSearch current="" path="/municipio" label="¿Dónde vives?" /></div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <MyPlaceLink className="dv-chip no-underline" />
+          {quick.map((c) => <Link key={c} href={muniHref(c, R.munis[c][0])} className="dv-chip no-underline">{R.munis[c][0]}</Link>)}
         </div>
       </section>
 
-      <QuickStart provinces={provinces} />
+      <section aria-labelledby="ej-t">
+        <p id="ej-t" className="text-[15px] text-muted">Así es una ficha · ejemplo: <b className="text-text">{name}</b> <Link href={muniHref(code, name)} className="font-semibold text-accent">abrir →</Link></p>
+        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Kpi icon="🏠" label="Alquiler mediano" value={v ? n0.format(v[3]) : "—"} unit="€/mes" hint={v ? `${n1.format((v[3] / (v[8] / 12)) * 100)} % de los ingresos de un hogar` : undefined} href={muniHref(code, name) + "#casa"} size="md" />
+          <Kpi icon="💼" label={`Paro registrado · ${monthShort(R.months[L])}`} value={paro[L] != null ? n0.format(paro[L]!) : "—"} size="md" href={muniHref(code, name) + "#trabajo"}
+            delta={yoy != null ? { text: `${n1.format(Math.abs(yoy))} % en un año`, dir: yoy > 0 ? "up" : "down", good: yoy < 0 } : null} />
+          <Kpi icon="⛽" label="50 L de gasóleo hoy" value={fuel.items[0] ? n2.format(fuel.items[0].v * 50) : "—"} unit="€" hint={fuel.items[0] ? `en la más barata (${fuel.items[0].r})` : undefined} size="md" href="/deposito" />
+          <Kpi icon="🌡️" label="Días de 35 °C al año" value={k ? n1.format(k.d35b) : "—"} hint={k ? `antes ${n1.format(k.d35a)} (1961-1990)` : undefined} size="md" href="/calor" />
+        </div>
+      </section>
 
-      <section id="temas" aria-labelledby="temas-t" className="scroll-mt-20">
-        <h2 id="temas-t" className="font-display text-3xl font-bold tracking-tight">Qué puedes hacer</h2>
-        <p className="mt-1 text-muted">Organizado por temas. Cada vista enlaza a la tabla oficial e indica cuándo se actualizó.</p>
-        <div className="mt-6 space-y-8">
-          {SECTIONS.filter((s) => s.items.length > 1).map((s) => (
-            <div key={s.id} className="grid gap-4 lg:grid-cols-[14rem_1fr]">
-              <div>
-                <h3 className="font-display flex items-center gap-2 text-xl font-bold tracking-tight"><i aria-hidden="true" className="inline-block h-3 w-3 rounded-full" style={{ background: s.color }} />{s.title}</h3>
-                <p className="mt-1 text-sm text-muted">{s.tagline}</p>
-              </div>
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {s.items.map((i) => <li key={i.href}><Card i={i} color={s.color} /></li>)}
+      <section aria-labelledby="temas-t">
+        <h2 id="temas-t" className="font-display text-3xl font-bold tracking-tight">¿Qué quieres saber?</h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {themes.map((s) => (
+            <li key={s.id} className="card p-4" style={{ boxShadow: `inset 0 4px 0 ${s.color}` }}>
+              <h3 className="font-display text-lg font-bold"><span aria-hidden="true">{s.icon}</span> {s.title}</h3>
+              <ul className="mt-2">
+                {s.items.map((i) => (
+                  <li key={i.href} className="border-t border-border">
+                    <Link href={i.href} className="flex items-center justify-between gap-2 py-2 text-[14.5px] text-text no-underline hover:text-accent">
+                      <span>{i.nav}</span>{i.isNew ? <span className="dv-new">nuevo</span> : <span aria-hidden="true" className="text-faint">→</span>}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-            </div>
+            </li>
           ))}
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {SECTIONS.filter((s) => s.items.length === 1).map((s) => (
-              <li key={s.id}>
-                <h3 className="font-display mb-2 flex items-center gap-2 text-xl font-bold tracking-tight"><i aria-hidden="true" className="inline-block h-3 w-3 rounded-full" style={{ background: s.color }} />{s.title}</h3>
-                <Card i={s.items[0]} color={s.color} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </section>
 
-      <section aria-labelledby="como" className="grid gap-4 sm:grid-cols-3">
+      <section aria-labelledby="como" className="grid gap-3 sm:grid-cols-3">
         <h2 id="como" className="sr-only">Cómo funciona</h2>
-        {[
-          ["Datos oficiales", "Del INE y de otros organismos públicos, consultados en directo y renovados cada día. Cada vista cita la tabla y su fecha."],
-          ["Tus datos no salen de aquí", "Los cálculos personales se hacen en tu navegador. Solo las alertas guardan tu email, con doble confirmación."],
-          ["Explicado y comparable", "Cada cifra con su contexto: frente a España, frente a otra provincia o frente a tu propio pasado."],
-        ].map(([t, d]) => (
-          <div key={t} className="card p-5"><b className="font-display text-[17px]">{t}</b><p className="mt-1 text-sm text-muted">{d}</p></div>
+        {[["🏛️", "Datos oficiales", "INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus, con su fecha."], ["🔒", "Nada tuyo en el servidor", "Tu municipio se recuerda solo en tu navegador. Sin registro ni rastreo."], ["🔔", "Te avisamos", "Alertas por email cuando sale un dato nuevo."]].map(([i, t, d]) => (
+          <div key={t} className="card flex gap-3 p-4"><span aria-hidden="true" className="text-2xl">{i}</span><span><b className="font-display text-[16px]">{t}</b><span className="mt-0.5 block text-[13.5px] text-muted">{d}</span></span></div>
         ))}
       </section>
 
-      <p className="text-center text-sm text-muted">
-        <Link href="/metodologia" className="font-semibold text-accent">Metodología y fuentes</Link> · Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.
+      <p className="text-center text-[13px] text-muted">
+        📊 <Link href="/metodologia" className="font-semibold text-accent">Metodología y fuentes</Link> · Elaboración propia con datos extraídos del sitio web del INE: <a href="https://www.ine.es" className="underline text-accent" rel="noopener noreferrer">www.ine.es</a>
       </p>
     </div>
   );

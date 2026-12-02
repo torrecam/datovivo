@@ -21,7 +21,7 @@ export default async function TuVidaPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/tu-vida" title="Tu vida en datos:" highlight="contada por la estadística oficial"
-        lead="Cinco datos sobre ti y cuatro tarjetas: cuántos sois en tu quinta, cuánto te queda de media, dónde está tu sueldo y cuánto ha encogido tu euro. Nada sale de tu navegador." />
+        lead="Tu quinta, tu esperanza de vida, tu sueldo y tu euro, en cuatro tarjetas. Nada sale de tu navegador." />
       <div>
         <LifeInData ages={ages} provinces={provinces} provCcaa={PROV_CCAA}
           life={{ ex: life.ex, sv: life.sv, mortYear: life.mortYear, salaries: life.salaries, salYear: life.salYear, ipc: life.ipc, ipcAlq: life.ipcAlq }} />

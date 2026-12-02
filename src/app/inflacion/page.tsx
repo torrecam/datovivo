@@ -26,7 +26,7 @@ export default async function InflacionPage({ searchParams }: { searchParams: Pr
   return (
     <div>
       <PageHeader href="/inflacion" compact title="Mi inflación" highlight="personal"
-        lead="El IPC mide cuánto suben los precios para el hogar medio. Pero si gastas más en transporte, en vivienda o en restaurantes, tu inflación es otra. Ajusta tu cesta y la recalculamos con la variación anual de cada grupo en tu provincia.">
+        lead="El IPC es una media. Ajusta tu cesta y mira cuánto te suben los precios a ti, en tu provincia.">
         <AutoSelect name="prov" label="Provincia" value={prov.code}>
           {provs.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
         </AutoSelect>

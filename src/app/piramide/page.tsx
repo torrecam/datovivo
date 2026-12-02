@@ -18,7 +18,7 @@ export default async function PiramidePage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/piramide" title={`La pirámide del tiempo, ${d.years[0]} → ${last}:`} highlight="un país que se da la vuelta"
-        lead={<>Cada barra es una edad, de 0 a 100 años. Pulsa <b className="text-text">Reproducir</b> y mira cómo los baby boomers suben por la pirámide mientras la base se estrecha. Desde {d.obsLast + 1} es proyección del INE.</>} />
+        lead={<>Pulsa <b className="text-text">▶ Reproducir</b> y mira subir a los baby boomers. Desde {d.obsLast + 1}, proyección del INE.</>} />
       <section className="card p-4 sm:p-6"><Pyramid data={d} variant="full" /></section>
       <NextSteps from="/piramide" />
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live}

@@ -74,12 +74,28 @@ export default function Metodologia() {
         Después del último año de SERPAVI, el alquiler se actualiza con el IPC de «alquiler de vivienda» del INE; el IPC general sirve para comparar con la subida de los precios.
         No incluye impuestos, gastos, seguros ni el coste de oportunidad de la entrada, que se muestran aparte.
       </p>
-      <h2>Radar de tu municipio</h2>
+      <h2>Ficha de tu municipio y municipio gemelo</h2>
       <p>
-        Paro registrado por municipio del SEPE (CC BY 4.0) de los últimos 24 meses, con su desglose por sexo, edad y sector, población del Padrón continuo del INE
-        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">29005</a>), alquiler mediano de SERPAVI desde 2011 y renta del ADRH. Los «parados por cada 100 habitantes»
-        usan toda la población empadronada y no equivalen a la tasa de paro de la EPA. El SEPE oculta los valores inferiores a 5. La Estadística de declarantes del IRPF de la
-        Agencia Tributaria no se incluye: solo se publica en tablas HTML y hojas de cálculo por provincia, sin descarga estable, y la renta del ADRH del INE ya se elabora a partir de esos mismos datos tributarios.
+        Una página por municipio (<code>/municipio/código-nombre</code>) reúne los cruces de DatoVivo. Paro registrado por municipio del SEPE (CC BY 4.0) de los últimos 24 meses, con su desglose por sexo, edad y sector;
+        población del Padrón continuo del INE (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">29005</a>); alquiler de SERPAVI y renta del ADRH; precios de carburantes del MITECO; y, como contexto, la edad y el clima de la provincia y los indicadores de Eurostat de la comunidad.
+        Los «parados por cada 100 habitantes» usan toda la población empadronada y no equivalen a la tasa de paro de la EPA. El SEPE oculta los valores inferiores a 5.
+        El <strong>municipio gemelo</strong> es el de otra provincia más cercano en distancia euclídea sobre cinco rasgos estandarizados (población en escala logarítmica, renta neta por hogar, alquiler mediano, parados por 100 habitantes y esfuerzo del alquiler), entre los municipios de 1.000 habitantes o más con todos los datos.
+        El municipio elegido se recuerda solo en el navegador (localStorage); el servidor no guarda ningún dato personal.
+      </p>
+      <h2>¿Cuánto te cuesta llenar el depósito?</h2>
+      <p>
+        Precios de venta al público de gasóleo A y gasolina 95 E5 que las estaciones de servicio comunican al Ministerio para la Transición Ecológica y el Reto Demográfico, consultados desde el servidor
+        en su <a href="https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/help">servicio REST</a> cada 30 minutos (con copia de respaldo), reutilizados según su{" "}
+        <a href="https://www.datosabiertos.miteco.gob.es/es/aviso-legal.html">aviso legal</a>. Mapa: mediana provincial. Las gasolineras se asignan al municipio por su nombre oficial.
+        Los «días de renta» dividen el coste del depósito entre la renta neta media diaria por persona de la provincia (ADRH, ponderada por población).
+      </p>
+      <h2>Más calor, más mayores</h2>
+      <p>
+        Temperaturas máximas y mínimas diarias de 1961 a 2025 del reanálisis ERA5 del Copernicus Climate Change Service, servidas por la{" "}
+        <a href="https://open-meteo.com/en/docs/historical-weather-api">Historical Weather API de Open-Meteo</a> (<a href="https://open-meteo.com/en/licence">CC BY 4.0</a>; su API gratuita solo se permite para uso no comercial),
+        en la celda de cada capital de provincia. Se cuentan los días con máxima ≥ 35 °C y ≥ 40 °C y las noches con mínima ≥ 20 °C, y se comparan las medias de 1961-1990 y 1996-2025.
+        La población por edad es la de la Estadística Continua de Población del INE a 1 de enero. «Doble riesgo» = provincia por encima de la mediana en porcentaje de 65 años o más y en días ganados.
+        Es una instantánea anual que se regenera con <code>npm run calor:data</code>. Contiene información modificada del Copernicus Climate Change Service; ni la Comisión Europea ni el ECMWF responden de su uso.
       </p>
       <h2>Tu región en Europa</h2>
       <p>
@@ -94,7 +110,7 @@ export default function Metodologia() {
       </p>
       <h2>Caché y actualización</h2>
       <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, cara a cara y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
-      <p>El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. El navegador nunca contacta con servidores de terceros.</p>
+      <p>Los precios de carburantes (MITECO) se consultan desde el servidor cada 30 minutos. El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. El navegador nunca contacta con servidores de terceros.</p>
     </Prose>
   );
 }

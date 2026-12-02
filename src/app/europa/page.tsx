@@ -19,7 +19,7 @@ export default async function EuropaPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/europa" title="Tu región" highlight="en Europa"
-        lead={`Las ${d.regions.length} regiones de la Unión Europea (NUTS 2) con datos completos en cinco indicadores de Eurostat. ¿Dónde queda la tuya y a qué región europea se parece más?`} />
+        lead={`Tu comunidad entre las ${d.regions.length} regiones de la UE, y a cuál se parece más.`} />
       <Europa data={{ regions: d.regions, eu: d.eu, years: d.years }} />
       <NextSteps from="/europa" />
       <CrossSource

@@ -23,7 +23,7 @@ export default async function CuantoCuestaPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/cuanto-cuesta" title="¿Cuánto cuesta" highlight="vivir aquí?"
-        lead="Lo que se paga de alquiler en tu municipio, medido con lo que ingresa un hogar típico de allí. Y lo que costaría la cuota de una hipoteca a los precios de tasación de tu provincia. El enlace guarda tu municipio y tus supuestos." />
+        lead="Alquilar o comprar en tu municipio, frente a lo que ingresa un hogar típico." />
       <CuantoCuesta data={{
         munis: viv.munis.map((r) => r.slice(0, 9) as Row), provNames: provinciaNames, tasado: tl, euribor: { v: e.v, label: monthLabel(e.k) },
         rentYear: viv.rentYear, rentaYear: viv.rentaYear,

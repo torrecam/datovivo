@@ -36,7 +36,7 @@ export default async function AlquilerPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <PageHeader href="/alquiler" compact title="Termómetro del" highlight="alquiler"
-        lead="¿Sube el alquiler más deprisa que lo que ganan los vecinos? Cruzamos el índice de precios de vivienda en alquiler, la renta neta media por persona y el porcentaje de viviendas turísticas de cada municipio de más de 10.000 habitantes.">
+        lead="¿Sube el alquiler más deprisa que la renta de los vecinos? Y cuántas viviendas son turísticas.">
         <AutoSelect name="muni" label="Municipio" value={muni.code}>
           {groupedMunicipios().map((g) => (
             <optgroup key={g.prov} label={g.name}>
@@ -52,16 +52,16 @@ export default async function AlquilerPage({ searchParams }: { searchParams: Pro
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {data.window ? (
               <>
-                <Stat label={`Renta por persona ${data.window.from}–${data.window.to}`} value={`${fmtSigned(data.window.renta)} %`}
+                <Stat icon="💶" label={`Renta por persona ${data.window.from}–${data.window.to}`} value={`${fmtSigned(data.window.renta)} %`}
                   hint={`${fmtEur(data.rows.find((r) => r.year === data.window!.to)?.renta ?? 0)} en ${data.window.to}`} />
-                <Stat label={`Alquiler ${data.window.from}–${data.window.to}`} value={`${fmtSigned(data.window.alquiler)} %`}
+                <Stat icon="🏠" label={`Alquiler ${data.window.from}–${data.window.to}`} value={`${fmtSigned(data.window.alquiler)} %`}
                   hint="Índice de precios de vivienda en alquiler" />
               </>
             ) : null}
-            <Stat label="Viviendas turísticas" value={data.vteLatest ? `${fmt2(data.vteLatest.value)} %` : "—"}
+            <Stat icon="🧳" label="Viviendas turísticas" value={data.vteLatest ? `${fmt2(data.vteLatest.value)} %` : "—"}
               hint={data.vteLatest ? `del total de viviendas · ${data.vteLatest.label}` : "Sin dato"} />
             {data.tension ? (
-              <Stat label="Indicador de tensión (0–100)" value={`${data.tension.score} · ${data.tension.level}`}
+              <Stat icon="🌡️" label="Indicador de tensión (0–100)" value={`${data.tension.score} · ${data.tension.level}`}
                 tone={TONE[data.tension.level]}
                 hint={`Brecha alquiler − renta: ${fmtSigned(data.tension.gap)} p.p.`} />
             ) : null}

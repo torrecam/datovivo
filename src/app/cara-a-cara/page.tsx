@@ -22,7 +22,7 @@ export default async function CaraACaraPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/cara-a-cara" title="Cara a cara:" highlight="dos provincias, frente a frente"
-        lead="¿La Rioja o Navarra? ¿Soria o Teruel? Escribe dos provincias y compáralas con el último dato oficial de cada indicador. El enlace guarda la comparación para compartirla." />
+        lead="¿La Rioja o Navarra? ¿Soria o Teruel? Dos provincias, seis indicadores oficiales." />
       <div><CaraACara data={data} geo={geo} /></div>
       <NextSteps from="/cara-a-cara" />
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live} map
