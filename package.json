@@ -10,7 +10,9 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "catalog": "node scripts/build-catalog.mjs",
-    "test:ipc": "node scripts/check-ipc.mjs"
+    "test:ipc": "node scripts/check-ipc.mjs",
+    "viz:data": "node scripts/build-viz-data.mjs",
+    "viz:map": "node scripts/build-map.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -21,10 +23,13 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
