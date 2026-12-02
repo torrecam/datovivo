@@ -44,10 +44,10 @@ export default function Metodologia() {
         «85 y más»; para dibujar esas barras lo repartimos por edad con la forma de 1990 (el total no cambia). Las dos fuentes parten de bases
         distintas, por lo que puede verse un pequeño salto en el primer año proyectado. Las generaciones se asignan por año de nacimiento aproximado.
       </p>
-      <h2>España se mueve y Duelo de territorios</h2>
+      <h2>España se mueve y Cara a cara</h2>
       <p>
         Población provincial desde 1971 (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56945">56945</a>), edad media (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=3199">3199</a>), índice de envejecimiento (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=1489">1489</a>), esperanza de vida al nacer
-        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=1485">1485</a>) y tasa de paro trimestral de la EPA (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65349">65349</a>). En el duelo, el marcador cuenta en cuántos de cinco indicadores una provincia
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=1485">1485</a>) y tasa de paro trimestral de la EPA (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65349">65349</a>). En «Cara a cara», el marcador cuenta en cuántos de cinco indicadores una provincia
         está mejor que la otra; es un recurso divulgativo, no una estadística oficial. Contornos provinciales del Instituto Geográfico Nacional
         («Unidades administrativas», WFS INSPIRE, CC BY 4.0), simplificados con mapshaper; Canarias se desplaza a un recuadro.
       </p>
@@ -65,7 +65,7 @@ export default function Metodologia() {
         a quien tenga una alerta de «nuevo dato», y a quien tenga un umbral si el dato lo cumple. Nunca enviamos dos avisos del mismo periodo.
       </p>
       <h2>Caché y actualización</h2>
-      <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, duelo y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
+      <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, cara a cara y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
     </Prose>
   );
 }
