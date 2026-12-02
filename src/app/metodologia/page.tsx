@@ -9,9 +9,10 @@ export default function Metodologia() {
       <h1>Metodología</h1>
       <h2>Cómo está organizada la web</h2>
       <p>
-        Todo parte de la <strong>ficha de tu municipio</strong> (<code>/municipio/código-nombre</code>), con siete bloques: Resumen, Vivienda
-        (pestañas Alquilar · Comprar · Evolución · Tensión), Precios (Depósito · Mi inflación), Trabajo, Población (Pirámide · Tu quinta), Clima y Comparar.
-        Cada pestaña tiene su propia dirección (<code>/municipio/código-nombre/comprar</code>…). Lo que no depende de un municipio está en <strong>Explorar España</strong>
+        Todo parte de la <strong>ficha de tu municipio</strong> (<code>/municipio/código-nombre</code>), con siete pestañas, cada una en su propia pantalla:
+        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión), Precios (Depósito · Mi inflación), Trabajo, Población (Pirámide · Tu quinta), Clima y Comparar.
+        Cada pestaña y subpestaña tiene su dirección (<code>/municipio/código-nombre/vivienda/comprar</code>…) y solo carga lo que necesita.
+        Las direcciones de la versión anterior (<code>/municipio/código-nombre/comprar</code>…) redirigen (301) a la nueva. Lo que no depende de un municipio está en <strong>Explorar España</strong>
         (mapa provincial, pirámide, calor y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
         Las direcciones antiguas (<code>/cuanto-cuesta</code>, <code>/hipoteca</code>, <code>/alquiler</code>, <code>/deposito</code>, <code>/inflacion</code>, <code>/tu-vida</code>,
         <code>/panel</code>, <code>/piramide</code>, <code>/calor</code>, <code>/mapa</code>, <code>/cara-a-cara</code>, <code>/europa</code>, <code>/duelo</code> y <code>/radar</code>)

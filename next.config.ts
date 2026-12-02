@@ -39,11 +39,16 @@ const nextConfig: NextConfig = {
     const r = (source: string, destination: string, has?: ReturnType<typeof m>) => ({ source, destination, statusCode: 301 as const, ...(has ? { has } : {}) });
     return [
       r("/municipio", "/municipio/:m", m("m")),
+      // v7: las pestañas de la ficha pasan a colgar de su bloque (/vivienda/comprar…); las URLs de v6 siguen funcionando.
+      r("/municipio/:slug/:v(alquilar|comprar|evolucion|tension)", "/municipio/:slug/vivienda/:v"),
+      r("/municipio/:slug/:v(deposito|inflacion)", "/municipio/:slug/precios/:v"),
+      r("/municipio/:slug/:v(piramide|quinta)", "/municipio/:slug/poblacion/:v"),
+      r("/municipio/:slug/resumen", "/municipio/:slug"),
       r("/radar", "/municipio/:m", m("m")), r("/radar", "/municipio"), r("/radar/:path*", "/municipio"),
-      r("/cuanto-cuesta", "/municipio/:m/alquilar", m("m")), r("/cuanto-cuesta", "/municipio?v=alquilar"),
+      r("/cuanto-cuesta", "/municipio/:m/vivienda/alquilar", m("m")), r("/cuanto-cuesta", "/municipio?v=alquilar"),
       r("/hipoteca", "/municipio?v=comprar"),
-      r("/alquiler", "/municipio/:m/evolucion", m("muni")), r("/alquiler", "/municipio?v=evolucion"),
-      r("/deposito", "/municipio/:m/deposito", m("m")), r("/deposito", "/municipio?v=deposito"),
+      r("/alquiler", "/municipio/:m/vivienda/evolucion", m("muni")), r("/alquiler", "/municipio?v=evolucion"),
+      r("/deposito", "/municipio/:m/precios/deposito", m("m")), r("/deposito", "/municipio?v=deposito"),
       r("/inflacion", "/municipio?v=inflacion"),
       r("/tu-vida", "/municipio?v=quinta"),
       r("/panel", "/explorar/comunidades"),
