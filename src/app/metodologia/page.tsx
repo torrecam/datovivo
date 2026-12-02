@@ -58,6 +58,34 @@ export default function Metodologia() {
         e IPC general y de vivienda en alquiler (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=24077">24077</a> y <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=24079">24079</a>, desde enero de 2002). El percentil de tu sueldo se aproxima interpolando
         linealmente entre los percentiles publicados (10, 25, 50, 75 y 90). Todo se calcula en tu navegador: no se envía ni se guarda nada.
       </p>
+      <h2>¿Cuánto cuesta vivir aquí?</h2>
+      <p>
+        Cruza, por código de municipio del INE, el alquiler mediano de vivienda colectiva del Sistema Estatal de Referencia del Precio del Alquiler de Vivienda
+        (SERPAVI, Ministerio de Vivienda y Agenda Urbana, fichero VDP001, último año publicado) con la renta neta media por hogar del Atlas de Distribución de Renta de los Hogares del INE.
+        El esfuerzo es el alquiler dividido entre la renta mensual del hogar medio; el umbral de referencia es el 30 %. Para la compra, el precio se estima
+        multiplicando el valor tasado medio de vivienda libre de la provincia (MIVAU, VDP006, último trimestre) por la superficie mediana alquilada del municipio, y la cuota
+        con un préstamo francés al Euríbor a un año del Banco de España más un diferencial. Entrada, plazo, diferencial, Euríbor y gastos son editables. Solo aparecen los
+        municipios con al menos 10 viviendas alquiladas en SERPAVI y renta publicada.
+      </p>
+      <h2>Hipoteca contra alquiler</h2>
+      <p>
+        Para cada provincia y año desde 2011, compara la cuota inicial de una hipoteca nueva (valor tasado medio del año × superficie, menos la entrada, al Euríbor medio del año
+        más el diferencial) con el alquiler de una vivienda de la misma superficie (mediana provincial de SERPAVI por m², ponderando los municipios por número de viviendas).
+        Después del último año de SERPAVI, el alquiler se actualiza con el IPC de «alquiler de vivienda» del INE; el IPC general sirve para comparar con la subida de los precios.
+        No incluye impuestos, gastos, seguros ni el coste de oportunidad de la entrada, que se muestran aparte.
+      </p>
+      <h2>Radar de tu municipio</h2>
+      <p>
+        Paro registrado por municipio del SEPE (CC BY 4.0) de los últimos 24 meses, con su desglose por sexo, edad y sector, población del Padrón continuo del INE
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">29005</a>), alquiler mediano de SERPAVI desde 2011 y renta del ADRH. Los «parados por cada 100 habitantes»
+        usan toda la población empadronada y no equivalen a la tasa de paro de la EPA. El SEPE oculta los valores inferiores a 5. La Estadística de declarantes del IRPF de la
+        Agencia Tributaria no se incluye: solo se publica en tablas HTML y hojas de cálculo por provincia, sin descarga estable, y la renta del ADRH del INE ya se elabora a partir de esos mismos datos tributarios.
+      </p>
+      <h2>Tu región en Europa</h2>
+      <p>
+        Cinco indicadores regionales NUTS 2 de Eurostat (nama_10r_2gdp, lfst_r_lfu3rt, demo_r_pjanind2, demo_r_mlifexp y edat_lfse_04), último año disponible de cada uno,
+        para las regiones de la UE-27 con los cinco datos. Las «regiones gemelas» son las tres de otros países más cercanas en distancia euclídea sobre los indicadores estandarizados.
+      </p>
       <h2>Alertas</h2>
       <p>
         Cada día, a las 9:20 (hora peninsular de invierno; 10:20 en verano), consultamos el calendario oficial de publicaciones del INE.
@@ -66,6 +94,7 @@ export default function Metodologia() {
       </p>
       <h2>Caché y actualización</h2>
       <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, cara a cara y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
+      <p>El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. El navegador nunca contacta con servidores de terceros.</p>
     </Prose>
   );
 }

@@ -39,14 +39,14 @@ export default async function Home() {
               {hero.years[0]} → {pyr.obsLast}: <span className="dv-grad">así ha envejecido España</span>
             </h1>
             <p className="mt-4 text-lg text-muted">
-              DatoVivo cruza estadísticas oficiales que se publican por separado, las adapta a tu caso y te avisa cuando cambian.
+              DatoVivo cruza estadísticas oficiales que se publican por separado (INE, Ministerio de Vivienda, Banco de España, SEPE y Eurostat), las adapta a tu caso y te avisa cuando cambian.
               {` ${nViews} vistas`} en cuatro temas, sin registro y sin fines comerciales.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/tu-vida" className="btn-primary no-underline">Ver mi vida en datos</Link>
               <Link href="#temas" className="btn-ghost no-underline">Todas las vistas</Link>
             </div>
-            <p className="mt-4 text-xs text-faint">Pirámide: INE, Estadística Continua de Población, a 1 de enero de cada año. El INE no participa ni patrocina esta web.</p>
+            <p className="mt-4 text-xs text-faint">Pirámide: INE, Estadística Continua de Población, a 1 de enero de cada año. Ningún organismo citado participa ni patrocina esta web.</p>
           </div>
           <div className="card p-4 sm:p-5"><Pyramid data={hero} variant="hero" projUntil={pyr.years[pyr.years.length - 1]} /></div>
         </div>

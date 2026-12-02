@@ -13,7 +13,7 @@ export function QuickStart({ provinces }: { provinces: { code: string; name: str
     { href: `/mapa?p=${p}`, t: "Verla en el mapa", s: "Su puesto entre 52 provincias en cinco indicadores" },
     { href: `/cara-a-cara?a=${p}&b=${rival}`, t: `Ponerla frente a ${rivalName}`, s: "Seis indicadores, marcador y evolución desde 1971" },
     { href: `/tu-vida?p=${p}`, t: "Tu vida en datos", s: "Cuántos sois en tu quinta, tu sueldo frente a los demás" },
-    { href: `/inflacion`, t: "Tu inflación personal", s: "El IPC de tu provincia con tus propios gastos" },
+    { href: `/hipoteca?p=${p}`, t: "Hipoteca o alquiler", s: "Qué sale más barato al mes en tu provincia, desde 2011" },
   ];
   return (
     <section aria-labelledby="empieza" className="card p-5 sm:p-6">
