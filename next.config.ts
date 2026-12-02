@@ -32,6 +32,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // «Duelo de territorios» pasó a llamarse «Cara a cara»; Next conserva los parámetros (?a=&b=)
+    return [{ source: "/duelo", destination: "/cara-a-cara", statusCode: 301 }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
