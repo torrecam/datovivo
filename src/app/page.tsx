@@ -2,79 +2,104 @@ import Link from "next/link";
 import { getRadar } from "@/lib/cruces/data";
 import { cheapest, getCarburantes } from "@/lib/cruces/fuel";
 import { getCalor } from "@/lib/cruces/calor";
-import { viviendaOf } from "@/lib/cruces/ficha";
-import { monthShort } from "@/lib/cruces/format";
+import { gemelos, viviendaOf } from "@/lib/cruces/ficha";
+import { getHoy } from "@/lib/hoy";
 import { muniHref } from "@/lib/place";
-import { SECTIONS } from "@/lib/site";
-import { Kpi } from "@/components/ui";
+import { BLOCKS, COMPARAR, EXPLORAR } from "@/lib/site";
 import { MuniSearch } from "@/components/cruces/MuniSearch";
 import { MyPlaceLink } from "@/components/cruces/MyPlaceLink";
+import { Spark } from "@/components/Spark";
 
 export const revalidate = 1800;
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
 const n2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+const dateEs = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Madrid" });
 
 export default async function Home() {
-  const R = getRadar(); const code = "26089"; const [name, prov, , paro] = R.munis[code];
-  const L = R.months.length - 1; const v = viviendaOf(code); const k = getCalor().prov[prov];
-  const fuel = cheapest(await getCarburantes(), code, "g", 1);
-  const yoy = paro[L] != null && paro[L - 12] ? (paro[L]! / paro[L - 12]! - 1) * 100 : null;
-  const quick = ["28079", "08019", "41091", "46250", "26089", "50297"].filter((c) => R.munis[c]);
-  const themes = SECTIONS.filter((s) => s.id !== "alertas");
+  const R = getRadar(); const total = Object.keys(R.munis).length;
+  const code = "26089"; const [name, prov, pop, paro] = R.munis[code]; const L = R.months.length - 1;
+  const [hoy, carb] = await Promise.all([getHoy(), getCarburantes()]);
+  const v = viviendaOf(code); const k = getCalor().prov[prov]; const fuel = cheapest(carb, code, "g", 1); const tw = gemelos(code)[0];
+  const quick = ["28079", "08019", "41091", "46250", "50297"].filter((c) => R.munis[c]);
+  const B = Object.fromEntries(BLOCKS.map((b) => [b.id, b]));
+  const ex = muniHref(code, name);
+  const preview = [
+    { b: B.vivienda, v: v ? `${n0.format(v[3])} €/mes` : "—", l: "alquiler mediano" },
+    { b: B.precios, v: fuel.items[0] ? `${n2.format(fuel.items[0].v * 50)} €` : "—", l: "50 L de gasóleo hoy" },
+    { b: B.trabajo, v: paro[L] != null ? n0.format(paro[L]!) : "—", l: "parados registrados" },
+    { b: B.poblacion, v: pop ? n0.format(pop) : "—", l: "habitantes" },
+    { b: B.clima, v: k ? `${n1.format(k.d35b)} días` : "—", l: "a 35 °C o más al año" },
+    { b: B.comparar, v: tw ? R.munis[tw.code][0] : "—", l: "su municipio gemelo" },
+  ];
+  const today = dateEs.format(new Date());
 
   return (
-    <div className="space-y-12">
-      <section className="dv-glow -mx-4 -mt-8 px-4 pb-2 pt-10 text-center" aria-labelledby="hero-t">
-        <h1 id="hero-t" className="dv-display text-4xl sm:text-7xl">Tu municipio, <span className="dv-grad">en datos vivos</span></h1>
-        <p className="dv-one mx-auto mt-4">Escribe dónde vives: casa, bolsillo, trabajo, gente y clima, con datos oficiales.</p>
-        <div className="mx-auto mt-6 flex max-w-xl justify-center text-left"><MuniSearch current="" path="/municipio" label="¿Dónde vives?" /></div>
+    <div className="space-y-14">
+      <section className="dv-glow -mx-4 -mt-8 px-4 pb-2 pt-12 text-center" aria-labelledby="hero-t">
+        <p className="dv-eyebrow">{n0.format(total)} municipios · datos oficiales</p>
+        <h1 id="hero-t" className="dv-display mt-2 text-5xl sm:text-7xl">¿Dónde <span className="dv-grad">vives</span>?</h1>
+        <p className="dv-one mx-auto mt-4">Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima.</p>
+        <div id="buscar" className="mx-auto mt-6 flex max-w-xl justify-center text-left"><MuniSearch current="" path="/municipio" label="Tu municipio" /></div>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           <MyPlaceLink className="dv-chip no-underline" />
           {quick.map((c) => <Link key={c} href={muniHref(c, R.munis[c][0])} className="dv-chip no-underline">{R.munis[c][0]}</Link>)}
         </div>
       </section>
 
-      <section aria-labelledby="ej-t">
-        <p id="ej-t" className="text-[15px] text-muted">Así es una ficha · ejemplo: <b className="text-text">{name}</b> <Link href={muniHref(code, name)} className="font-semibold text-accent">abrir →</Link></p>
-        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Kpi icon="🏠" label="Alquiler mediano" value={v ? n0.format(v[3]) : "—"} unit="€/mes" hint={v ? `${n1.format((v[3] / (v[8] / 12)) * 100)} % de los ingresos de un hogar` : undefined} href={muniHref(code, name) + "#casa"} size="md" />
-          <Kpi icon="💼" label={`Paro registrado · ${monthShort(R.months[L])}`} value={paro[L] != null ? n0.format(paro[L]!) : "—"} size="md" href={muniHref(code, name) + "#trabajo"}
-            delta={yoy != null ? { text: `${n1.format(Math.abs(yoy))} % en un año`, dir: yoy > 0 ? "up" : "down", good: yoy < 0 } : null} />
-          <Kpi icon="⛽" label="50 L de gasóleo hoy" value={fuel.items[0] ? n2.format(fuel.items[0].v * 50) : "—"} unit="€" hint={fuel.items[0] ? `en la más barata (${fuel.items[0].r})` : undefined} size="md" href="/deposito" />
-          <Kpi icon="🌡️" label="Días de 35 °C al año" value={k ? n1.format(k.d35b) : "—"} hint={k ? `antes ${n1.format(k.d35a)} (1961-1990)` : undefined} size="md" href="/calor" />
+      <section aria-labelledby="hoy-t">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 id="hoy-t" className="font-display text-3xl font-bold tracking-tight">Hoy en los datos</h2>
+          <p className="text-sm capitalize-first text-muted">{today} · último dato publicado</p>
         </div>
-      </section>
-
-      <section aria-labelledby="temas-t">
-        <h2 id="temas-t" className="font-display text-3xl font-bold tracking-tight">¿Qué quieres saber?</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {themes.map((s) => (
-            <li key={s.id} className="card p-4" style={{ boxShadow: `inset 0 4px 0 ${s.color}` }}>
-              <h3 className="font-display text-lg font-bold"><span aria-hidden="true">{s.icon}</span> {s.title}</h3>
-              <ul className="mt-2">
-                {s.items.map((i) => (
-                  <li key={i.href} className="border-t border-border">
-                    <Link href={i.href} className="flex items-center justify-between gap-2 py-2 text-[14.5px] text-text no-underline hover:text-accent">
-                      <span>{i.nav}</span>{i.isNew ? <span className="dv-new">nuevo</span> : <span aria-hidden="true" className="text-faint">→</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {hoy.map((c) => (
+            <li key={c.id}>
+              <Link href={c.href} className="card flex h-full flex-col p-5 text-text no-underline hover:border-accent" style={{ boxShadow: `inset 0 3px 0 ${c.color}` }}>
+                <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-muted"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: c.color }} />{c.topic}</span>
+                <span className="font-display mt-2 text-[17px] font-bold leading-snug">{c.title}</span>
+                <span className="dv-bignum mt-2 text-5xl">{c.value}{c.unit ? <small className="ml-1 text-base font-semibold text-muted">{c.unit}</small> : null}</span>
+                {c.badge ? <span className={`mt-2 inline-flex w-fit rounded-full bg-surface-2 px-2.5 py-0.5 text-[13px] font-bold ${c.badge.good === null ? "text-muted" : c.badge.good ? "text-ok" : "text-danger"}`}>{c.badge.tone === "up" ? "▲" : c.badge.tone === "down" ? "▼" : "="} {c.badge.text}</span> : null}
+                {c.viz ? <span className="mt-3 block"><Spark v={c.viz.v} kind={c.viz.kind} color={c.color} /></span> : null}
+                <span className="mt-3 text-[13.5px] text-muted">{c.caption}</span>
+                <span className="mt-auto flex items-center justify-between pt-3 text-[12px] text-faint"><span>{c.source}</span><span className="font-bold text-accent">Abrir →</span></span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="como" className="grid gap-3 sm:grid-cols-3">
-        <h2 id="como" className="sr-only">Cómo funciona</h2>
-        {[["🏛️", "Datos oficiales", "INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus, con su fecha."], ["🔒", "Nada tuyo en el servidor", "Tu municipio se recuerda solo en tu navegador. Sin registro ni rastreo."], ["🔔", "Te avisamos", "Alertas por email cuando sale un dato nuevo."]].map(([i, t, d]) => (
-          <div key={t} className="card flex gap-3 p-4"><span aria-hidden="true" className="text-2xl">{i}</span><span><b className="font-display text-[16px]">{t}</b><span className="mt-0.5 block text-[13.5px] text-muted">{d}</span></span></div>
-        ))}
+      <section aria-labelledby="ficha-t">
+        <h2 id="ficha-t" className="font-display text-3xl font-bold tracking-tight">Lo que verás en tu ficha</h2>
+        <p className="mt-1 text-[15px] text-muted">Ejemplo real: <Link href={ex} className="font-semibold text-accent">{name} →</Link></p>
+        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {preview.map((p) => (
+            <li key={p.b.id}>
+              <Link href={`${ex}#${p.b.id}`} className="card block h-full p-4 text-text no-underline hover:border-accent" style={{ boxShadow: `inset 0 3px 0 ${p.b.color}` }}>
+                <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-muted"><span aria-hidden="true">{p.b.icon}</span>{p.b.title}</span>
+                <span className="dv-bignum mt-1 block text-2xl sm:text-3xl">{p.v}</span>
+                <span className="text-[13px] text-muted">{p.l}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-label="Más allá de tu municipio" className="grid gap-4 md:grid-cols-2">
+        <Link href="/explorar" className="dv-hub" style={{ "--c": "#14b8a6" } as React.CSSProperties}>
+          <span aria-hidden="true" className="text-3xl">🗺️</span>
+          <span className="font-display text-2xl font-bold">Explorar España</span>
+          <span className="text-[14.5px] text-muted">{EXPLORAR.map((e) => e.title).join(" · ")}</span>
+        </Link>
+        <Link href="/comparar" className="dv-hub" style={{ "--c": "#0ea5e9" } as React.CSSProperties}>
+          <span aria-hidden="true" className="text-3xl">⚖️</span>
+          <span className="font-display text-2xl font-bold">Comparar</span>
+          <span className="text-[14.5px] text-muted">{COMPARAR.map((e) => e.title).join(" · ")}</span>
+        </Link>
       </section>
 
       <p className="text-center text-[13px] text-muted">
-        📊 <Link href="/metodologia" className="font-semibold text-accent">Metodología y fuentes</Link> · Elaboración propia con datos extraídos del sitio web del INE: <a href="https://www.ine.es" className="underline text-accent" rel="noopener noreferrer">www.ine.es</a>
+        📊 Fuentes: INE · MITECO · MIVAU · SEPE · Banco de España · Eurostat · Open-Meteo/ERA5 · <Link href="/metodologia" className="font-semibold text-accent">Metodología</Link> · Elaboración propia con datos extraídos del sitio web del INE: <a href="https://www.ine.es" className="underline text-accent" rel="noopener noreferrer">www.ine.es</a>
       </p>
     </div>
   );
