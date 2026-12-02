@@ -37,6 +37,27 @@ export default function Metodologia() {
         (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=76140">76140</a>) y población residente de la Estadística Continua de Población
         (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56940">56940</a>). La población se muestra en índice base 100 para comparar con España.
       </p>
+      <h2>La pirámide del tiempo</h2>
+      <p>
+        Población residente por edad simple y sexo a 1 de enero de la Estadística Continua de Población (tabla <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56934">56934</a>) hasta el último año
+        observado, y Proyecciones de Población del INE (tabla <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=36643">36643</a>) desde el año siguiente. Entre 1971 y 1980 el INE solo publica el grupo
+        «85 y más»; para dibujar esas barras lo repartimos por edad con la forma de 1990 (el total no cambia). Las dos fuentes parten de bases
+        distintas, por lo que puede verse un pequeño salto en el primer año proyectado. Las generaciones se asignan por año de nacimiento aproximado.
+      </p>
+      <h2>España se mueve y Duelo de territorios</h2>
+      <p>
+        Población provincial desde 1971 (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56945">56945</a>), edad media (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=3199">3199</a>), índice de envejecimiento (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=1489">1489</a>), esperanza de vida al nacer
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=1485">1485</a>) y tasa de paro trimestral de la EPA (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65349">65349</a>). En el duelo, el marcador cuenta en cuántos de cinco indicadores una provincia
+        está mejor que la otra; es un recurso divulgativo, no una estadística oficial. Contornos provinciales del Instituto Geográfico Nacional
+        («Unidades administrativas», WFS INSPIRE, CC BY 4.0), simplificados con mapshaper; Canarias se desplaza a un recuadro.
+      </p>
+      <h2>Tu vida en datos</h2>
+      <p>
+        Personas por edad y provincia (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56945">56945</a>, último 1 de enero), tablas de mortalidad de España por sexo (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=27153">27153</a>: esperanza de vida y
+        supervivientes a cada edad), percentiles de la ganancia anual por comunidad autónoma de la Encuesta Anual de Estructura Salarial (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=28191">28191</a>)
+        e IPC general y de vivienda en alquiler (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=24077">24077</a> y <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=24079">24079</a>, desde enero de 2002). El percentil de tu sueldo se aproxima interpolando
+        linealmente entre los percentiles publicados (10, 25, 50, 75 y 90). Todo se calcula en tu navegador: no se envía ni se guarda nada.
+      </p>
       <h2>Alertas</h2>
       <p>
         Cada día, a las 9:20 (hora peninsular de invierno; 10:20 en verano), consultamos el calendario oficial de publicaciones del INE.
@@ -44,7 +65,7 @@ export default function Metodologia() {
         a quien tenga una alerta de «nuevo dato», y a quien tenga un umbral si el dato lo cumple. Nunca enviamos dos avisos del mismo periodo.
       </p>
       <h2>Caché y actualización</h2>
-      <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas.</p>
+      <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, duelo y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
     </Prose>
   );
 }
