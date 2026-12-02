@@ -1,4 +1,4 @@
-// Orígenes y analizadores de los datos cruzados de DatoVivo (vivienda, Europa, radar municipal).
+// Orígenes y analizadores de los datos cruzados de DatoVivo (vivienda, Europa, ficha municipal).
 // Módulo JS puro: lo usan el servidor (datos en vivo con revalidación) y scripts/build-cruces.mjs (instantáneas).
 // Lista blanca: solo se piden estas URL fijas; ningún parámetro de usuario llega a una URL externa (sin SSRF).
 
@@ -14,30 +14,40 @@ export const URLS = {
 /** Fichas de fuente (atribución con licencia) que se muestran en cada vista. */
 export const SOURCES = {
   serpavi: {
-    org: "Ministerio de Vivienda y Agenda Urbana (MIVAU)", name: "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda (SERPAVI), fichero VDP001",
+    short: "MIVAU (SERPAVI)", org: "Ministerio de Vivienda y Agenda Urbana (MIVAU)", name: "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda (SERPAVI), fichero VDP001",
     url: "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi",
     license: "Reutilización autorizada citando la fuente y la fecha de última actualización (aviso legal del MIVAU)", licenseUrl: "https://www.mivau.gob.es/ministerio/aviso-legal",
   },
   tasado: {
-    org: "Ministerio de Vivienda y Agenda Urbana (MIVAU)", name: "Valor tasado medio de vivienda libre (€/m²), fichero VDP006",
+    short: "MIVAU (valor tasado)", org: "Ministerio de Vivienda y Agenda Urbana (MIVAU)", name: "Valor tasado medio de vivienda libre (€/m²), fichero VDP006",
     url: "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv", license: "Reutilización autorizada citando la fuente y la fecha de última actualización (aviso legal del MIVAU)", licenseUrl: "https://www.mivau.gob.es/ministerio/aviso-legal",
   },
   euribor: {
-    org: "Banco de España", name: "Euríbor a un año (serie D_1NBAF472), tipos de referencia oficiales del mercado hipotecario",
+    short: "Banco de España", org: "Banco de España", name: "Euríbor a un año (serie D_1NBAF472), tipos de referencia oficiales del mercado hipotecario",
     url: "https://www.bde.es/webbe/es/estadisticas/temas/tipos-interes.html",
     license: "Reutilización permitida citando al Banco de España como fuente y sin alterar los datos", licenseUrl: "https://www.bde.es/wbe/es/pie/aviso-legal/",
   },
   sepe: {
-    org: "Servicio Público de Empleo Estatal (SEPE)", name: "Paro registrado por municipios", url: "https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio",
+    short: "SEPE", org: "Servicio Público de Empleo Estatal (SEPE)", name: "Paro registrado por municipios", url: "https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio",
     license: "Creative Commons Atribución 4.0 (CC BY 4.0)", licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.es",
   },
   eurostat: {
-    org: "Eurostat (Comisión Europea)", name: "Estadísticas regionales NUTS 2: nama_10r_2gdp, lfst_r_lfu3rt, demo_r_pjanind2, demo_r_mlifexp, edat_lfse_04",
+    short: "Eurostat", org: "Eurostat (Comisión Europea)", name: "Estadísticas regionales NUTS 2: nama_10r_2gdp, lfst_r_lfu3rt, demo_r_pjanind2, demo_r_mlifexp, edat_lfse_04",
     url: "https://ec.europa.eu/eurostat/web/regions/database",
     license: "Reutilización libre con reconocimiento de la fuente (Decisión 2011/833/UE)", licenseUrl: "https://ec.europa.eu/eurostat/help/copyright-notice",
   },
+  miteco: {
+    short: "MITECO", org: "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO)", name: "Precios de carburantes en las estaciones de servicio (servicio REST de la Dirección General de Energía)",
+    url: "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/help",
+    license: "Reutilización libre citando el origen de los datos y la fecha de actualización (aviso legal de datos abiertos del MITECO)", licenseUrl: "https://www.datosabiertos.miteco.gob.es/es/aviso-legal.html",
+  },
+  openmeteo: {
+    short: "Open-Meteo / Copernicus ERA5", org: "Open-Meteo, con datos ERA5 del Copernicus Climate Change Service (C3S)", name: "Historical Weather API: temperaturas máximas y mínimas diarias 1961-2025 (reanálisis ERA5)",
+    url: "https://open-meteo.com/en/docs/historical-weather-api",
+    license: "Creative Commons Atribución 4.0 (CC BY 4.0); API gratuita solo para uso no comercial. Contiene información modificada del Copernicus Climate Change Service", licenseUrl: "https://open-meteo.com/en/licence",
+  },
   ine: {
-    org: "Instituto Nacional de Estadística (INE)", name: "Atlas de Distribución de Renta de los Hogares, Padrón continuo e IPC",
+    short: "INE", org: "Instituto Nacional de Estadística (INE)", name: "Atlas de Distribución de Renta de los Hogares, Padrón continuo e IPC",
     url: "https://www.ine.es", license: "Reutilización citando la fuente (aviso legal del INE)", licenseUrl: "https://www.ine.es/aviso_legal",
   },
 };

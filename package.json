@@ -13,7 +13,9 @@
     "test:ipc": "node scripts/check-ipc.mjs",
     "viz:data": "node scripts/build-viz-data.mjs",
     "viz:map": "node scripts/build-map.mjs",
-    "cruces:data": "node scripts/build-cruces.mjs"
+    "cruces:data": "node scripts/build-cruces.mjs",
+    "calor:data": "node scripts/build-calor.mjs",
+    "carburantes:data": "node scripts/build-carburantes.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

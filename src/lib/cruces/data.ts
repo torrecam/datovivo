@@ -43,7 +43,7 @@ export const getEuropa = () => liveOr<Europa>("europa", async () => (await src.l
 export const getVivienda = (): Vivienda & Meta => ({ ...(vivSnap as unknown as Vivienda & { fetchedAt: string }), live: false });
 export const getRadar = (): Radar & Meta => ({ ...(radarSnap as unknown as Radar & { fetchedAt: string }), live: false });
 
-export const SOURCES = src.SOURCES as Record<string, { org: string; name: string; url: string; license: string; licenseUrl: string }>;
+export const SOURCES = src.SOURCES as Record<string, { short: string; org: string; name: string; url: string; license: string; licenseUrl: string }>;
 
 /** Último dato de una serie {clave ordenable: valor}. */
 export function lastOf(o: Record<string, number>) { const k = Object.keys(o).sort().pop()!; return { k, v: o[k] }; }

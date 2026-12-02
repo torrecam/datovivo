@@ -57,6 +57,7 @@ export const getLifeBase = () => liveOr<LifeBase>("vida", () => src.loadLifeBase
 /** Edades por provincia: dos consultas muy pesadas (≈1,5 MB y ~45 s cada una) que superan los límites de caché y de
  *  tiempo de generación, así que se sirve la instantánea anual (se renueva con `npm run viz:data` tras cada publicación de enero). */
 export const getProvAges = async (): Promise<WithMeta<ProvAges>> => ({ ...(agesSnap as unknown as ProvAges & { fetchedAt: string }), live: false });
+export const getProvAgesSnapshot = () => agesSnap as unknown as ProvAges & { fetchedAt: string };
 export const PROV_CCAA: Record<string, string> = src.PROV_CCAA;
 
 /** Ficha de cada tabla para la nota de fuente (nombre, fecha de última modificación en el INE, enlace). */
