@@ -1,0 +1,6985 @@
+{
+ "generatedAt": "2026-12-02T07:42:43.223Z",
+ "note": "Identificadores de series y tablas del INE. Los valores se consultan en tiempo real.",
+ "ccaa": [
+  {
+   "code": "00",
+   "name": "España",
+   "paro": "EPA452434",
+   "ipc": "IPC290750",
+   "poblacion": "ECP320"
+  },
+  {
+   "code": "01",
+   "name": "Andalucía",
+   "paro": "EPA452440",
+   "ipc": "IPC293659",
+   "poblacion": "ECP115502"
+  },
+  {
+   "code": "02",
+   "name": "Aragón",
+   "paro": "EPA452448",
+   "ipc": "IPC293715",
+   "poblacion": "ECP115501"
+  },
+  {
+   "code": "03",
+   "name": "Principado de Asturias",
+   "paro": "EPA452456",
+   "ipc": "IPC293771",
+   "poblacion": "ECP115500"
+  },
+  {
+   "code": "04",
+   "name": "Illes Balears",
+   "paro": "EPA452464",
+   "ipc": "IPC293827",
+   "poblacion": "ECP115499"
+  },
+  {
+   "code": "05",
+   "name": "Canarias",
+   "paro": "EPA452472",
+   "ipc": "IPC293883",
+   "poblacion": "ECP115498"
+  },
+  {
+   "code": "06",
+   "name": "Cantabria",
+   "paro": "EPA452480",
+   "ipc": "IPC293939",
+   "poblacion": "ECP115497"
+  },
+  {
+   "code": "07",
+   "name": "Castilla y León",
+   "paro": "EPA452488",
+   "ipc": "IPC293995",
+   "poblacion": "ECP115496"
+  },
+  {
+   "code": "08",
+   "name": "Castilla-La Mancha",
+   "paro": "EPA452496",
+   "ipc": "IPC294051",
+   "poblacion": "ECP115495"
+  },
+  {
+   "code": "09",
+   "name": "Cataluña",
+   "paro": "EPA452504",
+   "ipc": "IPC294107",
+   "poblacion": "ECP115494"
+  },
+  {
+   "code": "10",
+   "name": "Comunitat Valenciana",
+   "paro": "EPA452512",
+   "ipc": "IPC294163",
+   "poblacion": "ECP115493"
+  },
+  {
+   "code": "11",
+   "name": "Extremadura",
+   "paro": "EPA452520",
+   "ipc": "IPC294219",
+   "poblacion": "ECP115492"
+  },
+  {
+   "code": "12",
+   "name": "Galicia",
+   "paro": "EPA452528",
+   "ipc": "IPC294275",
+   "poblacion": "ECP115491"
+  },
+  {
+   "code": "13",
+   "name": "Comunidad de Madrid",
+   "paro": "EPA452536",
+   "ipc": "IPC294331",
+   "poblacion": "ECP115490"
+  },
+  {
+   "code": "14",
+   "name": "Región de Murcia",
+   "paro": "EPA452544",
+   "ipc": "IPC294387",
+   "poblacion": "ECP115489"
+  },
+  {
+   "code": "15",
+   "name": "Comunidad Foral de Navarra",
+   "paro": "EPA452552",
+   "ipc": "IPC294443",
+   "poblacion": "ECP115488"
+  },
+  {
+   "code": "16",
+   "name": "País Vasco",
+   "paro": "EPA452560",
+   "ipc": "IPC294499",
+   "poblacion": "ECP115487"
+  },
+  {
+   "code": "17",
+   "name": "La Rioja",
+   "paro": "EPA452568",
+   "ipc": "IPC294555",
+   "poblacion": "ECP115486"
+  },
+  {
+   "code": "18",
+   "name": "Ceuta",
+   "paro": "EPA452576",
+   "ipc": "IPC294611",
+   "poblacion": "ECP115485"
+  },
+  {
+   "code": "19",
+   "name": "Melilla",
+   "paro": "EPA452584",
+   "ipc": "IPC293603",
+   "poblacion": "ECP115484"
+  }
+ ],
+ "provincias": [
+  {
+   "code": "00",
+   "name": "España",
+   "tv": "349:16473"
+  },
+  {
+   "code": "01",
+   "name": "Araba/Álava",
+   "tv": "115:2"
+  },
+  {
+   "code": "02",
+   "name": "Albacete",
+   "tv": "115:3"
+  },
+  {
+   "code": "03",
+   "name": "Alicante/Alacant",
+   "tv": "115:4"
+  },
+  {
+   "code": "04",
+   "name": "Almería",
+   "tv": "115:5"
+  },
+  {
+   "code": "05",
+   "name": "Ávila",
+   "tv": "115:6"
+  },
+  {
+   "code": "06",
+   "name": "Badajoz",
+   "tv": "115:7"
+  },
+  {
+   "code": "07",
+   "name": "Illes Balears",
+   "tv": "115:8"
+  },
+  {
+   "code": "08",
+   "name": "Barcelona",
+   "tv": "115:9"
+  },
+  {
+   "code": "09",
+   "name": "Burgos",
+   "tv": "115:10"
+  },
+  {
+   "code": "10",
+   "name": "Cáceres",
+   "tv": "115:11"
+  },
+  {
+   "code": "11",
+   "name": "Cádiz",
+   "tv": "115:12"
+  },
+  {
+   "code": "12",
+   "name": "Castellón/Castelló",
+   "tv": "115:13"
+  },
+  {
+   "code": "13",
+   "name": "Ciudad Real",
+   "tv": "115:14"
+  },
+  {
+   "code": "14",
+   "name": "Córdoba",
+   "tv": "115:15"
+  },
+  {
+   "code": "15",
+   "name": "A Coruña",
+   "tv": "115:16"
+  },
+  {
+   "code": "16",
+   "name": "Cuenca",
+   "tv": "115:17"
+  },
+  {
+   "code": "17",
+   "name": "Girona",
+   "tv": "115:18"
+  },
+  {
+   "code": "18",
+   "name": "Granada",
+   "tv": "115:19"
+  },
+  {
+   "code": "19",
+   "name": "Guadalajara",
+   "tv": "115:20"
+  },
+  {
+   "code": "20",
+   "name": "Gipuzkoa",
+   "tv": "115:21"
+  },
+  {
+   "code": "21",
+   "name": "Huelva",
+   "tv": "115:22"
+  },
+  {
+   "code": "22",
+   "name": "Huesca",
+   "tv": "115:23"
+  },
+  {
+   "code": "23",
+   "name": "Jaén",
+   "tv": "115:24"
+  },
+  {
+   "code": "24",
+   "name": "León",
+   "tv": "115:25"
+  },
+  {
+   "code": "25",
+   "name": "Lleida",
+   "tv": "115:26"
+  },
+  {
+   "code": "26",
+   "name": "La Rioja",
+   "tv": "115:27"
+  },
+  {
+   "code": "27",
+   "name": "Lugo",
+   "tv": "115:28"
+  },
+  {
+   "code": "28",
+   "name": "Madrid",
+   "tv": "115:29"
+  },
+  {
+   "code": "29",
+   "name": "Málaga",
+   "tv": "115:30"
+  },
+  {
+   "code": "30",
+   "name": "Murcia",
+   "tv": "115:31"
+  },
+  {
+   "code": "31",
+   "name": "Navarra",
+   "tv": "115:32"
+  },
+  {
+   "code": "32",
+   "name": "Ourense",
+   "tv": "115:53"
+  },
+  {
+   "code": "33",
+   "name": "Asturias",
+   "tv": "115:33"
+  },
+  {
+   "code": "34",
+   "name": "Palencia",
+   "tv": "115:34"
+  },
+  {
+   "code": "35",
+   "name": "Las Palmas",
+   "tv": "115:35"
+  },
+  {
+   "code": "36",
+   "name": "Pontevedra",
+   "tv": "115:36"
+  },
+  {
+   "code": "37",
+   "name": "Salamanca",
+   "tv": "115:37"
+  },
+  {
+   "code": "38",
+   "name": "Santa Cruz de Tenerife",
+   "tv": "115:38"
+  },
+  {
+   "code": "39",
+   "name": "Cantabria",
+   "tv": "115:39"
+  },
+  {
+   "code": "40",
+   "name": "Segovia",
+   "tv": "115:40"
+  },
+  {
+   "code": "41",
+   "name": "Sevilla",
+   "tv": "115:41"
+  },
+  {
+   "code": "42",
+   "name": "Soria",
+   "tv": "115:42"
+  },
+  {
+   "code": "43",
+   "name": "Tarragona",
+   "tv": "115:43"
+  },
+  {
+   "code": "44",
+   "name": "Teruel",
+   "tv": "115:44"
+  },
+  {
+   "code": "45",
+   "name": "Toledo",
+   "tv": "115:45"
+  },
+  {
+   "code": "46",
+   "name": "Valencia/València",
+   "tv": "115:46"
+  },
+  {
+   "code": "47",
+   "name": "Valladolid",
+   "tv": "115:47"
+  },
+  {
+   "code": "48",
+   "name": "Bizkaia",
+   "tv": "115:48"
+  },
+  {
+   "code": "49",
+   "name": "Zamora",
+   "tv": "115:49"
+  },
+  {
+   "code": "50",
+   "name": "Zaragoza",
+   "tv": "115:50"
+  },
+  {
+   "code": "51",
+   "name": "Ceuta",
+   "tv": "115:51"
+  },
+  {
+   "code": "52",
+   "name": "Melilla",
+   "tv": "115:52"
+  }
+ ],
+ "grupos": [
+  {
+   "code": "01",
+   "name": "Alimentos y bebidas no alcohólicas"
+  },
+  {
+   "code": "02",
+   "name": "Bebidas alcohólicas y tabaco"
+  },
+  {
+   "code": "03",
+   "name": "Vestido y calzado"
+  },
+  {
+   "code": "04",
+   "name": "Vivienda, agua, electricidad, gas y otros combustibles"
+  },
+  {
+   "code": "05",
+   "name": "Muebles, artículos del hogar y artículos para el mantenimiento corriente del hogar"
+  },
+  {
+   "code": "06",
+   "name": "Sanidad"
+  },
+  {
+   "code": "07",
+   "name": "Transporte"
+  },
+  {
+   "code": "08",
+   "name": "Información y comunicaciones"
+  },
+  {
+   "code": "09",
+   "name": "Actividades recreativas, deporte y cultura"
+  },
+  {
+   "code": "10",
+   "name": "Enseñanza"
+  },
+  {
+   "code": "11",
+   "name": "Restaurantes y servicios de alojamiento"
+  },
+  {
+   "code": "12",
+   "name": "Seguros y servicios financieros"
+  },
+  {
+   "code": "13",
+   "name": "Cuidado personal, protección social, y bienes y servicios diversos"
+  }
+ ],
+ "adrhTables": {
+  "10": 30935,
+  "11": 30944,
+  "12": 30962,
+  "13": 30971,
+  "14": 30980,
+  "15": 30989,
+  "16": 30998,
+  "17": 31016,
+  "18": 31025,
+  "19": 31034,
+  "20": 31007,
+  "21": 31043,
+  "22": 31052,
+  "23": 31061,
+  "24": 31070,
+  "25": 31079,
+  "26": 31169,
+  "27": 31088,
+  "28": 31097,
+  "29": 31106,
+  "30": 31115,
+  "31": 31124,
+  "32": 31133,
+  "33": 30860,
+  "34": 31142,
+  "35": 31151,
+  "36": 31160,
+  "37": 31178,
+  "38": 31187,
+  "39": 30953,
+  "40": 31196,
+  "41": 31205,
+  "42": 31214,
+  "43": 31223,
+  "44": 31232,
+  "45": 31241,
+  "46": 31250,
+  "47": 31259,
+  "48": 30917,
+  "49": 31268,
+  "50": 31277,
+  "51": 31286,
+  "52": 31295,
+  "02": 30656,
+  "03": 30833,
+  "04": 30842,
+  "01": 30851,
+  "05": 30869,
+  "06": 30878,
+  "07": 30887,
+  "08": 30896,
+  "09": 30926
+ },
+ "municipios": [
+  {
+   "code": "30002",
+   "name": "Abarán",
+   "ipva": "IPVA8727",
+   "prov": "30",
+   "adrh": "ADRH94883",
+   "adrhTable": 31115,
+   "vte": "VTE28267"
+  },
+  {
+   "code": "08001",
+   "name": "Abrera",
+   "ipva": "IPVA9068",
+   "prov": "08",
+   "adrh": "ADRH102301",
+   "adrhTable": 30896,
+   "vte": "VTE31976"
+  },
+  {
+   "code": "38001",
+   "name": "Adeje",
+   "ipva": "IPVA8621",
+   "prov": "38",
+   "adrh": "ADRH92611",
+   "adrhTable": 31187,
+   "vte": "VTE27131"
+  },
+  {
+   "code": "04003",
+   "name": "Adra",
+   "ipva": "IPVA9115",
+   "prov": "04",
+   "adrh": "ADRH103465",
+   "adrhTable": 30842,
+   "vte": "VTE32558"
+  },
+  {
+   "code": "14002",
+   "name": "Aguilar de la Frontera",
+   "ipva": "IPVA8934",
+   "prov": "14",
+   "adrh": "ADRH99925",
+   "adrhTable": 30980,
+   "vte": "VTE30788"
+  },
+  {
+   "code": "30003",
+   "name": "Águilas",
+   "ipva": "IPVA8726",
+   "prov": "30",
+   "adrh": "ADRH94881",
+   "adrhTable": 31115,
+   "vte": "VTE28266"
+  },
+  {
+   "code": "35002",
+   "name": "Agüimes",
+   "ipva": "IPVA8671",
+   "prov": "35",
+   "adrh": "ADRH93527",
+   "adrhTable": 31151,
+   "vte": "VTE27589"
+  },
+  {
+   "code": "03014",
+   "name": "Alacant/Alicante",
+   "ipva": "IPVA9149",
+   "prov": "03",
+   "adrh": "ADRH103725",
+   "adrhTable": 30833,
+   "vte": "VTE32688"
+  },
+  {
+   "code": "28004",
+   "name": "Álamo, El",
+   "ipva": "IPVA10197",
+   "prov": "28",
+   "adrh": "ADRH95443",
+   "adrhTable": 31097,
+   "vte": "VTE28547"
+  },
+  {
+   "code": "46005",
+   "name": "Alaquàs",
+   "ipva": "IPVA8522",
+   "prov": "46",
+   "adrh": "ADRH90049",
+   "adrhTable": 31250,
+   "vte": "VTE25850"
+  },
+  {
+   "code": "02003",
+   "name": "Albacete",
+   "ipva": "IPVA9158",
+   "prov": "02",
+   "adrh": "ADRH103921",
+   "adrhTable": 30656,
+   "vte": "VTE32786"
+  },
+  {
+   "code": "46007",
+   "name": "Albal",
+   "ipva": "IPVA8521",
+   "prov": "46",
+   "adrh": "ADRH90045",
+   "adrhTable": 31250,
+   "vte": "VTE25848"
+  },
+  {
+   "code": "03005",
+   "name": "Albatera",
+   "ipva": "IPVA9152",
+   "prov": "03",
+   "adrh": "ADRH103743",
+   "adrhTable": 30833,
+   "vte": "VTE32697"
+  },
+  {
+   "code": "46011",
+   "name": "Alberic",
+   "ipva": "IPVA8520",
+   "prov": "46",
+   "adrh": "ADRH90037",
+   "adrhTable": 31250,
+   "vte": "VTE25844"
+  },
+  {
+   "code": "18003",
+   "name": "Albolote",
+   "ipva": "IPVA8879",
+   "prov": "18",
+   "adrh": "ADRH98663",
+   "adrhTable": 31025,
+   "vte": "VTE30157"
+  },
+  {
+   "code": "46013",
+   "name": "Alboraia/Alboraya",
+   "ipva": "IPVA8519",
+   "prov": "46",
+   "adrh": "ADRH90033",
+   "adrhTable": 31250,
+   "vte": "VTE25842"
+  },
+  {
+   "code": "04006",
+   "name": "Albox",
+   "ipva": "IPVA9114",
+   "prov": "04",
+   "adrh": "ADRH103459",
+   "adrhTable": 30842,
+   "vte": "VTE32555"
+  },
+  {
+   "code": "41004",
+   "name": "Alcalá de Guadaíra",
+   "ipva": "IPVA8590",
+   "prov": "41",
+   "adrh": "ADRH91875",
+   "adrhTable": 31205,
+   "vte": "VTE26763"
+  },
+  {
+   "code": "28005",
+   "name": "Alcalá de Henares",
+   "ipva": "IPVA8797",
+   "prov": "28",
+   "adrh": "ADRH95441",
+   "adrhTable": 31097,
+   "vte": "VTE28546"
+  },
+  {
+   "code": "41005",
+   "name": "Alcalá del Río",
+   "ipva": "IPVA8589",
+   "prov": "41",
+   "adrh": "ADRH91873",
+   "adrhTable": 31205,
+   "vte": "VTE26762"
+  },
+  {
+   "code": "23002",
+   "name": "Alcalá la Real",
+   "ipva": "IPVA8834",
+   "prov": "23",
+   "adrh": "ADRH97007",
+   "adrhTable": 31061,
+   "vte": "VTE29329"
+  },
+  {
+   "code": "30005",
+   "name": "Alcantarilla",
+   "ipva": "IPVA8725",
+   "prov": "30",
+   "adrh": "ADRH94877",
+   "adrhTable": 31115,
+   "vte": "VTE28264"
+  },
+  {
+   "code": "44013",
+   "name": "Alcañiz",
+   "ipva": "IPVA8536",
+   "prov": "44",
+   "adrh": "ADRH90913",
+   "adrhTable": 31232,
+   "vte": "VTE26282"
+  },
+  {
+   "code": "46015",
+   "name": "Alcàsser",
+   "ipva": "IPVA8518",
+   "prov": "46",
+   "adrh": "ADRH90029",
+   "adrhTable": 31250,
+   "vte": "VTE25840"
+  },
+  {
+   "code": "23003",
+   "name": "Alcaudete",
+   "ipva": "IPVA8833",
+   "prov": "23",
+   "adrh": "ADRH97005",
+   "adrhTable": 31061,
+   "vte": "VTE29328"
+  },
+  {
+   "code": "13005",
+   "name": "Alcázar de San Juan",
+   "ipva": "IPVA8946",
+   "prov": "13",
+   "adrh": "ADRH100123",
+   "adrhTable": 30971,
+   "vte": "VTE30887"
+  },
+  {
+   "code": "30902",
+   "name": "Alcázares, Los",
+   "ipva": "IPVA8697",
+   "prov": "30",
+   "adrh": "ADRH94797",
+   "adrhTable": 31115,
+   "vte": "VTE28224"
+  },
+  {
+   "code": "28006",
+   "name": "Alcobendas",
+   "ipva": "IPVA8796",
+   "prov": "28",
+   "adrh": "ADRH95439",
+   "adrhTable": 31097,
+   "vte": "VTE28545"
+  },
+  {
+   "code": "03009",
+   "name": "Alcoi/Alcoy",
+   "ipva": "IPVA9151",
+   "prov": "03",
+   "adrh": "ADRH103735",
+   "adrhTable": 30833,
+   "vte": "VTE32693"
+  },
+  {
+   "code": "12005",
+   "name": "Alcora, l'",
+   "ipva": "IPVA8957",
+   "prov": "12",
+   "adrh": "ADRH100395",
+   "adrhTable": 30962,
+   "vte": "VTE31023"
+  },
+  {
+   "code": "28007",
+   "name": "Alcorcón",
+   "ipva": "IPVA8795",
+   "prov": "28",
+   "adrh": "ADRH95437",
+   "adrhTable": 31097,
+   "vte": "VTE28544"
+  },
+  {
+   "code": "07003",
+   "name": "Alcúdia",
+   "ipva": "IPVA9092",
+   "prov": "07",
+   "adrh": "ADRH102431",
+   "adrhTable": 30887,
+   "vte": "VTE32041"
+  },
+  {
+   "code": "46019",
+   "name": "Alcúdia, l'",
+   "ipva": "IPVA8516",
+   "prov": "46",
+   "adrh": "ADRH90021",
+   "adrhTable": 31250,
+   "vte": "VTE25836"
+  },
+  {
+   "code": "46021",
+   "name": "Aldaia",
+   "ipva": "IPVA8515",
+   "prov": "46",
+   "adrh": "ADRH90017",
+   "adrhTable": 31250,
+   "vte": "VTE25834"
+  },
+  {
+   "code": "08003",
+   "name": "Alella",
+   "ipva": "IPVA10209",
+   "prov": "08",
+   "adrh": "ADRH102297",
+   "adrhTable": 30896,
+   "vte": "VTE31974"
+  },
+  {
+   "code": "46022",
+   "name": "Alfafar",
+   "ipva": "IPVA8514",
+   "prov": "46",
+   "adrh": "ADRH90015",
+   "adrhTable": 31250,
+   "vte": "VTE25833"
+  },
+  {
+   "code": "03011",
+   "name": "Alfàs del Pi, l'",
+   "ipva": "IPVA9150",
+   "prov": "03",
+   "adrh": "ADRH103731",
+   "adrhTable": 30833,
+   "vte": "VTE32691"
+  },
+  {
+   "code": "41007",
+   "name": "Algaba, La",
+   "ipva": "IPVA8588",
+   "prov": "41",
+   "adrh": "ADRH91869",
+   "adrhTable": 31205,
+   "vte": "VTE26760"
+  },
+  {
+   "code": "11004",
+   "name": "Algeciras",
+   "ipva": "IPVA8978",
+   "prov": "11",
+   "adrh": "ADRH100485",
+   "adrhTable": 30944,
+   "vte": "VTE31068"
+  },
+  {
+   "code": "46029",
+   "name": "Algemesí",
+   "ipva": "IPVA8513",
+   "prov": "46",
+   "adrh": "ADRH90001",
+   "adrhTable": 31250,
+   "vte": "VTE25826"
+  },
+  {
+   "code": "28009",
+   "name": "Algete",
+   "ipva": "IPVA8794",
+   "prov": "28",
+   "adrh": "ADRH95433",
+   "adrhTable": 31097,
+   "vte": "VTE28542"
+  },
+  {
+   "code": "46031",
+   "name": "Alginet",
+   "ipva": "IPVA8512",
+   "prov": "46",
+   "adrh": "ADRH89997",
+   "adrhTable": 31250,
+   "vte": "VTE25824"
+  },
+  {
+   "code": "30007",
+   "name": "Alguazas",
+   "ipva": "IPVA10193",
+   "prov": "30",
+   "adrh": "ADRH94873",
+   "adrhTable": 31115,
+   "vte": "VTE28262"
+  },
+  {
+   "code": "30008",
+   "name": "Alhama de Murcia",
+   "ipva": "IPVA8724",
+   "prov": "30",
+   "adrh": "ADRH94871",
+   "adrhTable": 31115,
+   "vte": "VTE28261"
+  },
+  {
+   "code": "29007",
+   "name": "Alhaurín de la Torre",
+   "ipva": "IPVA8746",
+   "prov": "29",
+   "adrh": "ADRH95079",
+   "adrhTable": 31106,
+   "vte": "VTE28365"
+  },
+  {
+   "code": "29008",
+   "name": "Alhaurín el Grande",
+   "ipva": "IPVA8745",
+   "prov": "29",
+   "adrh": "ADRH95077",
+   "adrhTable": 31106,
+   "vte": "VTE28364"
+  },
+  {
+   "code": "18014",
+   "name": "Alhendín",
+   "ipva": "IPVA10203",
+   "prov": "18",
+   "adrh": "ADRH98645",
+   "adrhTable": 31025,
+   "vte": "VTE30148"
+  },
+  {
+   "code": "21002",
+   "name": "Aljaraque",
+   "ipva": "IPVA8853",
+   "prov": "21",
+   "adrh": "ADRH97569",
+   "adrhTable": 31043,
+   "vte": "VTE29610"
+  },
+  {
+   "code": "33002",
+   "name": "Aller",
+   "ipva": "IPVA8691",
+   "prov": "33",
+   "adrh": "ADRH94065",
+   "adrhTable": 30860,
+   "vte": "VTE27858"
+  },
+  {
+   "code": "02009",
+   "name": "Almansa",
+   "ipva": "IPVA9157",
+   "prov": "02",
+   "adrh": "ADRH103909",
+   "adrhTable": 30656,
+   "vte": "VTE32780"
+  },
+  {
+   "code": "12009",
+   "name": "Almassora",
+   "ipva": "IPVA8956",
+   "prov": "12",
+   "adrh": "ADRH100387",
+   "adrhTable": 30962,
+   "vte": "VTE31019"
+  },
+  {
+   "code": "06011",
+   "name": "Almendralejo",
+   "ipva": "IPVA9101",
+   "prov": "06",
+   "adrh": "ADRH102745",
+   "adrhTable": 30878,
+   "vte": "VTE32198"
+  },
+  {
+   "code": "04013",
+   "name": "Almería",
+   "ipva": "IPVA9113",
+   "prov": "04",
+   "adrh": "ADRH103445",
+   "adrhTable": 30842,
+   "vte": "VTE32548"
+  },
+  {
+   "code": "21005",
+   "name": "Almonte",
+   "ipva": "IPVA8852",
+   "prov": "21",
+   "adrh": "ADRH97563",
+   "adrhTable": 31043,
+   "vte": "VTE29607"
+  },
+  {
+   "code": "03015",
+   "name": "Almoradí",
+   "ipva": "IPVA9148",
+   "prov": "03",
+   "adrh": "ADRH103723",
+   "adrhTable": 30833,
+   "vte": "VTE32687"
+  },
+  {
+   "code": "18017",
+   "name": "Almuñécar",
+   "ipva": "IPVA8878",
+   "prov": "18",
+   "adrh": "ADRH98639",
+   "adrhTable": 31025,
+   "vte": "VTE30145"
+  },
+  {
+   "code": "29012",
+   "name": "Álora",
+   "ipva": "IPVA8744",
+   "prov": "29",
+   "adrh": "ADRH95069",
+   "adrhTable": 31106,
+   "vte": "VTE28360"
+  },
+  {
+   "code": "19024",
+   "name": "Alovera",
+   "ipva": "IPVA8858",
+   "prov": "19",
+   "adrh": "ADRH98281",
+   "adrhTable": 31034,
+   "vte": "VTE29966"
+  },
+  {
+   "code": "28010",
+   "name": "Alpedrete",
+   "ipva": "IPVA8793",
+   "prov": "28",
+   "adrh": "ADRH95431",
+   "adrhTable": 31097,
+   "vte": "VTE28541"
+  },
+  {
+   "code": "03018",
+   "name": "Altea",
+   "ipva": "IPVA9147",
+   "prov": "03",
+   "adrh": "ADRH103717",
+   "adrhTable": 30833,
+   "vte": "VTE32684"
+  },
+  {
+   "code": "46017",
+   "name": "Alzira",
+   "ipva": "IPVA8517",
+   "prov": "46",
+   "adrh": "ADRH90025",
+   "adrhTable": 31250,
+   "vte": "VTE25838"
+  },
+  {
+   "code": "15002",
+   "name": "Ames",
+   "ipva": "IPVA8922",
+   "prov": "15",
+   "adrh": "ADRH99775",
+   "adrhTable": 30989,
+   "vte": "VTE30713"
+  },
+  {
+   "code": "43014",
+   "name": "Amposta",
+   "ipva": "IPVA8551",
+   "prov": "43",
+   "adrh": "ADRH91279",
+   "adrhTable": 31223,
+   "vte": "VTE26465"
+  },
+  {
+   "code": "07005",
+   "name": "Andratx",
+   "ipva": "IPVA9091",
+   "prov": "07",
+   "adrh": "ADRH102427",
+   "adrhTable": 30887,
+   "vte": "VTE32039"
+  },
+  {
+   "code": "23005",
+   "name": "Andújar",
+   "ipva": "IPVA8832",
+   "prov": "23",
+   "adrh": "ADRH97001",
+   "adrhTable": 31061,
+   "vte": "VTE29326"
+  },
+  {
+   "code": "29015",
+   "name": "Antequera",
+   "ipva": "IPVA8743",
+   "prov": "29",
+   "adrh": "ADRH95063",
+   "adrhTable": 31106,
+   "vte": "VTE28357"
+  },
+  {
+   "code": "35003",
+   "name": "Antigua",
+   "ipva": "IPVA8670",
+   "prov": "35",
+   "adrh": "ADRH93525",
+   "adrhTable": 31151,
+   "vte": "VTE27588"
+  },
+  {
+   "code": "41011",
+   "name": "Arahal",
+   "ipva": "IPVA8587",
+   "prov": "41",
+   "adrh": "ADRH91861",
+   "adrhTable": 31205,
+   "vte": "VTE26756"
+  },
+  {
+   "code": "09018",
+   "name": "Aranda de Duero",
+   "ipva": "IPVA8985",
+   "prov": "09",
+   "adrh": "ADRH101655",
+   "adrhTable": 30926,
+   "vte": "VTE31653"
+  },
+  {
+   "code": "28013",
+   "name": "Aranjuez",
+   "ipva": "IPVA8792",
+   "prov": "28",
+   "adrh": "ADRH95425",
+   "adrhTable": 31097,
+   "vte": "VTE28538"
+  },
+  {
+   "code": "30009",
+   "name": "Archena",
+   "ipva": "IPVA8723",
+   "prov": "30",
+   "adrh": "ADRH94869",
+   "adrhTable": 31115,
+   "vte": "VTE28260"
+  },
+  {
+   "code": "11006",
+   "name": "Arcos de la Frontera",
+   "ipva": "IPVA8977",
+   "prov": "11",
+   "adrh": "ADRH100481",
+   "adrhTable": 30944,
+   "vte": "VTE31066"
+  },
+  {
+   "code": "08006",
+   "name": "Arenys de Mar",
+   "ipva": "IPVA9067",
+   "prov": "08",
+   "adrh": "ADRH102291",
+   "adrhTable": 30896,
+   "vte": "VTE31971"
+  },
+  {
+   "code": "28014",
+   "name": "Arganda del Rey",
+   "ipva": "IPVA8791",
+   "prov": "28",
+   "adrh": "ADRH95423",
+   "adrhTable": 31097,
+   "vte": "VTE28537"
+  },
+  {
+   "code": "08009",
+   "name": "Argentona",
+   "ipva": "IPVA9066",
+   "prov": "08",
+   "adrh": "ADRH102285",
+   "adrhTable": 30896,
+   "vte": "VTE31968"
+  },
+  {
+   "code": "18021",
+   "name": "Armilla",
+   "ipva": "IPVA8877",
+   "prov": "18",
+   "adrh": "ADRH98633",
+   "adrhTable": 31025,
+   "vte": "VTE30142"
+  },
+  {
+   "code": "26018",
+   "name": "Arnedo",
+   "ipva": "IPVA8808",
+   "prov": "26",
+   "adrh": "ADRH95897",
+   "adrhTable": 31169,
+   "vte": "VTE28774"
+  },
+  {
+   "code": "38006",
+   "name": "Arona",
+   "ipva": "IPVA8620",
+   "prov": "38",
+   "adrh": "ADRH92601",
+   "adrhTable": 31187,
+   "vte": "VTE27126"
+  },
+  {
+   "code": "35004",
+   "name": "Arrecife",
+   "ipva": "IPVA8669",
+   "prov": "35",
+   "adrh": "ADRH93523",
+   "adrhTable": 31151,
+   "vte": "VTE27587"
+  },
+  {
+   "code": "47010",
+   "name": "Arroyo de la Encomienda",
+   "ipva": "IPVA8470",
+   "prov": "47",
+   "adrh": "ADRH89507",
+   "adrhTable": 31259,
+   "vte": "VTE25579"
+  },
+  {
+   "code": "28015",
+   "name": "Arroyomolinos",
+   "ipva": "IPVA8790",
+   "prov": "28",
+   "adrh": "ADRH95421",
+   "adrhTable": 31097,
+   "vte": "VTE28536"
+  },
+  {
+   "code": "15005",
+   "name": "Arteixo",
+   "ipva": "IPVA8921",
+   "prov": "15",
+   "adrh": "ADRH99769",
+   "adrhTable": 30989,
+   "vte": "VTE30710"
+  },
+  {
+   "code": "35006",
+   "name": "Arucas",
+   "ipva": "IPVA8668",
+   "prov": "35",
+   "adrh": "ADRH93519",
+   "adrhTable": 31151,
+   "vte": "VTE27585"
+  },
+  {
+   "code": "03019",
+   "name": "Aspe",
+   "ipva": "IPVA9146",
+   "prov": "03",
+   "adrh": "ADRH103715",
+   "adrhTable": 30833,
+   "vte": "VTE32683"
+  },
+  {
+   "code": "39008",
+   "name": "Astillero, El",
+   "ipva": "IPVA8601",
+   "prov": "39",
+   "adrh": "ADRH92489",
+   "adrhTable": 30953,
+   "vte": "VTE27070"
+  },
+  {
+   "code": "24008",
+   "name": "Astorga",
+   "ipva": "IPVA8819",
+   "prov": "24",
+   "adrh": "ADRH96801",
+   "adrhTable": 31070,
+   "vte": "VTE29226"
+  },
+  {
+   "code": "18022",
+   "name": "Atarfe",
+   "ipva": "IPVA8876",
+   "prov": "18",
+   "adrh": "ADRH98631",
+   "adrhTable": 31025,
+   "vte": "VTE30141"
+  },
+  {
+   "code": "05019",
+   "name": "Ávila",
+   "ipva": "IPVA9102",
+   "prov": "05",
+   "adrh": "ADRH103235",
+   "adrhTable": 30869,
+   "vte": "VTE32443"
+  },
+  {
+   "code": "33004",
+   "name": "Avilés",
+   "ipva": "IPVA8690",
+   "prov": "33",
+   "adrh": "ADRH94061",
+   "adrhTable": 30860,
+   "vte": "VTE27856"
+  },
+  {
+   "code": "21010",
+   "name": "Ayamonte",
+   "ipva": "IPVA8851",
+   "prov": "21",
+   "adrh": "ADRH97553",
+   "adrhTable": 31043,
+   "vte": "VTE29602"
+  },
+  {
+   "code": "19046",
+   "name": "Azuqueca de Henares",
+   "ipva": "IPVA8857",
+   "prov": "19",
+   "adrh": "ADRH98249",
+   "adrhTable": 31034,
+   "vte": "VTE29950"
+  },
+  {
+   "code": "06015",
+   "name": "Badajoz",
+   "ipva": "IPVA9100",
+   "prov": "06",
+   "adrh": "ADRH102737",
+   "adrhTable": 30878,
+   "vte": "VTE32194"
+  },
+  {
+   "code": "08015",
+   "name": "Badalona",
+   "ipva": "IPVA9065",
+   "prov": "08",
+   "adrh": "ADRH102273",
+   "adrhTable": 30896,
+   "vte": "VTE31962"
+  },
+  {
+   "code": "08904",
+   "name": "Badia del Vallès",
+   "ipva": "IPVA8986",
+   "prov": "08",
+   "adrh": "ADRH101683",
+   "adrhTable": 30896,
+   "vte": "VTE31667"
+  },
+  {
+   "code": "14007",
+   "name": "Baena",
+   "ipva": "IPVA8933",
+   "prov": "14",
+   "adrh": "ADRH99915",
+   "adrhTable": 30980,
+   "vte": "VTE30783"
+  },
+  {
+   "code": "23009",
+   "name": "Baeza",
+   "ipva": "IPVA8831",
+   "prov": "23",
+   "adrh": "ADRH96993",
+   "adrhTable": 31061,
+   "vte": "VTE29322"
+  },
+  {
+   "code": "23010",
+   "name": "Bailén",
+   "ipva": "IPVA8830",
+   "prov": "23",
+   "adrh": "ADRH96991",
+   "adrhTable": 31061,
+   "vte": "VTE29321"
+  },
+  {
+   "code": "36003",
+   "name": "Baiona",
+   "ipva": "IPVA8649",
+   "prov": "36",
+   "adrh": "ADRH93457",
+   "adrhTable": 31160,
+   "vte": "VTE27554"
+  },
+  {
+   "code": "25040",
+   "name": "Balaguer",
+   "ipva": "IPVA8813",
+   "prov": "25",
+   "adrh": "ADRH96321",
+   "adrhTable": 31079,
+   "vte": "VTE28986"
+  },
+  {
+   "code": "17015",
+   "name": "Banyoles",
+   "ipva": "IPVA8899",
+   "prov": "17",
+   "adrh": "ADRH99083",
+   "adrhTable": 31016,
+   "vte": "VTE30367"
+  },
+  {
+   "code": "24010",
+   "name": "Bañeza, La",
+   "ipva": "IPVA8818",
+   "prov": "24",
+   "adrh": "ADRH96797",
+   "adrhTable": 31070,
+   "vte": "VTE29224"
+  },
+  {
+   "code": "32008",
+   "name": "Barbadás",
+   "ipva": "IPVA8696",
+   "prov": "32",
+   "adrh": "ADRH94237",
+   "adrhTable": 31133,
+   "vte": "VTE27944"
+  },
+  {
+   "code": "22048",
+   "name": "Barbastro",
+   "ipva": "IPVA8839",
+   "prov": "22",
+   "adrh": "ADRH97335",
+   "adrhTable": 31052,
+   "vte": "VTE29493"
+  },
+  {
+   "code": "11007",
+   "name": "Barbate",
+   "ipva": "IPVA8976",
+   "prov": "11",
+   "adrh": "ADRH100479",
+   "adrhTable": 30944,
+   "vte": "VTE31065"
+  },
+  {
+   "code": "08252",
+   "name": "Barberà del Vallès",
+   "ipva": "IPVA9000",
+   "prov": "08",
+   "adrh": "ADRH101803",
+   "adrhTable": 30896,
+   "vte": "VTE31727"
+  },
+  {
+   "code": "08019",
+   "name": "Barcelona",
+   "ipva": "IPVA9064",
+   "prov": "08",
+   "adrh": "ADRH102265",
+   "adrhTable": 30896,
+   "vte": "VTE31958"
+  },
+  {
+   "code": "32009",
+   "name": "Barco de Valdeorras, O",
+   "ipva": "IPVA8695",
+   "prov": "32",
+   "adrh": "ADRH94235",
+   "adrhTable": 31133,
+   "vte": "VTE27943"
+  },
+  {
+   "code": "45019",
+   "name": "Bargas",
+   "ipva": "IPVA8534",
+   "prov": "45",
+   "adrh": "ADRH90429",
+   "adrhTable": 31241,
+   "vte": "VTE26040"
+  },
+  {
+   "code": "11008",
+   "name": "Barrios, Los",
+   "ipva": "IPVA8975",
+   "prov": "11",
+   "adrh": "ADRH100477",
+   "adrhTable": 30944,
+   "vte": "VTE31064"
+  },
+  {
+   "code": "18023",
+   "name": "Baza",
+   "ipva": "IPVA8875",
+   "prov": "18",
+   "adrh": "ADRH98629",
+   "adrhTable": 31025,
+   "vte": "VTE30140"
+  },
+  {
+   "code": "37046",
+   "name": "Béjar",
+   "ipva": "IPVA8625",
+   "prov": "37",
+   "adrh": "ADRH93247",
+   "adrhTable": 31178,
+   "vte": "VTE27449"
+  },
+  {
+   "code": "46051",
+   "name": "Benaguasil",
+   "ipva": "IPVA8511",
+   "prov": "46",
+   "adrh": "ADRH89957",
+   "adrhTable": 31250,
+   "vte": "VTE25804"
+  },
+  {
+   "code": "29025",
+   "name": "Benalmádena",
+   "ipva": "IPVA8742",
+   "prov": "29",
+   "adrh": "ADRH95043",
+   "adrhTable": 31106,
+   "vte": "VTE28347"
+  },
+  {
+   "code": "49021",
+   "name": "Benavente",
+   "ipva": "IPVA8466",
+   "prov": "49",
+   "adrh": "ADRH88813",
+   "adrhTable": 31268,
+   "vte": "VTE25232"
+  },
+  {
+   "code": "46054",
+   "name": "Benetússer",
+   "ipva": "IPVA8510",
+   "prov": "46",
+   "adrh": "ADRH89951",
+   "adrhTable": 31250,
+   "vte": "VTE25801"
+  },
+  {
+   "code": "12027",
+   "name": "Benicarló",
+   "ipva": "IPVA8955",
+   "prov": "12",
+   "adrh": "ADRH100355",
+   "adrhTable": 30962,
+   "vte": "VTE31003"
+  },
+  {
+   "code": "12028",
+   "name": "Benicàssim/Benicasim",
+   "ipva": "IPVA8954",
+   "prov": "12",
+   "adrh": "ADRH100353",
+   "adrhTable": 30962,
+   "vte": "VTE31002"
+  },
+  {
+   "code": "03031",
+   "name": "Benidorm",
+   "ipva": "IPVA9145",
+   "prov": "03",
+   "adrh": "ADRH103691",
+   "adrhTable": 30833,
+   "vte": "VTE32671"
+  },
+  {
+   "code": "30010",
+   "name": "Beniel",
+   "ipva": "IPVA8722",
+   "prov": "30",
+   "adrh": "ADRH94867",
+   "adrhTable": 31115,
+   "vte": "VTE28259"
+  },
+  {
+   "code": "46060",
+   "name": "Benifaió",
+   "ipva": "IPVA8509",
+   "prov": "46",
+   "adrh": "ADRH89939",
+   "adrhTable": 31250,
+   "vte": "VTE25795"
+  },
+  {
+   "code": "03041",
+   "name": "Benissa",
+   "ipva": "IPVA9144",
+   "prov": "03",
+   "adrh": "ADRH103671",
+   "adrhTable": 30833,
+   "vte": "VTE32661"
+  },
+  {
+   "code": "08022",
+   "name": "Berga",
+   "ipva": "IPVA9063",
+   "prov": "08",
+   "adrh": "ADRH102259",
+   "adrhTable": 30896,
+   "vte": "VTE31955"
+  },
+  {
+   "code": "04029",
+   "name": "Berja",
+   "ipva": "IPVA9112",
+   "prov": "04",
+   "adrh": "ADRH103415",
+   "adrhTable": 30842,
+   "vte": "VTE32533"
+  },
+  {
+   "code": "15009",
+   "name": "Betanzos",
+   "ipva": "IPVA8920",
+   "prov": "15",
+   "adrh": "ADRH99761",
+   "adrhTable": 30989,
+   "vte": "VTE30706"
+  },
+  {
+   "code": "46070",
+   "name": "Bétera",
+   "ipva": "IPVA8508",
+   "prov": "46",
+   "adrh": "ADRH89919",
+   "adrhTable": 31250,
+   "vte": "VTE25785"
+  },
+  {
+   "code": "22061",
+   "name": "Binéfar",
+   "ipva": "IPVA10201",
+   "prov": "22",
+   "adrh": "ADRH97311",
+   "adrhTable": 31052,
+   "vte": "VTE29481"
+  },
+  {
+   "code": "17022",
+   "name": "Bisbal d'Empordà, La",
+   "ipva": "IPVA8898",
+   "prov": "17",
+   "adrh": "ADRH99071",
+   "adrhTable": 31016,
+   "vte": "VTE30361"
+  },
+  {
+   "code": "17023",
+   "name": "Blanes",
+   "ipva": "IPVA8897",
+   "prov": "17",
+   "adrh": "ADRH99069",
+   "adrhTable": 31016,
+   "vte": "VTE30360"
+  },
+  {
+   "code": "28022",
+   "name": "Boadilla del Monte",
+   "ipva": "IPVA8789",
+   "prov": "28",
+   "adrh": "ADRH95407",
+   "adrhTable": 31097,
+   "vte": "VTE28529"
+  },
+  {
+   "code": "15011",
+   "name": "Boiro",
+   "ipva": "IPVA8919",
+   "prov": "15",
+   "adrh": "ADRH99757",
+   "adrhTable": 30989,
+   "vte": "VTE30704"
+  },
+  {
+   "code": "13023",
+   "name": "Bolaños de Calatrava",
+   "ipva": "IPVA8945",
+   "prov": "13",
+   "adrh": "ADRH100087",
+   "adrhTable": 30971,
+   "vte": "VTE30869"
+  },
+  {
+   "code": "41016",
+   "name": "Bollullos de la Mitación",
+   "ipva": "IPVA8586",
+   "prov": "41",
+   "adrh": "ADRH91851",
+   "adrhTable": 31205,
+   "vte": "VTE26751"
+  },
+  {
+   "code": "21013",
+   "name": "Bollullos Par del Condado",
+   "ipva": "IPVA8850",
+   "prov": "21",
+   "adrh": "ADRH97547",
+   "adrhTable": 31043,
+   "vte": "VTE29599"
+  },
+  {
+   "code": "41017",
+   "name": "Bormujos",
+   "ipva": "IPVA8585",
+   "prov": "41",
+   "adrh": "ADRH91849",
+   "adrhTable": 31205,
+   "vte": "VTE26750"
+  },
+  {
+   "code": "12032",
+   "name": "Borriana/Burriana",
+   "ipva": "IPVA8953",
+   "prov": "12",
+   "adrh": "ADRH100347",
+   "adrhTable": 30962,
+   "vte": "VTE30999"
+  },
+  {
+   "code": "41018",
+   "name": "Brenes",
+   "ipva": "IPVA8584",
+   "prov": "41",
+   "adrh": "ADRH91847",
+   "adrhTable": 31205,
+   "vte": "VTE26749"
+  },
+  {
+   "code": "28026",
+   "name": "Brunete",
+   "ipva": "IPVA8788",
+   "prov": "28",
+   "adrh": "ADRH95399",
+   "adrhTable": 31097,
+   "vte": "VTE28525"
+  },
+  {
+   "code": "36004",
+   "name": "Bueu",
+   "ipva": "IPVA8648",
+   "prov": "36",
+   "adrh": "ADRH93455",
+   "adrhTable": 31160,
+   "vte": "VTE27553"
+  },
+  {
+   "code": "30012",
+   "name": "Bullas",
+   "ipva": "IPVA8721",
+   "prov": "30",
+   "adrh": "ADRH94863",
+   "adrhTable": 31115,
+   "vte": "VTE28257"
+  },
+  {
+   "code": "09059",
+   "name": "Burgos",
+   "ipva": "IPVA8984",
+   "prov": "09",
+   "adrh": "ADRH101585",
+   "adrhTable": 30926,
+   "vte": "VTE31618"
+  },
+  {
+   "code": "46078",
+   "name": "Burjassot",
+   "ipva": "IPVA8507",
+   "prov": "46",
+   "adrh": "ADRH89903",
+   "adrhTable": 31250,
+   "vte": "VTE25777"
+  },
+  {
+   "code": "19058",
+   "name": "Cabanillas del Campo",
+   "ipva": "IPVA8856",
+   "prov": "19",
+   "adrh": "ADRH98227",
+   "adrhTable": 31034,
+   "vte": "VTE29939"
+  },
+  {
+   "code": "41020",
+   "name": "Cabezas de San Juan, Las",
+   "ipva": "IPVA8583",
+   "prov": "41",
+   "adrh": "ADRH91843",
+   "adrhTable": 31205,
+   "vte": "VTE26747"
+  },
+  {
+   "code": "14013",
+   "name": "Cabra",
+   "ipva": "IPVA8932",
+   "prov": "14",
+   "adrh": "ADRH99903",
+   "adrhTable": 30980,
+   "vte": "VTE30777"
+  },
+  {
+   "code": "10037",
+   "name": "Cáceres",
+   "ipva": "IPVA8982",
+   "prov": "10",
+   "adrh": "ADRH100865",
+   "adrhTable": 30935,
+   "vte": "VTE31258"
+  },
+  {
+   "code": "11012",
+   "name": "Cádiz",
+   "ipva": "IPVA8974",
+   "prov": "11",
+   "adrh": "ADRH100469",
+   "adrhTable": 30944,
+   "vte": "VTE31060"
+  },
+  {
+   "code": "43037",
+   "name": "Calafell",
+   "ipva": "IPVA8550",
+   "prov": "43",
+   "adrh": "ADRH91233",
+   "adrhTable": 31223,
+   "vte": "VTE26442"
+  },
+  {
+   "code": "26036",
+   "name": "Calahorra",
+   "ipva": "IPVA8807",
+   "prov": "26",
+   "adrh": "ADRH95861",
+   "adrhTable": 31169,
+   "vte": "VTE28756"
+  },
+  {
+   "code": "30013",
+   "name": "Calasparra",
+   "ipva": "IPVA8720",
+   "prov": "30",
+   "adrh": "ADRH94861",
+   "adrhTable": 31115,
+   "vte": "VTE28256"
+  },
+  {
+   "code": "50067",
+   "name": "Calatayud",
+   "ipva": "IPVA8464",
+   "prov": "50",
+   "adrh": "ADRH88225",
+   "adrhTable": 31277,
+   "vte": "VTE24938"
+  },
+  {
+   "code": "08033",
+   "name": "Caldes de Montbui",
+   "ipva": "IPVA9062",
+   "prov": "08",
+   "adrh": "ADRH102237",
+   "adrhTable": 30896,
+   "vte": "VTE31944"
+  },
+  {
+   "code": "08035",
+   "name": "Calella",
+   "ipva": "IPVA9061",
+   "prov": "08",
+   "adrh": "ADRH102233",
+   "adrhTable": 30896,
+   "vte": "VTE31942"
+  },
+  {
+   "code": "03049",
+   "name": "Callosa de Segura",
+   "ipva": "IPVA9142",
+   "prov": "03",
+   "adrh": "ADRH103655",
+   "adrhTable": 30833,
+   "vte": "VTE32653"
+  },
+  {
+   "code": "17034",
+   "name": "Calonge i Sant Antoni",
+   "ipva": "IPVA8896",
+   "prov": "17",
+   "adrh": "ADRH99047",
+   "adrhTable": 31016,
+   "vte": "VTE30349"
+  },
+  {
+   "code": "03047",
+   "name": "Calp",
+   "ipva": "IPVA9143",
+   "prov": "03",
+   "adrh": "ADRH103659",
+   "adrhTable": 30833,
+   "vte": "VTE32655"
+  },
+  {
+   "code": "07011",
+   "name": "Calvià",
+   "ipva": "IPVA9090",
+   "prov": "07",
+   "adrh": "ADRH102415",
+   "adrhTable": 30887,
+   "vte": "VTE32033"
+  },
+  {
+   "code": "39016",
+   "name": "Camargo",
+   "ipva": "IPVA8600",
+   "prov": "39",
+   "adrh": "ADRH92473",
+   "adrhTable": 30953,
+   "vte": "VTE27062"
+  },
+  {
+   "code": "41021",
+   "name": "Camas",
+   "ipva": "IPVA8582",
+   "prov": "41",
+   "adrh": "ADRH91841",
+   "adrhTable": 31205,
+   "vte": "VTE26746"
+  },
+  {
+   "code": "36006",
+   "name": "Cambados",
+   "ipva": "IPVA8647",
+   "prov": "36",
+   "adrh": "ADRH93451",
+   "adrhTable": 31160,
+   "vte": "VTE27551"
+  },
+  {
+   "code": "15017",
+   "name": "Cambre",
+   "ipva": "IPVA8918",
+   "prov": "15",
+   "adrh": "ADRH99745",
+   "adrhTable": 30989,
+   "vte": "VTE30698"
+  },
+  {
+   "code": "43038",
+   "name": "Cambrils",
+   "ipva": "IPVA8549",
+   "prov": "43",
+   "adrh": "ADRH91231",
+   "adrhTable": 31223,
+   "vte": "VTE26441"
+  },
+  {
+   "code": "03050",
+   "name": "Campello, el",
+   "ipva": "IPVA9141",
+   "prov": "03",
+   "adrh": "ADRH103653",
+   "adrhTable": 30833,
+   "vte": "VTE32652"
+  },
+  {
+   "code": "13028",
+   "name": "Campo de Criptana",
+   "ipva": "IPVA8944",
+   "prov": "13",
+   "adrh": "ADRH100077",
+   "adrhTable": 30971,
+   "vte": "VTE30864"
+  },
+  {
+   "code": "07013",
+   "name": "Campos",
+   "ipva": "IPVA9089",
+   "prov": "07",
+   "adrh": "ADRH102411",
+   "adrhTable": 30887,
+   "vte": "VTE32031"
+  },
+  {
+   "code": "46081",
+   "name": "Canals",
+   "ipva": "IPVA8506",
+   "prov": "46",
+   "adrh": "ADRH89897",
+   "adrhTable": 31250,
+   "vte": "VTE25774"
+  },
+  {
+   "code": "38011",
+   "name": "Candelaria",
+   "ipva": "IPVA8619",
+   "prov": "38",
+   "adrh": "ADRH92591",
+   "adrhTable": 31187,
+   "vte": "VTE27121"
+  },
+  {
+   "code": "08040",
+   "name": "Canet de Mar",
+   "ipva": "IPVA9060",
+   "prov": "08",
+   "adrh": "ADRH102223",
+   "adrhTable": 30896,
+   "vte": "VTE31937"
+  },
+  {
+   "code": "36008",
+   "name": "Cangas",
+   "ipva": "IPVA8646",
+   "prov": "36",
+   "adrh": "ADRH93447",
+   "adrhTable": 31160,
+   "vte": "VTE27549"
+  },
+  {
+   "code": "33011",
+   "name": "Cangas del Narcea",
+   "ipva": "IPVA8689",
+   "prov": "33",
+   "adrh": "ADRH94047",
+   "adrhTable": 30860,
+   "vte": "VTE27849"
+  },
+  {
+   "code": "08041",
+   "name": "Canovelles",
+   "ipva": "IPVA9059",
+   "prov": "08",
+   "adrh": "ADRH102221",
+   "adrhTable": 30896,
+   "vte": "VTE31936"
+  },
+  {
+   "code": "41023",
+   "name": "Cantillana",
+   "ipva": "IPVA8581",
+   "prov": "41",
+   "adrh": "ADRH91837",
+   "adrhTable": 31205,
+   "vte": "VTE26744"
+  },
+  {
+   "code": "07014",
+   "name": "Capdepera",
+   "ipva": "IPVA9088",
+   "prov": "07",
+   "adrh": "ADRH102409",
+   "adrhTable": 30887,
+   "vte": "VTE32030"
+  },
+  {
+   "code": "30015",
+   "name": "Caravaca de la Cruz",
+   "ipva": "IPVA8719",
+   "prov": "30",
+   "adrh": "ADRH94857",
+   "adrhTable": 31115,
+   "vte": "VTE28254"
+  },
+  {
+   "code": "32019",
+   "name": "Carballiño, O",
+   "ipva": "IPVA8694",
+   "prov": "32",
+   "adrh": "ADRH94215",
+   "adrhTable": 31133,
+   "vte": "VTE27933"
+  },
+  {
+   "code": "15019",
+   "name": "Carballo",
+   "ipva": "IPVA8917",
+   "prov": "15",
+   "adrh": "ADRH99741",
+   "adrhTable": 30989,
+   "vte": "VTE30696"
+  },
+  {
+   "code": "46083",
+   "name": "Carcaixent",
+   "ipva": "IPVA8505",
+   "prov": "46",
+   "adrh": "ADRH89893",
+   "adrhTable": 31250,
+   "vte": "VTE25772"
+  },
+  {
+   "code": "08046",
+   "name": "Cardedeu",
+   "ipva": "IPVA9058",
+   "prov": "08",
+   "adrh": "ADRH102211",
+   "adrhTable": 30896,
+   "vte": "VTE31931"
+  },
+  {
+   "code": "46085",
+   "name": "Carlet",
+   "ipva": "IPVA8504",
+   "prov": "46",
+   "adrh": "ADRH89889",
+   "adrhTable": 31250,
+   "vte": "VTE25770"
+  },
+  {
+   "code": "14017",
+   "name": "Carlota, La",
+   "ipva": "IPVA8931",
+   "prov": "14",
+   "adrh": "ADRH99895",
+   "adrhTable": 30980,
+   "vte": "VTE30773"
+  },
+  {
+   "code": "41024",
+   "name": "Carmona",
+   "ipva": "IPVA8580",
+   "prov": "41",
+   "adrh": "ADRH91835",
+   "adrhTable": 31205,
+   "vte": "VTE26743"
+  },
+  {
+   "code": "23024",
+   "name": "Carolina, La",
+   "ipva": "IPVA8829",
+   "prov": "23",
+   "adrh": "ADRH96969",
+   "adrhTable": 31061,
+   "vte": "VTE29310"
+  },
+  {
+   "code": "33014",
+   "name": "Carreño",
+   "ipva": "IPVA8688",
+   "prov": "33",
+   "adrh": "ADRH94041",
+   "adrhTable": 30860,
+   "vte": "VTE27846"
+  },
+  {
+   "code": "30016",
+   "name": "Cartagena",
+   "ipva": "IPVA8718",
+   "prov": "30",
+   "adrh": "ADRH94855",
+   "adrhTable": 31115,
+   "vte": "VTE28253"
+  },
+  {
+   "code": "29038",
+   "name": "Cártama",
+   "ipva": "IPVA8741",
+   "prov": "29",
+   "adrh": "ADRH95017",
+   "adrhTable": 31106,
+   "vte": "VTE28334"
+  },
+  {
+   "code": "21021",
+   "name": "Cartaya",
+   "ipva": "IPVA8849",
+   "prov": "21",
+   "adrh": "ADRH97531",
+   "adrhTable": 31043,
+   "vte": "VTE29591"
+  },
+  {
+   "code": "19071",
+   "name": "Casar, El",
+   "ipva": "IPVA8855",
+   "prov": "19",
+   "adrh": "ADRH98209",
+   "adrhTable": 31034,
+   "vte": "VTE29930"
+  },
+  {
+   "code": "50074",
+   "name": "Caspe",
+   "ipva": "IPVA8463",
+   "prov": "50",
+   "adrh": "ADRH88211",
+   "adrhTable": 31277,
+   "vte": "VTE24931"
+  },
+  {
+   "code": "17044",
+   "name": "Cassà de la Selva",
+   "ipva": "IPVA8895",
+   "prov": "17",
+   "adrh": "ADRH99027",
+   "adrhTable": 31016,
+   "vte": "VTE30339"
+  },
+  {
+   "code": "03053",
+   "name": "Castalla",
+   "ipva": "IPVA9140",
+   "prov": "03",
+   "adrh": "ADRH103647",
+   "adrhTable": 30833,
+   "vte": "VTE32649"
+  },
+  {
+   "code": "17048",
+   "name": "Castell d'Aro, Platja d'Aro i s'Agaró",
+   "ipva": "IPVA8893",
+   "prov": "17",
+   "adrh": "ADRH99021",
+   "adrhTable": 31016,
+   "vte": "VTE30336"
+  },
+  {
+   "code": "08051",
+   "name": "Castellar del Vallès",
+   "ipva": "IPVA9057",
+   "prov": "08",
+   "adrh": "ADRH102201",
+   "adrhTable": 30896,
+   "vte": "VTE31926"
+  },
+  {
+   "code": "08054",
+   "name": "Castellbisbal",
+   "ipva": "IPVA9056",
+   "prov": "08",
+   "adrh": "ADRH102195",
+   "adrhTable": 30896,
+   "vte": "VTE31923"
+  },
+  {
+   "code": "08056",
+   "name": "Castelldefels",
+   "ipva": "IPVA9055",
+   "prov": "08",
+   "adrh": "ADRH102191",
+   "adrhTable": 30896,
+   "vte": "VTE31921"
+  },
+  {
+   "code": "17047",
+   "name": "Castelló d'Empúries",
+   "ipva": "IPVA8894",
+   "prov": "17",
+   "adrh": "ADRH99023",
+   "adrhTable": 31016,
+   "vte": "VTE30337"
+  },
+  {
+   "code": "12040",
+   "name": "Castelló de la Plana/Castellón de la Plana",
+   "ipva": "IPVA8952",
+   "prov": "12",
+   "adrh": "ADRH100333",
+   "adrhTable": 30962,
+   "vte": "VTE30992"
+  },
+  {
+   "code": "41029",
+   "name": "Castilleja de la Cuesta",
+   "ipva": "IPVA8579",
+   "prov": "41",
+   "adrh": "ADRH91825",
+   "adrhTable": 31205,
+   "vte": "VTE26738"
+  },
+  {
+   "code": "33016",
+   "name": "Castrillón",
+   "ipva": "IPVA8687",
+   "prov": "33",
+   "adrh": "ADRH94037",
+   "adrhTable": 30860,
+   "vte": "VTE27844"
+  },
+  {
+   "code": "39020",
+   "name": "Castro-Urdiales",
+   "ipva": "IPVA8599",
+   "prov": "39",
+   "adrh": "ADRH92465",
+   "adrhTable": 30953,
+   "vte": "VTE27058"
+  },
+  {
+   "code": "46094",
+   "name": "Catarroja",
+   "ipva": "IPVA8503",
+   "prov": "46",
+   "adrh": "ADRH89871",
+   "adrhTable": 31250,
+   "vte": "VTE25761"
+  },
+  {
+   "code": "02025",
+   "name": "Caudete",
+   "ipva": "IPVA9156",
+   "prov": "02",
+   "adrh": "ADRH103877",
+   "adrhTable": 30656,
+   "vte": "VTE32764"
+  },
+  {
+   "code": "30017",
+   "name": "Cehegín",
+   "ipva": "IPVA8717",
+   "prov": "30",
+   "adrh": "ADRH94853",
+   "adrhTable": 31115,
+   "vte": "VTE28252"
+  },
+  {
+   "code": "08266",
+   "name": "Cerdanyola del Vallès",
+   "ipva": "IPVA8997",
+   "prov": "08",
+   "adrh": "ADRH101775",
+   "adrhTable": 30896,
+   "vte": "VTE31713"
+  },
+  {
+   "code": "51001",
+   "name": "Ceuta",
+   "ipva": "IPVA8457",
+   "prov": "51",
+   "adrh": "ADRH87769",
+   "adrhTable": 31286,
+   "vte": "VTE24710"
+  },
+  {
+   "code": "30018",
+   "name": "Ceutí",
+   "ipva": "IPVA8716",
+   "prov": "30",
+   "adrh": "ADRH94851",
+   "adrhTable": 31115,
+   "vte": "VTE28251"
+  },
+  {
+   "code": "11015",
+   "name": "Chiclana de la Frontera",
+   "ipva": "IPVA8972",
+   "prov": "11",
+   "adrh": "ADRH100463",
+   "adrhTable": 30944,
+   "vte": "VTE31057"
+  },
+  {
+   "code": "11016",
+   "name": "Chipiona",
+   "ipva": "IPVA8971",
+   "prov": "11",
+   "adrh": "ADRH100461",
+   "adrhTable": 30944,
+   "vte": "VTE31056"
+  },
+  {
+   "code": "46111",
+   "name": "Chiva",
+   "ipva": "IPVA8499",
+   "prov": "46",
+   "adrh": "ADRH89837",
+   "adrhTable": 31250,
+   "vte": "VTE25744"
+  },
+  {
+   "code": "18062",
+   "name": "Churriana de la Vega",
+   "ipva": "IPVA8874",
+   "prov": "18",
+   "adrh": "ADRH98565",
+   "adrhTable": 31025,
+   "vte": "VTE30108"
+  },
+  {
+   "code": "28040",
+   "name": "Ciempozuelos",
+   "ipva": "IPVA8787",
+   "prov": "28",
+   "adrh": "ADRH95371",
+   "adrhTable": 31097,
+   "vte": "VTE28511"
+  },
+  {
+   "code": "30019",
+   "name": "Cieza",
+   "ipva": "IPVA8715",
+   "prov": "30",
+   "adrh": "ADRH94849",
+   "adrhTable": 31115,
+   "vte": "VTE28250"
+  },
+  {
+   "code": "13034",
+   "name": "Ciudad Real",
+   "ipva": "IPVA8943",
+   "prov": "13",
+   "adrh": "ADRH100065",
+   "adrhTable": 30971,
+   "vte": "VTE30858"
+  },
+  {
+   "code": "37107",
+   "name": "Ciudad Rodrigo",
+   "ipva": "IPVA8624",
+   "prov": "37",
+   "adrh": "ADRH93147",
+   "adrhTable": 31178,
+   "vte": "VTE27399"
+  },
+  {
+   "code": "07015",
+   "name": "Ciutadella de Menorca",
+   "ipva": "IPVA9087",
+   "prov": "07",
+   "adrh": "ADRH102407",
+   "adrhTable": 30887,
+   "vte": "VTE32029"
+  },
+  {
+   "code": "03056",
+   "name": "Cocentaina",
+   "ipva": "IPVA9139",
+   "prov": "03",
+   "adrh": "ADRH103641",
+   "adrhTable": 30833,
+   "vte": "VTE32646"
+  },
+  {
+   "code": "29042",
+   "name": "Coín",
+   "ipva": "IPVA8740",
+   "prov": "29",
+   "adrh": "ADRH95009",
+   "adrhTable": 31106,
+   "vte": "VTE28330"
+  },
+  {
+   "code": "28047",
+   "name": "Collado Villalba",
+   "ipva": "IPVA8785",
+   "prov": "28",
+   "adrh": "ADRH95357",
+   "adrhTable": 31097,
+   "vte": "VTE28504"
+  },
+  {
+   "code": "28045",
+   "name": "Colmenar Viejo",
+   "ipva": "IPVA8786",
+   "prov": "28",
+   "adrh": "ADRH95361",
+   "adrhTable": 31097,
+   "vte": "VTE28506"
+  },
+  {
+   "code": "11014",
+   "name": "Conil de la Frontera",
+   "ipva": "IPVA8973",
+   "prov": "11",
+   "adrh": "ADRH100465",
+   "adrhTable": 30944,
+   "vte": "VTE31058"
+  },
+  {
+   "code": "08072",
+   "name": "Corbera de Llobregat",
+   "ipva": "IPVA9054",
+   "prov": "08",
+   "adrh": "ADRH102159",
+   "adrhTable": 30896,
+   "vte": "VTE31905"
+  },
+  {
+   "code": "14021",
+   "name": "Córdoba",
+   "ipva": "IPVA8930",
+   "prov": "14",
+   "adrh": "ADRH99887",
+   "adrhTable": 30980,
+   "vte": "VTE30769"
+  },
+  {
+   "code": "10067",
+   "name": "Coria",
+   "ipva": "IPVA8981",
+   "prov": "10",
+   "adrh": "ADRH100805",
+   "adrhTable": 30935,
+   "vte": "VTE31228"
+  },
+  {
+   "code": "41034",
+   "name": "Coria del Río",
+   "ipva": "IPVA8578",
+   "prov": "41",
+   "adrh": "ADRH91815",
+   "adrhTable": 31205,
+   "vte": "VTE26733"
+  },
+  {
+   "code": "08073",
+   "name": "Cornellà de Llobregat",
+   "ipva": "IPVA9053",
+   "prov": "08",
+   "adrh": "ADRH102157",
+   "adrhTable": 30896,
+   "vte": "VTE31904"
+  },
+  {
+   "code": "39025",
+   "name": "Corrales de Buelna, Los",
+   "ipva": "IPVA8598",
+   "prov": "39",
+   "adrh": "ADRH92455",
+   "adrhTable": 30953,
+   "vte": "VTE27053"
+  },
+  {
+   "code": "15030",
+   "name": "Coruña, A",
+   "ipva": "IPVA8916",
+   "prov": "15",
+   "adrh": "ADRH99719",
+   "adrhTable": 30989,
+   "vte": "VTE30685"
+  },
+  {
+   "code": "33020",
+   "name": "Corvera de Asturias",
+   "ipva": "IPVA8686",
+   "prov": "33",
+   "adrh": "ADRH94029",
+   "adrhTable": 30860,
+   "vte": "VTE27840"
+  },
+  {
+   "code": "28049",
+   "name": "Coslada",
+   "ipva": "IPVA8784",
+   "prov": "28",
+   "adrh": "ADRH95353",
+   "adrhTable": 31097,
+   "vte": "VTE28502"
+  },
+  {
+   "code": "03059",
+   "name": "Crevillent",
+   "ipva": "IPVA9138",
+   "prov": "03",
+   "adrh": "ADRH103635",
+   "adrhTable": 30833,
+   "vte": "VTE32643"
+  },
+  {
+   "code": "50089",
+   "name": "Cuarte de Huerva",
+   "ipva": "IPVA8462",
+   "prov": "50",
+   "adrh": "ADRH88181",
+   "adrhTable": 31277,
+   "vte": "VTE24916"
+  },
+  {
+   "code": "08074",
+   "name": "Cubelles",
+   "ipva": "IPVA9052",
+   "prov": "08",
+   "adrh": "ADRH102155",
+   "adrhTable": 30896,
+   "vte": "VTE31903"
+  },
+  {
+   "code": "16078",
+   "name": "Cuenca",
+   "ipva": "IPVA8901",
+   "prov": "16",
+   "adrh": "ADRH99451",
+   "adrhTable": 30998,
+   "vte": "VTE30551"
+  },
+  {
+   "code": "04035",
+   "name": "Cuevas del Almanzora",
+   "ipva": "IPVA9111",
+   "prov": "04",
+   "adrh": "ADRH103403",
+   "adrhTable": 30842,
+   "vte": "VTE32527"
+  },
+  {
+   "code": "46105",
+   "name": "Cullera",
+   "ipva": "IPVA8501",
+   "prov": "46",
+   "adrh": "ADRH89849",
+   "adrhTable": 31250,
+   "vte": "VTE25750"
+  },
+  {
+   "code": "15031",
+   "name": "Culleredo",
+   "ipva": "IPVA8915",
+   "prov": "15",
+   "adrh": "ADRH99717",
+   "adrhTable": 30989,
+   "vte": "VTE30684"
+  },
+  {
+   "code": "43051",
+   "name": "Cunit",
+   "ipva": "IPVA8548",
+   "prov": "43",
+   "adrh": "ADRH91205",
+   "adrhTable": 31223,
+   "vte": "VTE26428"
+  },
+  {
+   "code": "28053",
+   "name": "Daganzo de Arriba",
+   "ipva": "IPVA8783",
+   "prov": "28",
+   "adrh": "ADRH95345",
+   "adrhTable": 31097,
+   "vte": "VTE28498"
+  },
+  {
+   "code": "13039",
+   "name": "Daimiel",
+   "ipva": "IPVA8942",
+   "prov": "13",
+   "adrh": "ADRH100055",
+   "adrhTable": 30971,
+   "vte": "VTE30853"
+  },
+  {
+   "code": "43901",
+   "name": "Deltebre",
+   "ipva": "IPVA8538",
+   "prov": "43",
+   "adrh": "ADRH90951",
+   "adrhTable": 31223,
+   "vte": "VTE26301"
+  },
+  {
+   "code": "03063",
+   "name": "Dénia",
+   "ipva": "IPVA9137",
+   "prov": "03",
+   "adrh": "ADRH103627",
+   "adrhTable": 30833,
+   "vte": "VTE32639"
+  },
+  {
+   "code": "06044",
+   "name": "Don Benito",
+   "ipva": "IPVA9099",
+   "prov": "06",
+   "adrh": "ADRH102679",
+   "adrhTable": 30878,
+   "vte": "VTE32165"
+  },
+  {
+   "code": "41038",
+   "name": "Dos Hermanas",
+   "ipva": "IPVA8577",
+   "prov": "41",
+   "adrh": "ADRH91807",
+   "adrhTable": 31205,
+   "vte": "VTE26729"
+  },
+  {
+   "code": "41039",
+   "name": "Écija",
+   "ipva": "IPVA8576",
+   "prov": "41",
+   "adrh": "ADRH91805",
+   "adrhTable": 31205,
+   "vte": "VTE26728"
+  },
+  {
+   "code": "07026",
+   "name": "Eivissa",
+   "ipva": "IPVA9084",
+   "prov": "07",
+   "adrh": "ADRH102385",
+   "adrhTable": 30887,
+   "vte": "VTE32018"
+  },
+  {
+   "code": "50095",
+   "name": "Ejea de los Caballeros",
+   "ipva": "IPVA8461",
+   "prov": "50",
+   "adrh": "ADRH88169",
+   "adrhTable": 31277,
+   "vte": "VTE24910"
+  },
+  {
+   "code": "04902",
+   "name": "Ejido, El",
+   "ipva": "IPVA9103",
+   "prov": "04",
+   "adrh": "ADRH103267",
+   "adrhTable": 30842,
+   "vte": "VTE32459"
+  },
+  {
+   "code": "03066",
+   "name": "Elda",
+   "ipva": "IPVA9135",
+   "prov": "03",
+   "adrh": "ADRH103621",
+   "adrhTable": 30833,
+   "vte": "VTE32636"
+  },
+  {
+   "code": "46116",
+   "name": "Eliana, l'",
+   "ipva": "IPVA8498",
+   "prov": "46",
+   "adrh": "ADRH89827",
+   "adrhTable": 31250,
+   "vte": "VTE25739"
+  },
+  {
+   "code": "03065",
+   "name": "Elx/Elche",
+   "ipva": "IPVA9136",
+   "prov": "03",
+   "adrh": "ADRH103623",
+   "adrhTable": 30833,
+   "vte": "VTE32637"
+  },
+  {
+   "code": "17062",
+   "name": "Escala, L'",
+   "ipva": "IPVA8892",
+   "prov": "17",
+   "adrh": "ADRH98997",
+   "adrhTable": 31016,
+   "vte": "VTE30324"
+  },
+  {
+   "code": "28054",
+   "name": "Escorial, El",
+   "ipva": "IPVA8782",
+   "prov": "28",
+   "adrh": "ADRH95343",
+   "adrhTable": 31097,
+   "vte": "VTE28497"
+  },
+  {
+   "code": "08076",
+   "name": "Esparreguera",
+   "ipva": "IPVA9051",
+   "prov": "08",
+   "adrh": "ADRH102151",
+   "adrhTable": 30896,
+   "vte": "VTE31901"
+  },
+  {
+   "code": "41040",
+   "name": "Espartinas",
+   "ipva": "IPVA8575",
+   "prov": "41",
+   "adrh": "ADRH91803",
+   "adrhTable": 31205,
+   "vte": "VTE26727"
+  },
+  {
+   "code": "08077",
+   "name": "Esplugues de Llobregat",
+   "ipva": "IPVA9050",
+   "prov": "08",
+   "adrh": "ADRH102149",
+   "adrhTable": 30896,
+   "vte": "VTE31900"
+  },
+  {
+   "code": "41041",
+   "name": "Estepa",
+   "ipva": "IPVA8574",
+   "prov": "41",
+   "adrh": "ADRH91801",
+   "adrhTable": 31205,
+   "vte": "VTE26726"
+  },
+  {
+   "code": "29051",
+   "name": "Estepona",
+   "ipva": "IPVA8739",
+   "prov": "29",
+   "adrh": "ADRH94991",
+   "adrhTable": 31106,
+   "vte": "VTE28321"
+  },
+  {
+   "code": "36017",
+   "name": "Estrada, A",
+   "ipva": "IPVA8645",
+   "prov": "36",
+   "adrh": "ADRH93429",
+   "adrhTable": 31160,
+   "vte": "VTE27540"
+  },
+  {
+   "code": "07022",
+   "name": "Felanitx",
+   "ipva": "IPVA9086",
+   "prov": "07",
+   "adrh": "ADRH102393",
+   "adrhTable": 30887,
+   "vte": "VTE32022"
+  },
+  {
+   "code": "15035",
+   "name": "Fene",
+   "ipva": "IPVA8914",
+   "prov": "15",
+   "adrh": "ADRH99709",
+   "adrhTable": 30989,
+   "vte": "VTE30680"
+  },
+  {
+   "code": "15036",
+   "name": "Ferrol",
+   "ipva": "IPVA8913",
+   "prov": "15",
+   "adrh": "ADRH99707",
+   "adrhTable": 30989,
+   "vte": "VTE30679"
+  },
+  {
+   "code": "17066",
+   "name": "Figueres",
+   "ipva": "IPVA8891",
+   "prov": "17",
+   "adrh": "ADRH98989",
+   "adrhTable": 31016,
+   "vte": "VTE30320"
+  },
+  {
+   "code": "07024",
+   "name": "Formentera",
+   "ipva": "IPVA9085",
+   "prov": "07",
+   "adrh": "ADRH102389",
+   "adrhTable": 30887,
+   "vte": "VTE32020"
+  },
+  {
+   "code": "30020",
+   "name": "Fortuna",
+   "ipva": "IPVA8714",
+   "prov": "30",
+   "adrh": "ADRH94847",
+   "adrhTable": 31115,
+   "vte": "VTE28249"
+  },
+  {
+   "code": "27019",
+   "name": "Foz",
+   "ipva": "IPVA8803",
+   "prov": "27",
+   "adrh": "ADRH95547",
+   "adrhTable": 31088,
+   "vte": "VTE28599"
+  },
+  {
+   "code": "22112",
+   "name": "Fraga",
+   "ipva": "IPVA8838",
+   "prov": "22",
+   "adrh": "ADRH97235",
+   "adrhTable": 31052,
+   "vte": "VTE29443"
+  },
+  {
+   "code": "08086",
+   "name": "Franqueses del Vallès, Les",
+   "ipva": "IPVA9049",
+   "prov": "08",
+   "adrh": "ADRH102131",
+   "adrhTable": 30896,
+   "vte": "VTE31891"
+  },
+  {
+   "code": "29054",
+   "name": "Fuengirola",
+   "ipva": "IPVA8738",
+   "prov": "29",
+   "adrh": "ADRH94985",
+   "adrhTable": 31106,
+   "vte": "VTE28318"
+  },
+  {
+   "code": "28058",
+   "name": "Fuenlabrada",
+   "ipva": "IPVA8781",
+   "prov": "28",
+   "adrh": "ADRH95335",
+   "adrhTable": 31097,
+   "vte": "VTE28493"
+  },
+  {
+   "code": "45066",
+   "name": "Fuensalida",
+   "ipva": "IPVA8533",
+   "prov": "45",
+   "adrh": "ADRH90337",
+   "adrhTable": 31241,
+   "vte": "VTE25994"
+  },
+  {
+   "code": "30021",
+   "name": "Fuente Álamo de Murcia",
+   "ipva": "IPVA8713",
+   "prov": "30",
+   "adrh": "ADRH94845",
+   "adrhTable": 31115,
+   "vte": "VTE28248"
+  },
+  {
+   "code": "18905",
+   "name": "Gabias, Las",
+   "ipva": "IPVA8860",
+   "prov": "18",
+   "adrh": "ADRH98345",
+   "adrhTable": 31025,
+   "vte": "VTE29998"
+  },
+  {
+   "code": "28061",
+   "name": "Galapagar",
+   "ipva": "IPVA8780",
+   "prov": "28",
+   "adrh": "ADRH95329",
+   "adrhTable": 31097,
+   "vte": "VTE28490"
+  },
+  {
+   "code": "35009",
+   "name": "Gáldar",
+   "ipva": "IPVA8667",
+   "prov": "35",
+   "adrh": "ADRH93513",
+   "adrhTable": 31151,
+   "vte": "VTE27582"
+  },
+  {
+   "code": "46131",
+   "name": "Gandia",
+   "ipva": "IPVA8497",
+   "prov": "46",
+   "adrh": "ADRH89797",
+   "adrhTable": 31250,
+   "vte": "VTE25724"
+  },
+  {
+   "code": "08088",
+   "name": "Garriga, La",
+   "ipva": "IPVA9048",
+   "prov": "08",
+   "adrh": "ADRH102127",
+   "adrhTable": 30896,
+   "vte": "VTE31889"
+  },
+  {
+   "code": "04049",
+   "name": "Garrucha",
+   "ipva": "IPVA10211",
+   "prov": "04",
+   "adrh": "ADRH103379",
+   "adrhTable": 30842,
+   "vte": "VTE32515"
+  },
+  {
+   "code": "08089",
+   "name": "Gavà",
+   "ipva": "IPVA9047",
+   "prov": "08",
+   "adrh": "ADRH102125",
+   "adrhTable": 30896,
+   "vte": "VTE31888"
+  },
+  {
+   "code": "41044",
+   "name": "Gelves",
+   "ipva": "IPVA8573",
+   "prov": "41",
+   "adrh": "ADRH91795",
+   "adrhTable": 31205,
+   "vte": "VTE26723"
+  },
+  {
+   "code": "28065",
+   "name": "Getafe",
+   "ipva": "IPVA8779",
+   "prov": "28",
+   "adrh": "ADRH95321",
+   "adrhTable": 31097,
+   "vte": "VTE28486"
+  },
+  {
+   "code": "21035",
+   "name": "Gibraleón",
+   "ipva": "IPVA8848",
+   "prov": "21",
+   "adrh": "ADRH97503",
+   "adrhTable": 31043,
+   "vte": "VTE29577"
+  },
+  {
+   "code": "33024",
+   "name": "Gijón",
+   "ipva": "IPVA8685",
+   "prov": "33",
+   "adrh": "ADRH94021",
+   "adrhTable": 30860,
+   "vte": "VTE27836"
+  },
+  {
+   "code": "41047",
+   "name": "Gines",
+   "ipva": "IPVA8572",
+   "prov": "41",
+   "adrh": "ADRH91789",
+   "adrhTable": 31205,
+   "vte": "VTE26720"
+  },
+  {
+   "code": "17079",
+   "name": "Girona",
+   "ipva": "IPVA8890",
+   "prov": "17",
+   "adrh": "ADRH98965",
+   "adrhTable": 31016,
+   "vte": "VTE30308"
+  },
+  {
+   "code": "46135",
+   "name": "Godella",
+   "ipva": "IPVA8496",
+   "prov": "46",
+   "adrh": "ADRH89789",
+   "adrhTable": 31250,
+   "vte": "VTE25720"
+  },
+  {
+   "code": "36021",
+   "name": "Gondomar",
+   "ipva": "IPVA8644",
+   "prov": "36",
+   "adrh": "ADRH93421",
+   "adrhTable": 31160,
+   "vte": "VTE27536"
+  },
+  {
+   "code": "33025",
+   "name": "Gozón",
+   "ipva": "IPVA8684",
+   "prov": "33",
+   "adrh": "ADRH94019",
+   "adrhTable": 30860,
+   "vte": "VTE27835"
+  },
+  {
+   "code": "18087",
+   "name": "Granada",
+   "ipva": "IPVA8873",
+   "prov": "18",
+   "adrh": "ADRH98525",
+   "adrhTable": 31025,
+   "vte": "VTE30088"
+  },
+  {
+   "code": "38017",
+   "name": "Granadilla de Abona",
+   "ipva": "IPVA8618",
+   "prov": "38",
+   "adrh": "ADRH92579",
+   "adrhTable": 31187,
+   "vte": "VTE27115"
+  },
+  {
+   "code": "08096",
+   "name": "Granollers",
+   "ipva": "IPVA9046",
+   "prov": "08",
+   "adrh": "ADRH102111",
+   "adrhTable": 30896,
+   "vte": "VTE31881"
+  },
+  {
+   "code": "28066",
+   "name": "Griñón",
+   "ipva": "IPVA8778",
+   "prov": "28",
+   "adrh": "ADRH95319",
+   "adrhTable": 31097,
+   "vte": "VTE28485"
+  },
+  {
+   "code": "36022",
+   "name": "Grove, O",
+   "ipva": "IPVA8643",
+   "prov": "36",
+   "adrh": "ADRH93419",
+   "adrhTable": 31160,
+   "vte": "VTE27535"
+  },
+  {
+   "code": "19130",
+   "name": "Guadalajara",
+   "ipva": "IPVA8854",
+   "prov": "19",
+   "adrh": "ADRH98111",
+   "adrhTable": 31034,
+   "vte": "VTE29881"
+  },
+  {
+   "code": "28068",
+   "name": "Guadarrama",
+   "ipva": "IPVA8777",
+   "prov": "28",
+   "adrh": "ADRH95315",
+   "adrhTable": 31097,
+   "vte": "VTE28483"
+  },
+  {
+   "code": "18089",
+   "name": "Guadix",
+   "ipva": "IPVA8872",
+   "prov": "18",
+   "adrh": "ADRH98521",
+   "adrhTable": 31025,
+   "vte": "VTE30086"
+  },
+  {
+   "code": "36023",
+   "name": "Guarda, A",
+   "ipva": "IPVA8642",
+   "prov": "36",
+   "adrh": "ADRH93417",
+   "adrhTable": 31160,
+   "vte": "VTE27534"
+  },
+  {
+   "code": "03076",
+   "name": "Guardamar del Segura",
+   "ipva": "IPVA9134",
+   "prov": "03",
+   "adrh": "ADRH103601",
+   "adrhTable": 30833,
+   "vte": "VTE32626"
+  },
+  {
+   "code": "38019",
+   "name": "Guía de Isora",
+   "ipva": "IPVA8617",
+   "prov": "38",
+   "adrh": "ADRH92575",
+   "adrhTable": 31187,
+   "vte": "VTE27113"
+  },
+  {
+   "code": "41049",
+   "name": "Guillena",
+   "ipva": "IPVA8571",
+   "prov": "41",
+   "adrh": "ADRH91785",
+   "adrhTable": 31205,
+   "vte": "VTE26718"
+  },
+  {
+   "code": "38020",
+   "name": "Güímar",
+   "ipva": "IPVA8616",
+   "prov": "38",
+   "adrh": "ADRH92573",
+   "adrhTable": 31187,
+   "vte": "VTE27112"
+  },
+  {
+   "code": "26071",
+   "name": "Haro",
+   "ipva": "IPVA8806",
+   "prov": "26",
+   "adrh": "ADRH95791",
+   "adrhTable": 31169,
+   "vte": "VTE28721"
+  },
+  {
+   "code": "02037",
+   "name": "Hellín",
+   "ipva": "IPVA9155",
+   "prov": "02",
+   "adrh": "ADRH103853",
+   "adrhTable": 30656,
+   "vte": "VTE32752"
+  },
+  {
+   "code": "08101",
+   "name": "Hospitalet de Llobregat, L'",
+   "ipva": "IPVA9045",
+   "prov": "08",
+   "adrh": "ADRH102101",
+   "adrhTable": 30896,
+   "vte": "VTE31876"
+  },
+  {
+   "code": "21041",
+   "name": "Huelva",
+   "ipva": "IPVA8847",
+   "prov": "21",
+   "adrh": "ADRH97491",
+   "adrhTable": 31043,
+   "vte": "VTE29571"
+  },
+  {
+   "code": "04052",
+   "name": "Huércal de Almería",
+   "ipva": "IPVA9110",
+   "prov": "04",
+   "adrh": "ADRH103373",
+   "adrhTable": 30842,
+   "vte": "VTE32512"
+  },
+  {
+   "code": "04053",
+   "name": "Huércal-Overa",
+   "ipva": "IPVA9109",
+   "prov": "04",
+   "adrh": "ADRH103371",
+   "adrhTable": 30842,
+   "vte": "VTE32511"
+  },
+  {
+   "code": "22125",
+   "name": "Huesca",
+   "ipva": "IPVA8837",
+   "prov": "22",
+   "adrh": "ADRH97217",
+   "adrhTable": 31052,
+   "vte": "VTE29434"
+  },
+  {
+   "code": "18100",
+   "name": "Huétor Tájar",
+   "ipva": "IPVA8871",
+   "prov": "18",
+   "adrh": "ADRH98505",
+   "adrhTable": 31025,
+   "vte": "VTE30078"
+  },
+  {
+   "code": "18101",
+   "name": "Huétor Vega",
+   "ipva": "IPVA8870",
+   "prov": "18",
+   "adrh": "ADRH98503",
+   "adrhTable": 31025,
+   "vte": "VTE30077"
+  },
+  {
+   "code": "28073",
+   "name": "Humanes de Madrid",
+   "ipva": "IPVA8776",
+   "prov": "28",
+   "adrh": "ADRH95305",
+   "adrhTable": 31097,
+   "vte": "VTE28478"
+  },
+  {
+   "code": "03079",
+   "name": "Ibi",
+   "ipva": "IPVA9133",
+   "prov": "03",
+   "adrh": "ADRH103595",
+   "adrhTable": 30833,
+   "vte": "VTE32623"
+  },
+  {
+   "code": "38022",
+   "name": "Icod de los Vinos",
+   "ipva": "IPVA8615",
+   "prov": "38",
+   "adrh": "ADRH92569",
+   "adrhTable": 31187,
+   "vte": "VTE27110"
+  },
+  {
+   "code": "08102",
+   "name": "Igualada",
+   "ipva": "IPVA9044",
+   "prov": "08",
+   "adrh": "ADRH102099",
+   "adrhTable": 30896,
+   "vte": "VTE31875"
+  },
+  {
+   "code": "45081",
+   "name": "Illescas",
+   "ipva": "IPVA8532",
+   "prov": "45",
+   "adrh": "ADRH90307",
+   "adrhTable": 31241,
+   "vte": "VTE25979"
+  },
+  {
+   "code": "18102",
+   "name": "Íllora",
+   "ipva": "IPVA8869",
+   "prov": "18",
+   "adrh": "ADRH98501",
+   "adrhTable": 31025,
+   "vte": "VTE30076"
+  },
+  {
+   "code": "07027",
+   "name": "Inca",
+   "ipva": "IPVA9083",
+   "prov": "07",
+   "adrh": "ADRH102383",
+   "adrhTable": 30887,
+   "vte": "VTE32017"
+  },
+  {
+   "code": "35011",
+   "name": "Ingenio",
+   "ipva": "IPVA8666",
+   "prov": "35",
+   "adrh": "ADRH93509",
+   "adrhTable": 31151,
+   "vte": "VTE27580"
+  },
+  {
+   "code": "21042",
+   "name": "Isla Cristina",
+   "ipva": "IPVA8846",
+   "prov": "21",
+   "adrh": "ADRH97489",
+   "adrhTable": 31043,
+   "vte": "VTE29570"
+  },
+  {
+   "code": "22130",
+   "name": "Jaca",
+   "ipva": "IPVA8836",
+   "prov": "22",
+   "adrh": "ADRH97207",
+   "adrhTable": 31052,
+   "vte": "VTE29429"
+  },
+  {
+   "code": "23050",
+   "name": "Jaén",
+   "ipva": "IPVA8828",
+   "prov": "23",
+   "adrh": "ADRH96919",
+   "adrhTable": 31061,
+   "vte": "VTE29285"
+  },
+  {
+   "code": "11020",
+   "name": "Jerez de la Frontera",
+   "ipva": "IPVA8970",
+   "prov": "11",
+   "adrh": "ADRH100453",
+   "adrhTable": 30944,
+   "vte": "VTE31052"
+  },
+  {
+   "code": "23053",
+   "name": "Jódar",
+   "ipva": "IPVA8827",
+   "prov": "23",
+   "adrh": "ADRH96913",
+   "adrhTable": 31061,
+   "vte": "VTE29282"
+  },
+  {
+   "code": "30022",
+   "name": "Jumilla",
+   "ipva": "IPVA8712",
+   "prov": "30",
+   "adrh": "ADRH94843",
+   "adrhTable": 31115,
+   "vte": "VTE28247"
+  },
+  {
+   "code": "47076",
+   "name": "Laguna de Duero",
+   "ipva": "IPVA8469",
+   "prov": "47",
+   "adrh": "ADRH89377",
+   "adrhTable": 31259,
+   "vte": "VTE25514"
+  },
+  {
+   "code": "36024",
+   "name": "Lalín",
+   "ipva": "IPVA8641",
+   "prov": "36",
+   "adrh": "ADRH93415",
+   "adrhTable": 31160,
+   "vte": "VTE27533"
+  },
+  {
+   "code": "33031",
+   "name": "Langreo",
+   "ipva": "IPVA8683",
+   "prov": "33",
+   "adrh": "ADRH94007",
+   "adrhTable": 30860,
+   "vte": "VTE27829"
+  },
+  {
+   "code": "15041",
+   "name": "Laracha, A",
+   "ipva": "IPVA8912",
+   "prov": "15",
+   "adrh": "ADRH99697",
+   "adrhTable": 30989,
+   "vte": "VTE30674"
+  },
+  {
+   "code": "26084",
+   "name": "Lardero",
+   "ipva": "IPVA8805",
+   "prov": "26",
+   "adrh": "ADRH95765",
+   "adrhTable": 31169,
+   "vte": "VTE28708"
+  },
+  {
+   "code": "39035",
+   "name": "Laredo",
+   "ipva": "IPVA8597",
+   "prov": "39",
+   "adrh": "ADRH92435",
+   "adrhTable": 30953,
+   "vte": "VTE27043"
+  },
+  {
+   "code": "33032",
+   "name": "Laviana",
+   "ipva": "IPVA8682",
+   "prov": "33",
+   "adrh": "ADRH94005",
+   "adrhTable": 30860,
+   "vte": "VTE27828"
+  },
+  {
+   "code": "41053",
+   "name": "Lebrija",
+   "ipva": "IPVA8570",
+   "prov": "41",
+   "adrh": "ADRH91777",
+   "adrhTable": 31205,
+   "vte": "VTE26714"
+  },
+  {
+   "code": "28074",
+   "name": "Leganés",
+   "ipva": "IPVA8775",
+   "prov": "28",
+   "adrh": "ADRH95303",
+   "adrhTable": 31097,
+   "vte": "VTE28477"
+  },
+  {
+   "code": "33033",
+   "name": "Lena",
+   "ipva": "IPVA8681",
+   "prov": "33",
+   "adrh": "ADRH94003",
+   "adrhTable": 30860,
+   "vte": "VTE27827"
+  },
+  {
+   "code": "24089",
+   "name": "León",
+   "ipva": "IPVA8817",
+   "prov": "24",
+   "adrh": "ADRH96653",
+   "adrhTable": 31070,
+   "vte": "VTE29152"
+  },
+  {
+   "code": "21044",
+   "name": "Lepe",
+   "ipva": "IPVA8845",
+   "prov": "21",
+   "adrh": "ADRH97485",
+   "adrhTable": 31043,
+   "vte": "VTE29568"
+  },
+  {
+   "code": "23055",
+   "name": "Linares",
+   "ipva": "IPVA8826",
+   "prov": "23",
+   "adrh": "ADRH96909",
+   "adrhTable": 31061,
+   "vte": "VTE29280"
+  },
+  {
+   "code": "11022",
+   "name": "Línea de la Concepción, La",
+   "ipva": "IPVA8969",
+   "prov": "11",
+   "adrh": "ADRH100449",
+   "adrhTable": 30944,
+   "vte": "VTE31050"
+  },
+  {
+   "code": "08105",
+   "name": "Llagosta, La",
+   "ipva": "IPVA9043",
+   "prov": "08",
+   "adrh": "ADRH102093",
+   "adrhTable": 30896,
+   "vte": "VTE31872"
+  },
+  {
+   "code": "33035",
+   "name": "Llanera",
+   "ipva": "IPVA8679",
+   "prov": "33",
+   "adrh": "ADRH93999",
+   "adrhTable": 30860,
+   "vte": "VTE27825"
+  },
+  {
+   "code": "33036",
+   "name": "Llanes",
+   "ipva": "IPVA8678",
+   "prov": "33",
+   "adrh": "ADRH93997",
+   "adrhTable": 30860,
+   "vte": "VTE27824"
+  },
+  {
+   "code": "38024",
+   "name": "Llanos de Aridane, Los",
+   "ipva": "IPVA8613",
+   "prov": "38",
+   "adrh": "ADRH92565",
+   "adrhTable": 31187,
+   "vte": "VTE27108"
+  },
+  {
+   "code": "25120",
+   "name": "Lleida",
+   "ipva": "IPVA8812",
+   "prov": "25",
+   "adrh": "ADRH96189",
+   "adrhTable": 31079,
+   "vte": "VTE28920"
+  },
+  {
+   "code": "08107",
+   "name": "Lliçà d'Amunt",
+   "ipva": "IPVA9041",
+   "prov": "08",
+   "adrh": "ADRH102089",
+   "adrhTable": 30896,
+   "vte": "VTE31870"
+  },
+  {
+   "code": "08106",
+   "name": "Llinars del Vallès",
+   "ipva": "IPVA9042",
+   "prov": "08",
+   "adrh": "ADRH102091",
+   "adrhTable": 30896,
+   "vte": "VTE31871"
+  },
+  {
+   "code": "46147",
+   "name": "Llíria",
+   "ipva": "IPVA8494",
+   "prov": "46",
+   "adrh": "ADRH89765",
+   "adrhTable": 31250,
+   "vte": "VTE25708"
+  },
+  {
+   "code": "17095",
+   "name": "Lloret de Mar",
+   "ipva": "IPVA8889",
+   "prov": "17",
+   "adrh": "ADRH98933",
+   "adrhTable": 31016,
+   "vte": "VTE30292"
+  },
+  {
+   "code": "07031",
+   "name": "Llucmajor",
+   "ipva": "IPVA9082",
+   "prov": "07",
+   "adrh": "ADRH102375",
+   "adrhTable": 30887,
+   "vte": "VTE32013"
+  },
+  {
+   "code": "26089",
+   "name": "Logroño",
+   "ipva": "IPVA8804",
+   "prov": "26",
+   "adrh": "ADRH95757",
+   "adrhTable": 31169,
+   "vte": "VTE28704"
+  },
+  {
+   "code": "18122",
+   "name": "Loja",
+   "ipva": "IPVA8868",
+   "prov": "18",
+   "adrh": "ADRH98469",
+   "adrhTable": 31025,
+   "vte": "VTE30060"
+  },
+  {
+   "code": "41055",
+   "name": "Lora del Río",
+   "ipva": "IPVA8569",
+   "prov": "41",
+   "adrh": "ADRH91773",
+   "adrhTable": 31205,
+   "vte": "VTE26712"
+  },
+  {
+   "code": "30024",
+   "name": "Lorca",
+   "ipva": "IPVA8711",
+   "prov": "30",
+   "adrh": "ADRH94839",
+   "adrhTable": 31115,
+   "vte": "VTE28245"
+  },
+  {
+   "code": "14038",
+   "name": "Lucena",
+   "ipva": "IPVA8929",
+   "prov": "14",
+   "adrh": "ADRH99853",
+   "adrhTable": 30980,
+   "vte": "VTE30752"
+  },
+  {
+   "code": "27028",
+   "name": "Lugo",
+   "ipva": "IPVA8802",
+   "prov": "27",
+   "adrh": "ADRH95529",
+   "adrhTable": 31088,
+   "vte": "VTE28590"
+  },
+  {
+   "code": "28079",
+   "name": "Madrid",
+   "ipva": "IPVA8774",
+   "prov": "28",
+   "adrh": "ADRH95295",
+   "adrhTable": 31097,
+   "vte": "VTE28473"
+  },
+  {
+   "code": "45087",
+   "name": "Madridejos",
+   "ipva": "IPVA8531",
+   "prov": "45",
+   "adrh": "ADRH90295",
+   "adrhTable": 31241,
+   "vte": "VTE25973"
+  },
+  {
+   "code": "41058",
+   "name": "Mairena del Alcor",
+   "ipva": "IPVA8568",
+   "prov": "41",
+   "adrh": "ADRH91767",
+   "adrhTable": 31205,
+   "vte": "VTE26709"
+  },
+  {
+   "code": "41059",
+   "name": "Mairena del Aljarafe",
+   "ipva": "IPVA8567",
+   "prov": "41",
+   "adrh": "ADRH91765",
+   "adrhTable": 31205,
+   "vte": "VTE26708"
+  },
+  {
+   "code": "28080",
+   "name": "Majadahonda",
+   "ipva": "IPVA8773",
+   "prov": "28",
+   "adrh": "ADRH95293",
+   "adrhTable": 31097,
+   "vte": "VTE28472"
+  },
+  {
+   "code": "29067",
+   "name": "Málaga",
+   "ipva": "IPVA8737",
+   "prov": "29",
+   "adrh": "ADRH94959",
+   "adrhTable": 31106,
+   "vte": "VTE28305"
+  },
+  {
+   "code": "08110",
+   "name": "Malgrat de Mar",
+   "ipva": "IPVA9040",
+   "prov": "08",
+   "adrh": "ADRH102083",
+   "adrhTable": 30896,
+   "vte": "VTE31867"
+  },
+  {
+   "code": "07033",
+   "name": "Manacor",
+   "ipva": "IPVA9080",
+   "prov": "07",
+   "adrh": "ADRH102371",
+   "adrhTable": 30887,
+   "vte": "VTE32011"
+  },
+  {
+   "code": "23058",
+   "name": "Mancha Real",
+   "ipva": "IPVA8825",
+   "prov": "23",
+   "adrh": "ADRH96903",
+   "adrhTable": 31061,
+   "vte": "VTE29277"
+  },
+  {
+   "code": "29068",
+   "name": "Manilva",
+   "ipva": "IPVA8736",
+   "prov": "29",
+   "adrh": "ADRH94957",
+   "adrhTable": 31106,
+   "vte": "VTE28304"
+  },
+  {
+   "code": "46159",
+   "name": "Manises",
+   "ipva": "IPVA8493",
+   "prov": "46",
+   "adrh": "ADRH89741",
+   "adrhTable": 31250,
+   "vte": "VTE25696"
+  },
+  {
+   "code": "08112",
+   "name": "Manlleu",
+   "ipva": "IPVA9039",
+   "prov": "08",
+   "adrh": "ADRH102079",
+   "adrhTable": 30896,
+   "vte": "VTE31865"
+  },
+  {
+   "code": "08113",
+   "name": "Manresa",
+   "ipva": "IPVA9038",
+   "prov": "08",
+   "adrh": "ADRH102077",
+   "adrhTable": 30896,
+   "vte": "VTE31864"
+  },
+  {
+   "code": "13053",
+   "name": "Manzanares",
+   "ipva": "IPVA8941",
+   "prov": "13",
+   "adrh": "ADRH100027",
+   "adrhTable": 30971,
+   "vte": "VTE30839"
+  },
+  {
+   "code": "07032",
+   "name": "Maó",
+   "ipva": "IPVA9081",
+   "prov": "07",
+   "adrh": "ADRH102373",
+   "adrhTable": 30887,
+   "vte": "VTE32012"
+  },
+  {
+   "code": "18127",
+   "name": "Maracena",
+   "ipva": "IPVA8867",
+   "prov": "18",
+   "adrh": "ADRH98461",
+   "adrhTable": 31025,
+   "vte": "VTE30056"
+  },
+  {
+   "code": "29069",
+   "name": "Marbella",
+   "ipva": "IPVA8735",
+   "prov": "29",
+   "adrh": "ADRH94955",
+   "adrhTable": 31106,
+   "vte": "VTE28303"
+  },
+  {
+   "code": "41060",
+   "name": "Marchena",
+   "ipva": "IPVA8566",
+   "prov": "41",
+   "adrh": "ADRH91763",
+   "adrhTable": 31205,
+   "vte": "VTE26707"
+  },
+  {
+   "code": "36026",
+   "name": "Marín",
+   "ipva": "IPVA8640",
+   "prov": "36",
+   "adrh": "ADRH93411",
+   "adrhTable": 31160,
+   "vte": "VTE27531"
+  },
+  {
+   "code": "07036",
+   "name": "Marratxí",
+   "ipva": "IPVA9079",
+   "prov": "07",
+   "adrh": "ADRH102365",
+   "adrhTable": 30887,
+   "vte": "VTE32008"
+  },
+  {
+   "code": "08114",
+   "name": "Martorell",
+   "ipva": "IPVA9037",
+   "prov": "08",
+   "adrh": "ADRH102075",
+   "adrhTable": 30896,
+   "vte": "VTE31863"
+  },
+  {
+   "code": "23060",
+   "name": "Martos",
+   "ipva": "IPVA8824",
+   "prov": "23",
+   "adrh": "ADRH96899",
+   "adrhTable": 31061,
+   "vte": "VTE29275"
+  },
+  {
+   "code": "08118",
+   "name": "Masnou, El",
+   "ipva": "IPVA9036",
+   "prov": "08",
+   "adrh": "ADRH102067",
+   "adrhTable": 30896,
+   "vte": "VTE31859"
+  },
+  {
+   "code": "46164",
+   "name": "Massamagrell",
+   "ipva": "IPVA8492",
+   "prov": "46",
+   "adrh": "ADRH89731",
+   "adrhTable": 31250,
+   "vte": "VTE25691"
+  },
+  {
+   "code": "46165",
+   "name": "Massanassa",
+   "ipva": "IPVA10191",
+   "prov": "46",
+   "adrh": "ADRH89729",
+   "adrhTable": 31250,
+   "vte": "VTE25690"
+  },
+  {
+   "code": "08121",
+   "name": "Mataró",
+   "ipva": "IPVA9035",
+   "prov": "08",
+   "adrh": "ADRH102061",
+   "adrhTable": 30896,
+   "vte": "VTE31856"
+  },
+  {
+   "code": "30026",
+   "name": "Mazarrón",
+   "ipva": "IPVA8710",
+   "prov": "30",
+   "adrh": "ADRH94835",
+   "adrhTable": 31115,
+   "vte": "VTE28243"
+  },
+  {
+   "code": "28083",
+   "name": "Meco",
+   "ipva": "IPVA8772",
+   "prov": "28",
+   "adrh": "ADRH95289",
+   "adrhTable": 31097,
+   "vte": "VTE28470"
+  },
+  {
+   "code": "47085",
+   "name": "Medina del Campo",
+   "ipva": "IPVA8468",
+   "prov": "47",
+   "adrh": "ADRH89359",
+   "adrhTable": 31259,
+   "vte": "VTE25505"
+  },
+  {
+   "code": "11023",
+   "name": "Medina Sidonia",
+   "ipva": "IPVA8968",
+   "prov": "11",
+   "adrh": "ADRH100447",
+   "adrhTable": 30944,
+   "vte": "VTE31049"
+  },
+  {
+   "code": "28084",
+   "name": "Mejorada del Campo",
+   "ipva": "IPVA8771",
+   "prov": "28",
+   "adrh": "ADRH95287",
+   "adrhTable": 31097,
+   "vte": "VTE28469"
+  },
+  {
+   "code": "46166",
+   "name": "Meliana",
+   "ipva": "IPVA8491",
+   "prov": "46",
+   "adrh": "ADRH89727",
+   "adrhTable": 31250,
+   "vte": "VTE25689"
+  },
+  {
+   "code": "52001",
+   "name": "Melilla",
+   "ipva": "IPVA8456",
+   "prov": "52",
+   "adrh": "ADRH87767",
+   "adrhTable": 31295,
+   "vte": "VTE24709"
+  },
+  {
+   "code": "23061",
+   "name": "Mengíbar",
+   "ipva": "IPVA10199",
+   "prov": "23",
+   "adrh": "ADRH96897",
+   "adrhTable": 31061,
+   "vte": "VTE29274"
+  },
+  {
+   "code": "06083",
+   "name": "Mérida",
+   "ipva": "IPVA9098",
+   "prov": "06",
+   "adrh": "ADRH102601",
+   "adrhTable": 30878,
+   "vte": "VTE32126"
+  },
+  {
+   "code": "33037",
+   "name": "Mieres",
+   "ipva": "IPVA8677",
+   "prov": "33",
+   "adrh": "ADRH93995",
+   "adrhTable": 30860,
+   "vte": "VTE27823"
+  },
+  {
+   "code": "13056",
+   "name": "Miguelturra",
+   "ipva": "IPVA8940",
+   "prov": "13",
+   "adrh": "ADRH100021",
+   "adrhTable": 30971,
+   "vte": "VTE30836"
+  },
+  {
+   "code": "29070",
+   "name": "Mijas",
+   "ipva": "IPVA8734",
+   "prov": "29",
+   "adrh": "ADRH94953",
+   "adrhTable": 31106,
+   "vte": "VTE28302"
+  },
+  {
+   "code": "09219",
+   "name": "Miranda de Ebro",
+   "ipva": "IPVA8983",
+   "prov": "09",
+   "adrh": "ADRH101343",
+   "adrhTable": 30926,
+   "vte": "VTE31497"
+  },
+  {
+   "code": "46169",
+   "name": "Mislata",
+   "ipva": "IPVA8490",
+   "prov": "46",
+   "adrh": "ADRH89721",
+   "adrhTable": 31250,
+   "vte": "VTE25686"
+  },
+  {
+   "code": "36029",
+   "name": "Moaña",
+   "ipva": "IPVA8639",
+   "prov": "36",
+   "adrh": "ADRH93405",
+   "adrhTable": 31160,
+   "vte": "VTE27528"
+  },
+  {
+   "code": "35012",
+   "name": "Mogán",
+   "ipva": "IPVA8665",
+   "prov": "35",
+   "adrh": "ADRH93507",
+   "adrhTable": 31151,
+   "vte": "VTE27579"
+  },
+  {
+   "code": "21050",
+   "name": "Moguer",
+   "ipva": "IPVA8844",
+   "prov": "21",
+   "adrh": "ADRH97473",
+   "adrhTable": 31043,
+   "vte": "VTE29562"
+  },
+  {
+   "code": "30027",
+   "name": "Molina de Segura",
+   "ipva": "IPVA8709",
+   "prov": "30",
+   "adrh": "ADRH94833",
+   "adrhTable": 31115,
+   "vte": "VTE28242"
+  },
+  {
+   "code": "08123",
+   "name": "Molins de Rei",
+   "ipva": "IPVA9034",
+   "prov": "08",
+   "adrh": "ADRH102057",
+   "adrhTable": 30896,
+   "vte": "VTE31854"
+  },
+  {
+   "code": "25137",
+   "name": "Mollerussa",
+   "ipva": "IPVA8811",
+   "prov": "25",
+   "adrh": "ADRH96155",
+   "adrhTable": 31079,
+   "vte": "VTE28903"
+  },
+  {
+   "code": "08124",
+   "name": "Mollet del Vallès",
+   "ipva": "IPVA9033",
+   "prov": "08",
+   "adrh": "ADRH102055",
+   "adrhTable": 30896,
+   "vte": "VTE31853"
+  },
+  {
+   "code": "27031",
+   "name": "Monforte de Lemos",
+   "ipva": "IPVA8801",
+   "prov": "27",
+   "adrh": "ADRH95523",
+   "adrhTable": 31088,
+   "vte": "VTE28587"
+  },
+  {
+   "code": "03089",
+   "name": "Monòver/Monóvar",
+   "ipva": "IPVA9131",
+   "prov": "03",
+   "adrh": "ADRH103577",
+   "adrhTable": 30833,
+   "vte": "VTE32614"
+  },
+  {
+   "code": "43092",
+   "name": "Mont-roig del Camp",
+   "ipva": "IPVA8547",
+   "prov": "43",
+   "adrh": "ADRH91125",
+   "adrhTable": 31223,
+   "vte": "VTE26388"
+  },
+  {
+   "code": "08125",
+   "name": "Montcada i Reixac",
+   "ipva": "IPVA9032",
+   "prov": "08",
+   "adrh": "ADRH102053",
+   "adrhTable": 30896,
+   "vte": "VTE31852"
+  },
+  {
+   "code": "46171",
+   "name": "Montcada/Moncada",
+   "ipva": "IPVA8489",
+   "prov": "46",
+   "adrh": "ADRH89717",
+   "adrhTable": 31250,
+   "vte": "VTE25684"
+  },
+  {
+   "code": "08126",
+   "name": "Montgat",
+   "ipva": "IPVA9031",
+   "prov": "08",
+   "adrh": "ADRH102051",
+   "adrhTable": 30896,
+   "vte": "VTE31851"
+  },
+  {
+   "code": "06088",
+   "name": "Montijo",
+   "ipva": "IPVA9097",
+   "prov": "06",
+   "adrh": "ADRH102591",
+   "adrhTable": 30878,
+   "vte": "VTE32121"
+  },
+  {
+   "code": "14042",
+   "name": "Montilla",
+   "ipva": "IPVA8928",
+   "prov": "14",
+   "adrh": "ADRH99845",
+   "adrhTable": 30980,
+   "vte": "VTE30748"
+  },
+  {
+   "code": "08136",
+   "name": "Montornès del Vallès",
+   "ipva": "IPVA9030",
+   "prov": "08",
+   "adrh": "ADRH102031",
+   "adrhTable": 30896,
+   "vte": "VTE31841"
+  },
+  {
+   "code": "22158",
+   "name": "Monzón",
+   "ipva": "IPVA8835",
+   "prov": "22",
+   "adrh": "ADRH97173",
+   "adrhTable": 31052,
+   "vte": "VTE29412"
+  },
+  {
+   "code": "28090",
+   "name": "Moralzarzal",
+   "ipva": "IPVA8770",
+   "prov": "28",
+   "adrh": "ADRH95275",
+   "adrhTable": 31097,
+   "vte": "VTE28463"
+  },
+  {
+   "code": "41065",
+   "name": "Morón de la Frontera",
+   "ipva": "IPVA8565",
+   "prov": "41",
+   "adrh": "ADRH91753",
+   "adrhTable": 31205,
+   "vte": "VTE26702"
+  },
+  {
+   "code": "36033",
+   "name": "Mos",
+   "ipva": "IPVA8638",
+   "prov": "36",
+   "adrh": "ADRH93397",
+   "adrhTable": 31160,
+   "vte": "VTE27524"
+  },
+  {
+   "code": "28092",
+   "name": "Móstoles",
+   "ipva": "IPVA8769",
+   "prov": "28",
+   "adrh": "ADRH95271",
+   "adrhTable": 31097,
+   "vte": "VTE28461"
+  },
+  {
+   "code": "18140",
+   "name": "Motril",
+   "ipva": "IPVA8866",
+   "prov": "18",
+   "adrh": "ADRH98443",
+   "adrhTable": 31025,
+   "vte": "VTE30047"
+  },
+  {
+   "code": "30029",
+   "name": "Mula",
+   "ipva": "IPVA8708",
+   "prov": "30",
+   "adrh": "ADRH94829",
+   "adrhTable": 31115,
+   "vte": "VTE28240"
+  },
+  {
+   "code": "30030",
+   "name": "Murcia",
+   "ipva": "IPVA8707",
+   "prov": "30",
+   "adrh": "ADRH94827",
+   "adrhTable": 31115,
+   "vte": "VTE28239"
+  },
+  {
+   "code": "03090",
+   "name": "Mutxamel",
+   "ipva": "IPVA9130",
+   "prov": "03",
+   "adrh": "ADRH103575",
+   "adrhTable": 30833,
+   "vte": "VTE32613"
+  },
+  {
+   "code": "15054",
+   "name": "Narón",
+   "ipva": "IPVA8911",
+   "prov": "15",
+   "adrh": "ADRH99671",
+   "adrhTable": 30989,
+   "vte": "VTE30661"
+  },
+  {
+   "code": "28096",
+   "name": "Navalcarnero",
+   "ipva": "IPVA8768",
+   "prov": "28",
+   "adrh": "ADRH95263",
+   "adrhTable": 31097,
+   "vte": "VTE28457"
+  },
+  {
+   "code": "10131",
+   "name": "Navalmoral de la Mata",
+   "ipva": "IPVA8980",
+   "prov": "10",
+   "adrh": "ADRH100679",
+   "adrhTable": 30935,
+   "vte": "VTE31165"
+  },
+  {
+   "code": "29075",
+   "name": "Nerja",
+   "ipva": "IPVA8733",
+   "prov": "29",
+   "adrh": "ADRH94943",
+   "adrhTable": 31106,
+   "vte": "VTE28297"
+  },
+  {
+   "code": "36035",
+   "name": "Nigrán",
+   "ipva": "IPVA8637",
+   "prov": "36",
+   "adrh": "ADRH93393",
+   "adrhTable": 31160,
+   "vte": "VTE27522"
+  },
+  {
+   "code": "04066",
+   "name": "Níjar",
+   "ipva": "IPVA9108",
+   "prov": "04",
+   "adrh": "ADRH103345",
+   "adrhTable": 30842,
+   "vte": "VTE32498"
+  },
+  {
+   "code": "15057",
+   "name": "Noia",
+   "ipva": "IPVA8910",
+   "prov": "15",
+   "adrh": "ADRH99665",
+   "adrhTable": 30989,
+   "vte": "VTE30658"
+  },
+  {
+   "code": "03093",
+   "name": "Novelda",
+   "ipva": "IPVA9129",
+   "prov": "03",
+   "adrh": "ADRH103569",
+   "adrhTable": 30833,
+   "vte": "VTE32610"
+  },
+  {
+   "code": "03094",
+   "name": "Nucia, la",
+   "ipva": "IPVA9128",
+   "prov": "03",
+   "adrh": "ADRH103567",
+   "adrhTable": 30833,
+   "vte": "VTE32609"
+  },
+  {
+   "code": "12082",
+   "name": "Nules",
+   "ipva": "IPVA8951",
+   "prov": "12",
+   "adrh": "ADRH100255",
+   "adrhTable": 30962,
+   "vte": "VTE30953"
+  },
+  {
+   "code": "45121",
+   "name": "Ocaña",
+   "ipva": "IPVA8530",
+   "prov": "45",
+   "adrh": "ADRH90227",
+   "adrhTable": 31241,
+   "vte": "VTE25939"
+  },
+  {
+   "code": "18145",
+   "name": "Ogíjares",
+   "ipva": "IPVA8865",
+   "prov": "18",
+   "adrh": "ADRH98435",
+   "adrhTable": 31025,
+   "vte": "VTE30043"
+  },
+  {
+   "code": "15058",
+   "name": "Oleiros",
+   "ipva": "IPVA8909",
+   "prov": "15",
+   "adrh": "ADRH99663",
+   "adrhTable": 30989,
+   "vte": "VTE30657"
+  },
+  {
+   "code": "08147",
+   "name": "Olesa de Montserrat",
+   "ipva": "IPVA9029",
+   "prov": "08",
+   "adrh": "ADRH102009",
+   "adrhTable": 30896,
+   "vte": "VTE31830"
+  },
+  {
+   "code": "46181",
+   "name": "Oliva",
+   "ipva": "IPVA8488",
+   "prov": "46",
+   "adrh": "ADRH89697",
+   "adrhTable": 31250,
+   "vte": "VTE25674"
+  },
+  {
+   "code": "35014",
+   "name": "Oliva, La",
+   "ipva": "IPVA8664",
+   "prov": "35",
+   "adrh": "ADRH93503",
+   "adrhTable": 31151,
+   "vte": "VTE27577"
+  },
+  {
+   "code": "06095",
+   "name": "Olivenza",
+   "ipva": "IPVA9096",
+   "prov": "06",
+   "adrh": "ADRH102577",
+   "adrhTable": 30878,
+   "vte": "VTE32114"
+  },
+  {
+   "code": "17114",
+   "name": "Olot",
+   "ipva": "IPVA8888",
+   "prov": "17",
+   "adrh": "ADRH98901",
+   "adrhTable": 31016,
+   "vte": "VTE30276"
+  },
+  {
+   "code": "12084",
+   "name": "Onda",
+   "ipva": "IPVA8950",
+   "prov": "12",
+   "adrh": "ADRH100251",
+   "adrhTable": 30962,
+   "vte": "VTE30951"
+  },
+  {
+   "code": "46184",
+   "name": "Ontinyent",
+   "ipva": "IPVA8487",
+   "prov": "46",
+   "adrh": "ADRH89691",
+   "adrhTable": 31250,
+   "vte": "VTE25671"
+  },
+  {
+   "code": "15059",
+   "name": "Ordes",
+   "ipva": "IPVA8908",
+   "prov": "15",
+   "adrh": "ADRH99661",
+   "adrhTable": 30989,
+   "vte": "VTE30656"
+  },
+  {
+   "code": "03099",
+   "name": "Orihuela",
+   "ipva": "IPVA9127",
+   "prov": "03",
+   "adrh": "ADRH103557",
+   "adrhTable": 30833,
+   "vte": "VTE32604"
+  },
+  {
+   "code": "38026",
+   "name": "Orotava, La",
+   "ipva": "IPVA8612",
+   "prov": "38",
+   "adrh": "ADRH92561",
+   "adrhTable": 31187,
+   "vte": "VTE27106"
+  },
+  {
+   "code": "12085",
+   "name": "Orpesa/Oropesa del Mar",
+   "ipva": "IPVA10205",
+   "prov": "12",
+   "adrh": "ADRH100249",
+   "adrhTable": 30962,
+   "vte": "VTE30950"
+  },
+  {
+   "code": "41068",
+   "name": "Osuna",
+   "ipva": "IPVA8564",
+   "prov": "41",
+   "adrh": "ADRH91747",
+   "adrhTable": 31205,
+   "vte": "VTE26699"
+  },
+  {
+   "code": "32054",
+   "name": "Ourense",
+   "ipva": "IPVA8693",
+   "prov": "32",
+   "adrh": "ADRH94145",
+   "adrhTable": 31133,
+   "vte": "VTE27898"
+  },
+  {
+   "code": "33044",
+   "name": "Oviedo",
+   "ipva": "IPVA8676",
+   "prov": "33",
+   "adrh": "ADRH93981",
+   "adrhTable": 30860,
+   "vte": "VTE27816"
+  },
+  {
+   "code": "46186",
+   "name": "Paiporta",
+   "ipva": "IPVA8486",
+   "prov": "46",
+   "adrh": "ADRH89687",
+   "adrhTable": 31250,
+   "vte": "VTE25669"
+  },
+  {
+   "code": "35015",
+   "name": "Pájara",
+   "ipva": "IPVA8663",
+   "prov": "35",
+   "adrh": "ADRH93501",
+   "adrhTable": 31151,
+   "vte": "VTE27576"
+  },
+  {
+   "code": "41069",
+   "name": "Palacios y Villafranca, Los",
+   "ipva": "IPVA8563",
+   "prov": "41",
+   "adrh": "ADRH91745",
+   "adrhTable": 31205,
+   "vte": "VTE26698"
+  },
+  {
+   "code": "17117",
+   "name": "Palafrugell",
+   "ipva": "IPVA8887",
+   "prov": "17",
+   "adrh": "ADRH98895",
+   "adrhTable": 31016,
+   "vte": "VTE30273"
+  },
+  {
+   "code": "17118",
+   "name": "Palamós",
+   "ipva": "IPVA8886",
+   "prov": "17",
+   "adrh": "ADRH98893",
+   "adrhTable": 31016,
+   "vte": "VTE30272"
+  },
+  {
+   "code": "08156",
+   "name": "Palau-solità i Plegamans",
+   "ipva": "IPVA9028",
+   "prov": "08",
+   "adrh": "ADRH101991",
+   "adrhTable": 30896,
+   "vte": "VTE31821"
+  },
+  {
+   "code": "34120",
+   "name": "Palencia",
+   "ipva": "IPVA8672",
+   "prov": "34",
+   "adrh": "ADRH93727",
+   "adrhTable": 31142,
+   "vte": "VTE27689"
+  },
+  {
+   "code": "08157",
+   "name": "Pallejà",
+   "ipva": "IPVA9027",
+   "prov": "08",
+   "adrh": "ADRH101989",
+   "adrhTable": 30896,
+   "vte": "VTE31820"
+  },
+  {
+   "code": "07040",
+   "name": "Palma",
+   "ipva": "IPVA9078",
+   "prov": "07",
+   "adrh": "ADRH102357",
+   "adrhTable": 30887,
+   "vte": "VTE32004"
+  },
+  {
+   "code": "21054",
+   "name": "Palma del Condado, La",
+   "ipva": "IPVA8843",
+   "prov": "21",
+   "adrh": "ADRH97465",
+   "adrhTable": 31043,
+   "vte": "VTE29558"
+  },
+  {
+   "code": "14049",
+   "name": "Palma del Río",
+   "ipva": "IPVA8927",
+   "prov": "14",
+   "adrh": "ADRH99831",
+   "adrhTable": 30980,
+   "vte": "VTE30741"
+  },
+  {
+   "code": "35016",
+   "name": "Palmas de Gran Canaria, Las",
+   "ipva": "IPVA8662",
+   "prov": "35",
+   "adrh": "ADRH93499",
+   "adrhTable": 31151,
+   "vte": "VTE27575"
+  },
+  {
+   "code": "21055",
+   "name": "Palos de la Frontera",
+   "ipva": "IPVA8842",
+   "prov": "21",
+   "adrh": "ADRH97463",
+   "adrhTable": 31043,
+   "vte": "VTE29557"
+  },
+  {
+   "code": "28104",
+   "name": "Paracuellos de Jarama",
+   "ipva": "IPVA8767",
+   "prov": "28",
+   "adrh": "ADRH95251",
+   "adrhTable": 31097,
+   "vte": "VTE28451"
+  },
+  {
+   "code": "08159",
+   "name": "Parets del Vallès",
+   "ipva": "IPVA9026",
+   "prov": "08",
+   "adrh": "ADRH101985",
+   "adrhTable": 30896,
+   "vte": "VTE31818"
+  },
+  {
+   "code": "28106",
+   "name": "Parla",
+   "ipva": "IPVA8766",
+   "prov": "28",
+   "adrh": "ADRH95249",
+   "adrhTable": 31097,
+   "vte": "VTE28450"
+  },
+  {
+   "code": "46190",
+   "name": "Paterna",
+   "ipva": "IPVA8485",
+   "prov": "46",
+   "adrh": "ADRH89679",
+   "adrhTable": 31250,
+   "vte": "VTE25665"
+  },
+  {
+   "code": "03102",
+   "name": "Pego",
+   "ipva": "IPVA9126",
+   "prov": "03",
+   "adrh": "ADRH103551",
+   "adrhTable": 30833,
+   "vte": "VTE32601"
+  },
+  {
+   "code": "18153",
+   "name": "Peligros",
+   "ipva": "IPVA8864",
+   "prov": "18",
+   "adrh": "ADRH98419",
+   "adrhTable": 31025,
+   "vte": "VTE30035"
+  },
+  {
+   "code": "14052",
+   "name": "Peñarroya-Pueblonuevo",
+   "ipva": "IPVA8926",
+   "prov": "14",
+   "adrh": "ADRH99825",
+   "adrhTable": 30980,
+   "vte": "VTE30738"
+  },
+  {
+   "code": "03104",
+   "name": "Petrer",
+   "ipva": "IPVA9125",
+   "prov": "03",
+   "adrh": "ADRH103547",
+   "adrhTable": 30833,
+   "vte": "VTE32599"
+  },
+  {
+   "code": "46193",
+   "name": "Picanya",
+   "ipva": "IPVA8484",
+   "prov": "46",
+   "adrh": "ADRH89673",
+   "adrhTable": 31250,
+   "vte": "VTE25662"
+  },
+  {
+   "code": "46194",
+   "name": "Picassent",
+   "ipva": "IPVA8483",
+   "prov": "46",
+   "adrh": "ADRH89671",
+   "adrhTable": 31250,
+   "vte": "VTE25661"
+  },
+  {
+   "code": "39052",
+   "name": "Piélagos",
+   "ipva": "IPVA8596",
+   "prov": "39",
+   "adrh": "ADRH92401",
+   "adrhTable": 30953,
+   "vte": "VTE27026"
+  },
+  {
+   "code": "08161",
+   "name": "Piera",
+   "ipva": "IPVA9025",
+   "prov": "08",
+   "adrh": "ADRH101981",
+   "adrhTable": 30896,
+   "vte": "VTE31816"
+  },
+  {
+   "code": "03902",
+   "name": "Pilar de la Horadada",
+   "ipva": "IPVA9116",
+   "prov": "03",
+   "adrh": "ADRH103475",
+   "adrhTable": 30833,
+   "vte": "VTE32563"
+  },
+  {
+   "code": "41075",
+   "name": "Pilas",
+   "ipva": "IPVA8562",
+   "prov": "41",
+   "adrh": "ADRH91733",
+   "adrhTable": 31205,
+   "vte": "VTE26692"
+  },
+  {
+   "code": "08163",
+   "name": "Pineda de Mar",
+   "ipva": "IPVA9024",
+   "prov": "08",
+   "adrh": "ADRH101977",
+   "adrhTable": 30896,
+   "vte": "VTE31814"
+  },
+  {
+   "code": "28113",
+   "name": "Pinto",
+   "ipva": "IPVA8765",
+   "prov": "28",
+   "adrh": "ADRH95235",
+   "adrhTable": 31097,
+   "vte": "VTE28443"
+  },
+  {
+   "code": "10148",
+   "name": "Plasencia",
+   "ipva": "IPVA8979",
+   "prov": "10",
+   "adrh": "ADRH100645",
+   "adrhTable": 30935,
+   "vte": "VTE31148"
+  },
+  {
+   "code": "46202",
+   "name": "Pobla de Vallbona, la",
+   "ipva": "IPVA8482",
+   "prov": "46",
+   "adrh": "ADRH89655",
+   "adrhTable": 31250,
+   "vte": "VTE25653"
+  },
+  {
+   "code": "07044",
+   "name": "Pobla, Sa",
+   "ipva": "IPVA9076",
+   "prov": "07",
+   "adrh": "ADRH102349",
+   "adrhTable": 30887,
+   "vte": "VTE32000"
+  },
+  {
+   "code": "36041",
+   "name": "Poio",
+   "ipva": "IPVA8634",
+   "prov": "36",
+   "adrh": "ADRH93381",
+   "adrhTable": 31160,
+   "vte": "VTE27516"
+  },
+  {
+   "code": "07042",
+   "name": "Pollença",
+   "ipva": "IPVA9077",
+   "prov": "07",
+   "adrh": "ADRH102353",
+   "adrhTable": 30887,
+   "vte": "VTE32002"
+  },
+  {
+   "code": "24115",
+   "name": "Ponferrada",
+   "ipva": "IPVA8816",
+   "prov": "24",
+   "adrh": "ADRH96603",
+   "adrhTable": 31070,
+   "vte": "VTE29127"
+  },
+  {
+   "code": "36042",
+   "name": "Ponteareas",
+   "ipva": "IPVA8633",
+   "prov": "36",
+   "adrh": "ADRH93379",
+   "adrhTable": 31160,
+   "vte": "VTE27515"
+  },
+  {
+   "code": "15070",
+   "name": "Pontes de García Rodríguez, As",
+   "ipva": "IPVA8907",
+   "prov": "15",
+   "adrh": "ADRH99639",
+   "adrhTable": 30989,
+   "vte": "VTE30645"
+  },
+  {
+   "code": "36038",
+   "name": "Pontevedra",
+   "ipva": "IPVA8636",
+   "prov": "36",
+   "adrh": "ADRH93387",
+   "adrhTable": 31160,
+   "vte": "VTE27519"
+  },
+  {
+   "code": "36039",
+   "name": "Porriño, O",
+   "ipva": "IPVA8635",
+   "prov": "36",
+   "adrh": "ADRH93385",
+   "adrhTable": 31160,
+   "vte": "VTE27518"
+  },
+  {
+   "code": "14054",
+   "name": "Pozoblanco",
+   "ipva": "IPVA8925",
+   "prov": "14",
+   "adrh": "ADRH99821",
+   "adrhTable": 30980,
+   "vte": "VTE30736"
+  },
+  {
+   "code": "28115",
+   "name": "Pozuelo de Alarcón",
+   "ipva": "IPVA8764",
+   "prov": "28",
+   "adrh": "ADRH95231",
+   "adrhTable": 31097,
+   "vte": "VTE28441"
+  },
+  {
+   "code": "08169",
+   "name": "Prat de Llobregat, El",
+   "ipva": "IPVA9023",
+   "prov": "08",
+   "adrh": "ADRH101965",
+   "adrhTable": 30896,
+   "vte": "VTE31808"
+  },
+  {
+   "code": "08230",
+   "name": "Premià de Dalt",
+   "ipva": "IPVA9006",
+   "prov": "08",
+   "adrh": "ADRH101847",
+   "adrhTable": 30896,
+   "vte": "VTE31749"
+  },
+  {
+   "code": "08172",
+   "name": "Premià de Mar",
+   "ipva": "IPVA9022",
+   "prov": "08",
+   "adrh": "ADRH101959",
+   "adrhTable": 30896,
+   "vte": "VTE31805"
+  },
+  {
+   "code": "14055",
+   "name": "Priego de Córdoba",
+   "ipva": "IPVA8924",
+   "prov": "14",
+   "adrh": "ADRH99819",
+   "adrhTable": 30980,
+   "vte": "VTE30735"
+  },
+  {
+   "code": "46205",
+   "name": "Puçol",
+   "ipva": "IPVA8481",
+   "prov": "46",
+   "adrh": "ADRH89649",
+   "adrhTable": 31250,
+   "vte": "VTE25650"
+  },
+  {
+   "code": "41077",
+   "name": "Puebla de Cazalla, La",
+   "ipva": "IPVA8561",
+   "prov": "41",
+   "adrh": "ADRH91729",
+   "adrhTable": 31205,
+   "vte": "VTE26690"
+  },
+  {
+   "code": "41079",
+   "name": "Puebla del Río, La",
+   "ipva": "IPVA8560",
+   "prov": "41",
+   "adrh": "ADRH91725",
+   "adrhTable": 31205,
+   "vte": "VTE26688"
+  },
+  {
+   "code": "14056",
+   "name": "Puente Genil",
+   "ipva": "IPVA8923",
+   "prov": "14",
+   "adrh": "ADRH99817",
+   "adrhTable": 30980,
+   "vte": "VTE30734"
+  },
+  {
+   "code": "38028",
+   "name": "Puerto de la Cruz",
+   "ipva": "IPVA8611",
+   "prov": "38",
+   "adrh": "ADRH92557",
+   "adrhTable": 31187,
+   "vte": "VTE27104"
+  },
+  {
+   "code": "11027",
+   "name": "Puerto de Santa María, El",
+   "ipva": "IPVA8967",
+   "prov": "11",
+   "adrh": "ADRH100439",
+   "adrhTable": 30944,
+   "vte": "VTE31045"
+  },
+  {
+   "code": "35017",
+   "name": "Puerto del Rosario",
+   "ipva": "IPVA8661",
+   "prov": "35",
+   "adrh": "ADRH93497",
+   "adrhTable": 31151,
+   "vte": "VTE27574"
+  },
+  {
+   "code": "30033",
+   "name": "Puerto Lumbreras",
+   "ipva": "IPVA8706",
+   "prov": "30",
+   "adrh": "ADRH94821",
+   "adrhTable": 31115,
+   "vte": "VTE28236"
+  },
+  {
+   "code": "11028",
+   "name": "Puerto Real",
+   "ipva": "IPVA8966",
+   "prov": "11",
+   "adrh": "ADRH100437",
+   "adrhTable": 30944,
+   "vte": "VTE31044"
+  },
+  {
+   "code": "13071",
+   "name": "Puertollano",
+   "ipva": "IPVA8939",
+   "prov": "13",
+   "adrh": "ADRH99991",
+   "adrhTable": 30971,
+   "vte": "VTE30821"
+  },
+  {
+   "code": "04075",
+   "name": "Pulpí",
+   "ipva": "IPVA9107",
+   "prov": "04",
+   "adrh": "ADRH103327",
+   "adrhTable": 30842,
+   "vte": "VTE32489"
+  },
+  {
+   "code": "21060",
+   "name": "Punta Umbría",
+   "ipva": "IPVA8841",
+   "prov": "21",
+   "adrh": "ADRH97453",
+   "adrhTable": 31043,
+   "vte": "VTE29552"
+  },
+  {
+   "code": "46102",
+   "name": "Quart de Poblet",
+   "ipva": "IPVA8502",
+   "prov": "46",
+   "adrh": "ADRH89855",
+   "adrhTable": 31250,
+   "vte": "VTE25753"
+  },
+  {
+   "code": "45142",
+   "name": "Quintanar de la Orden",
+   "ipva": "IPVA8529",
+   "prov": "45",
+   "adrh": "ADRH90185",
+   "adrhTable": 31241,
+   "vte": "VTE25918"
+  },
+  {
+   "code": "43136",
+   "name": "Ràpita, La",
+   "ipva": "IPVA8545",
+   "prov": "43",
+   "adrh": "ADRH91037",
+   "adrhTable": 31223,
+   "vte": "VTE26344"
+  },
+  {
+   "code": "38031",
+   "name": "Realejos, Los",
+   "ipva": "IPVA8610",
+   "prov": "38",
+   "adrh": "ADRH92551",
+   "adrhTable": 31187,
+   "vte": "VTE27101"
+  },
+  {
+   "code": "36045",
+   "name": "Redondela",
+   "ipva": "IPVA8632",
+   "prov": "36",
+   "adrh": "ADRH93373",
+   "adrhTable": 31160,
+   "vte": "VTE27512"
+  },
+  {
+   "code": "46213",
+   "name": "Requena",
+   "ipva": "IPVA8480",
+   "prov": "46",
+   "adrh": "ADRH89633",
+   "adrhTable": 31250,
+   "vte": "VTE25642"
+  },
+  {
+   "code": "43123",
+   "name": "Reus",
+   "ipva": "IPVA8546",
+   "prov": "43",
+   "adrh": "ADRH91063",
+   "adrhTable": 31223,
+   "vte": "VTE26357"
+  },
+  {
+   "code": "15072",
+   "name": "Rianxo",
+   "ipva": "IPVA8906",
+   "prov": "15",
+   "adrh": "ADRH99635",
+   "adrhTable": 30989,
+   "vte": "VTE30643"
+  },
+  {
+   "code": "46214",
+   "name": "Riba-roja de Túria",
+   "ipva": "IPVA8479",
+   "prov": "46",
+   "adrh": "ADRH89631",
+   "adrhTable": 31250,
+   "vte": "VTE25641"
+  },
+  {
+   "code": "15073",
+   "name": "Ribeira",
+   "ipva": "IPVA8905",
+   "prov": "15",
+   "adrh": "ADRH99633",
+   "adrhTable": 30989,
+   "vte": "VTE30642"
+  },
+  {
+   "code": "29082",
+   "name": "Rincón de la Victoria",
+   "ipva": "IPVA8732",
+   "prov": "29",
+   "adrh": "ADRH94931",
+   "adrhTable": 31106,
+   "vte": "VTE28291"
+  },
+  {
+   "code": "41081",
+   "name": "Rinconada, La",
+   "ipva": "IPVA8559",
+   "prov": "41",
+   "adrh": "ADRH91721",
+   "adrhTable": 31205,
+   "vte": "VTE26686"
+  },
+  {
+   "code": "17147",
+   "name": "Ripoll",
+   "ipva": "IPVA8885",
+   "prov": "17",
+   "adrh": "ADRH98839",
+   "adrhTable": 31016,
+   "vte": "VTE30245"
+  },
+  {
+   "code": "08180",
+   "name": "Ripollet",
+   "ipva": "IPVA9021",
+   "prov": "08",
+   "adrh": "ADRH101945",
+   "adrhTable": 30896,
+   "vte": "VTE31798"
+  },
+  {
+   "code": "28123",
+   "name": "Rivas-Vaciamadrid",
+   "ipva": "IPVA8763",
+   "prov": "28",
+   "adrh": "ADRH95215",
+   "adrhTable": 31097,
+   "vte": "VTE28433"
+  },
+  {
+   "code": "08181",
+   "name": "Roca del Vallès, La",
+   "ipva": "IPVA9020",
+   "prov": "08",
+   "adrh": "ADRH101943",
+   "adrhTable": 30896,
+   "vte": "VTE31797"
+  },
+  {
+   "code": "02069",
+   "name": "Roda, La",
+   "ipva": "IPVA9154",
+   "prov": "02",
+   "adrh": "ADRH103789",
+   "adrhTable": 30656,
+   "vte": "VTE32720"
+  },
+  {
+   "code": "03113",
+   "name": "Rojales",
+   "ipva": "IPVA9124",
+   "prov": "03",
+   "adrh": "ADRH103531",
+   "adrhTable": 30833,
+   "vte": "VTE32591"
+  },
+  {
+   "code": "29084",
+   "name": "Ronda",
+   "ipva": "IPVA8731",
+   "prov": "29",
+   "adrh": "ADRH94927",
+   "adrhTable": 31106,
+   "vte": "VTE28289"
+  },
+  {
+   "code": "04079",
+   "name": "Roquetas de Mar",
+   "ipva": "IPVA9106",
+   "prov": "04",
+   "adrh": "ADRH103319",
+   "adrhTable": 30842,
+   "vte": "VTE32485"
+  },
+  {
+   "code": "38032",
+   "name": "Rosario, El",
+   "ipva": "IPVA8609",
+   "prov": "38",
+   "adrh": "ADRH92549",
+   "adrhTable": 31187,
+   "vte": "VTE27100"
+  },
+  {
+   "code": "17152",
+   "name": "Roses",
+   "ipva": "IPVA8884",
+   "prov": "17",
+   "adrh": "ADRH98829",
+   "adrhTable": 31016,
+   "vte": "VTE30240"
+  },
+  {
+   "code": "11030",
+   "name": "Rota",
+   "ipva": "IPVA8965",
+   "prov": "11",
+   "adrh": "ADRH100433",
+   "adrhTable": 30944,
+   "vte": "VTE31042"
+  },
+  {
+   "code": "28127",
+   "name": "Rozas de Madrid, Las",
+   "ipva": "IPVA8762",
+   "prov": "28",
+   "adrh": "ADRH95207",
+   "adrhTable": 31097,
+   "vte": "VTE28429"
+  },
+  {
+   "code": "08184",
+   "name": "Rubí",
+   "ipva": "IPVA9019",
+   "prov": "08",
+   "adrh": "ADRH101937",
+   "adrhTable": 30896,
+   "vte": "VTE31794"
+  },
+  {
+   "code": "08187",
+   "name": "Sabadell",
+   "ipva": "IPVA9018",
+   "prov": "08",
+   "adrh": "ADRH101933",
+   "adrhTable": 30896,
+   "vte": "VTE31792"
+  },
+  {
+   "code": "15075",
+   "name": "Sada",
+   "ipva": "IPVA8904",
+   "prov": "15",
+   "adrh": "ADRH99629",
+   "adrhTable": 30989,
+   "vte": "VTE30640"
+  },
+  {
+   "code": "46220",
+   "name": "Sagunt/Sagunto",
+   "ipva": "IPVA8478",
+   "prov": "46",
+   "adrh": "ADRH89619",
+   "adrhTable": 31250,
+   "vte": "VTE25635"
+  },
+  {
+   "code": "37274",
+   "name": "Salamanca",
+   "ipva": "IPVA8623",
+   "prov": "37",
+   "adrh": "ADRH92823",
+   "adrhTable": 31178,
+   "vte": "VTE27237"
+  },
+  {
+   "code": "18173",
+   "name": "Salobreña",
+   "ipva": "IPVA8863",
+   "prov": "18",
+   "adrh": "ADRH98391",
+   "adrhTable": 31025,
+   "vte": "VTE30021"
+  },
+  {
+   "code": "43905",
+   "name": "Salou",
+   "ipva": "IPVA8537",
+   "prov": "43",
+   "adrh": "ADRH90943",
+   "adrhTable": 31223,
+   "vte": "VTE26297"
+  },
+  {
+   "code": "17155",
+   "name": "Salt",
+   "ipva": "IPVA8883",
+   "prov": "17",
+   "adrh": "ADRH98823",
+   "adrhTable": 31016,
+   "vte": "VTE30237"
+  },
+  {
+   "code": "36050",
+   "name": "Salvaterra de Miño",
+   "ipva": "IPVA10170",
+   "prov": "36",
+   "adrh": "ADRH93363",
+   "adrhTable": 31160,
+   "vte": "VTE27507"
+  },
+  {
+   "code": "28129",
+   "name": "San Agustín del Guadalix",
+   "ipva": "IPVA8761",
+   "prov": "28",
+   "adrh": "ADRH95203",
+   "adrhTable": 31097,
+   "vte": "VTE28427"
+  },
+  {
+   "code": "24142",
+   "name": "San Andrés del Rabanedo",
+   "ipva": "IPVA8815",
+   "prov": "24",
+   "adrh": "ADRH96559",
+   "adrhTable": 31070,
+   "vte": "VTE29105"
+  },
+  {
+   "code": "46903",
+   "name": "San Antonio de Benagéber",
+   "ipva": "IPVA10189",
+   "prov": "46",
+   "adrh": "ADRH89529",
+   "adrhTable": 31250,
+   "vte": "VTE25590"
+  },
+  {
+   "code": "35018",
+   "name": "San Bartolomé",
+   "ipva": "IPVA8660",
+   "prov": "35",
+   "adrh": "ADRH93495",
+   "adrhTable": 31151,
+   "vte": "VTE27573"
+  },
+  {
+   "code": "35019",
+   "name": "San Bartolomé de Tirajana",
+   "ipva": "IPVA8659",
+   "prov": "35",
+   "adrh": "ADRH93493",
+   "adrhTable": 31151,
+   "vte": "VTE27572"
+  },
+  {
+   "code": "38023",
+   "name": "San Cristóbal de La Laguna",
+   "ipva": "IPVA8614",
+   "prov": "38",
+   "adrh": "ADRH92567",
+   "adrhTable": 31187,
+   "vte": "VTE27109"
+  },
+  {
+   "code": "11031",
+   "name": "San Fernando",
+   "ipva": "IPVA8964",
+   "prov": "11",
+   "adrh": "ADRH100431",
+   "adrhTable": 30944,
+   "vte": "VTE31041"
+  },
+  {
+   "code": "28130",
+   "name": "San Fernando de Henares",
+   "ipva": "IPVA8760",
+   "prov": "28",
+   "adrh": "ADRH95201",
+   "adrhTable": 31097,
+   "vte": "VTE28426"
+  },
+  {
+   "code": "30035",
+   "name": "San Javier",
+   "ipva": "IPVA8705",
+   "prov": "30",
+   "adrh": "ADRH94817",
+   "adrhTable": 31115,
+   "vte": "VTE28234"
+  },
+  {
+   "code": "41086",
+   "name": "San Juan de Aznalfarache",
+   "ipva": "IPVA8558",
+   "prov": "41",
+   "adrh": "ADRH91711",
+   "adrhTable": 31205,
+   "vte": "VTE26681"
+  },
+  {
+   "code": "28131",
+   "name": "San Lorenzo de El Escorial",
+   "ipva": "IPVA8759",
+   "prov": "28",
+   "adrh": "ADRH95199",
+   "adrhTable": 31097,
+   "vte": "VTE28425"
+  },
+  {
+   "code": "28132",
+   "name": "San Martín de la Vega",
+   "ipva": "IPVA8758",
+   "prov": "28",
+   "adrh": "ADRH95197",
+   "adrhTable": 31097,
+   "vte": "VTE28424"
+  },
+  {
+   "code": "33060",
+   "name": "San Martín del Rey Aurelio",
+   "ipva": "IPVA8675",
+   "prov": "33",
+   "adrh": "ADRH93949",
+   "adrhTable": 30860,
+   "vte": "VTE27800"
+  },
+  {
+   "code": "38035",
+   "name": "San Miguel de Abona",
+   "ipva": "IPVA8608",
+   "prov": "38",
+   "adrh": "ADRH92543",
+   "adrhTable": 31187,
+   "vte": "VTE27097"
+  },
+  {
+   "code": "30036",
+   "name": "San Pedro del Pinatar",
+   "ipva": "IPVA8704",
+   "prov": "30",
+   "adrh": "ADRH94815",
+   "adrhTable": 31115,
+   "vte": "VTE28233"
+  },
+  {
+   "code": "11033",
+   "name": "San Roque",
+   "ipva": "IPVA8962",
+   "prov": "11",
+   "adrh": "ADRH100427",
+   "adrhTable": 30944,
+   "vte": "VTE31039"
+  },
+  {
+   "code": "28134",
+   "name": "San Sebastián de los Reyes",
+   "ipva": "IPVA8757",
+   "prov": "28",
+   "adrh": "ADRH95193",
+   "adrhTable": 31097,
+   "vte": "VTE28422"
+  },
+  {
+   "code": "11032",
+   "name": "Sanlúcar de Barrameda",
+   "ipva": "IPVA8963",
+   "prov": "11",
+   "adrh": "ADRH100429",
+   "adrhTable": 30944,
+   "vte": "VTE31040"
+  },
+  {
+   "code": "41087",
+   "name": "Sanlúcar la Mayor",
+   "ipva": "IPVA8557",
+   "prov": "41",
+   "adrh": "ADRH91709",
+   "adrhTable": 31205,
+   "vte": "VTE26680"
+  },
+  {
+   "code": "08194",
+   "name": "Sant Adrià de Besòs",
+   "ipva": "IPVA9017",
+   "prov": "08",
+   "adrh": "ADRH101919",
+   "adrhTable": 30896,
+   "vte": "VTE31785"
+  },
+  {
+   "code": "08196",
+   "name": "Sant Andreu de la Barca",
+   "ipva": "IPVA9016",
+   "prov": "08",
+   "adrh": "ADRH101915",
+   "adrhTable": 30896,
+   "vte": "VTE31783"
+  },
+  {
+   "code": "08197",
+   "name": "Sant Andreu de Llavaneres",
+   "ipva": "IPVA9015",
+   "prov": "08",
+   "adrh": "ADRH101913",
+   "adrhTable": 30896,
+   "vte": "VTE31782"
+  },
+  {
+   "code": "07046",
+   "name": "Sant Antoni de Portmany",
+   "ipva": "IPVA9075",
+   "prov": "07",
+   "adrh": "ADRH102345",
+   "adrhTable": 30887,
+   "vte": "VTE31998"
+  },
+  {
+   "code": "08200",
+   "name": "Sant Boi de Llobregat",
+   "ipva": "IPVA9014",
+   "prov": "08",
+   "adrh": "ADRH101907",
+   "adrhTable": 30896,
+   "vte": "VTE31779"
+  },
+  {
+   "code": "08202",
+   "name": "Sant Celoni",
+   "ipva": "IPVA9013",
+   "prov": "08",
+   "adrh": "ADRH101903",
+   "adrhTable": 30896,
+   "vte": "VTE31777"
+  },
+  {
+   "code": "08205",
+   "name": "Sant Cugat del Vallès",
+   "ipva": "IPVA9012",
+   "prov": "08",
+   "adrh": "ADRH101897",
+   "adrhTable": 30896,
+   "vte": "VTE31774"
+  },
+  {
+   "code": "17160",
+   "name": "Sant Feliu de Guíxols",
+   "ipva": "IPVA8882",
+   "prov": "17",
+   "adrh": "ADRH98815",
+   "adrhTable": 31016,
+   "vte": "VTE30233"
+  },
+  {
+   "code": "08211",
+   "name": "Sant Feliu de Llobregat",
+   "ipva": "IPVA9011",
+   "prov": "08",
+   "adrh": "ADRH101885",
+   "adrhTable": 30896,
+   "vte": "VTE31768"
+  },
+  {
+   "code": "03119",
+   "name": "Sant Joan d'Alacant",
+   "ipva": "IPVA9123",
+   "prov": "03",
+   "adrh": "ADRH103519",
+   "adrhTable": 30833,
+   "vte": "VTE32585"
+  },
+  {
+   "code": "08218",
+   "name": "Sant Joan de Vilatorrada",
+   "ipva": "IPVA9009",
+   "prov": "08",
+   "adrh": "ADRH101871",
+   "adrhTable": 30896,
+   "vte": "VTE31761"
+  },
+  {
+   "code": "08217",
+   "name": "Sant Joan Despí",
+   "ipva": "IPVA9010",
+   "prov": "08",
+   "adrh": "ADRH101873",
+   "adrhTable": 30896,
+   "vte": "VTE31762"
+  },
+  {
+   "code": "07048",
+   "name": "Sant Josep de sa Talaia",
+   "ipva": "IPVA9074",
+   "prov": "07",
+   "adrh": "ADRH102341",
+   "adrhTable": 30887,
+   "vte": "VTE31996"
+  },
+  {
+   "code": "08221",
+   "name": "Sant Just Desvern",
+   "ipva": "IPVA9007",
+   "prov": "08",
+   "adrh": "ADRH101865",
+   "adrhTable": 30896,
+   "vte": "VTE31758"
+  },
+  {
+   "code": "08231",
+   "name": "Sant Pere de Ribes",
+   "ipva": "IPVA9005",
+   "prov": "08",
+   "adrh": "ADRH101845",
+   "adrhTable": 30896,
+   "vte": "VTE31748"
+  },
+  {
+   "code": "08238",
+   "name": "Sant Quirze del Vallès",
+   "ipva": "IPVA9004",
+   "prov": "08",
+   "adrh": "ADRH101831",
+   "adrhTable": 30896,
+   "vte": "VTE31741"
+  },
+  {
+   "code": "08240",
+   "name": "Sant Sadurní d'Anoia",
+   "ipva": "IPVA9003",
+   "prov": "08",
+   "adrh": "ADRH101827",
+   "adrhTable": 30896,
+   "vte": "VTE31739"
+  },
+  {
+   "code": "08262",
+   "name": "Sant Vicenç de Castellet",
+   "ipva": "IPVA10207",
+   "prov": "08",
+   "adrh": "ADRH101783",
+   "adrhTable": 30896,
+   "vte": "VTE31717"
+  },
+  {
+   "code": "08263",
+   "name": "Sant Vicenç dels Horts",
+   "ipva": "IPVA8998",
+   "prov": "08",
+   "adrh": "ADRH101781",
+   "adrhTable": 30896,
+   "vte": "VTE31716"
+  },
+  {
+   "code": "03122",
+   "name": "Sant Vicent del Raspeig/San Vicente del Raspeig",
+   "ipva": "IPVA9121",
+   "prov": "03",
+   "adrh": "ADRH103513",
+   "adrhTable": 30833,
+   "vte": "VTE32582"
+  },
+  {
+   "code": "35021",
+   "name": "Santa Brígida",
+   "ipva": "IPVA8658",
+   "prov": "35",
+   "adrh": "ADRH93489",
+   "adrhTable": 31151,
+   "vte": "VTE27570"
+  },
+  {
+   "code": "17180",
+   "name": "Santa Coloma de Farners",
+   "ipva": "IPVA8881",
+   "prov": "17",
+   "adrh": "ADRH98777",
+   "adrhTable": 31016,
+   "vte": "VTE30214"
+  },
+  {
+   "code": "08245",
+   "name": "Santa Coloma de Gramenet",
+   "ipva": "IPVA9002",
+   "prov": "08",
+   "adrh": "ADRH101817",
+   "adrhTable": 30896,
+   "vte": "VTE31734"
+  },
+  {
+   "code": "39073",
+   "name": "Santa Cruz de Bezana",
+   "ipva": "IPVA8595",
+   "prov": "39",
+   "adrh": "ADRH92359",
+   "adrhTable": 30953,
+   "vte": "VTE27005"
+  },
+  {
+   "code": "38037",
+   "name": "Santa Cruz de la Palma",
+   "ipva": "IPVA8607",
+   "prov": "38",
+   "adrh": "ADRH92539",
+   "adrhTable": 31187,
+   "vte": "VTE27095"
+  },
+  {
+   "code": "38038",
+   "name": "Santa Cruz de Tenerife",
+   "ipva": "IPVA8606",
+   "prov": "38",
+   "adrh": "ADRH92537",
+   "adrhTable": 31187,
+   "vte": "VTE27094"
+  },
+  {
+   "code": "07054",
+   "name": "Santa Eulària des Riu",
+   "ipva": "IPVA9073",
+   "prov": "07",
+   "adrh": "ADRH102329",
+   "adrhTable": 30887,
+   "vte": "VTE31990"
+  },
+  {
+   "code": "18175",
+   "name": "Santa Fe",
+   "ipva": "IPVA8862",
+   "prov": "18",
+   "adrh": "ADRH98387",
+   "adrhTable": 31025,
+   "vte": "VTE30019"
+  },
+  {
+   "code": "35022",
+   "name": "Santa Lucía de Tirajana",
+   "ipva": "IPVA8657",
+   "prov": "35",
+   "adrh": "ADRH93487",
+   "adrhTable": 31151,
+   "vte": "VTE27569"
+  },
+  {
+   "code": "07055",
+   "name": "Santa Margalida",
+   "ipva": "IPVA9072",
+   "prov": "07",
+   "adrh": "ADRH102327",
+   "adrhTable": 30887,
+   "vte": "VTE31989"
+  },
+  {
+   "code": "08250",
+   "name": "Santa Margarida de Montbui",
+   "ipva": "IPVA9001",
+   "prov": "08",
+   "adrh": "ADRH101807",
+   "adrhTable": 30896,
+   "vte": "VTE31729"
+  },
+  {
+   "code": "35023",
+   "name": "Santa María de Guía de Gran Canaria",
+   "ipva": "IPVA8656",
+   "prov": "35",
+   "adrh": "ADRH93485",
+   "adrhTable": 31151,
+   "vte": "VTE27568"
+  },
+  {
+   "code": "37294",
+   "name": "Santa Marta de Tormes",
+   "ipva": "IPVA8622",
+   "prov": "37",
+   "adrh": "ADRH92783",
+   "adrhTable": 31178,
+   "vte": "VTE27217"
+  },
+  {
+   "code": "08260",
+   "name": "Santa Perpètua de Mogoda",
+   "ipva": "IPVA8999",
+   "prov": "08",
+   "adrh": "ADRH101787",
+   "adrhTable": 30896,
+   "vte": "VTE31719"
+  },
+  {
+   "code": "03121",
+   "name": "Santa Pola",
+   "ipva": "IPVA9122",
+   "prov": "03",
+   "adrh": "ADRH103515",
+   "adrhTable": 30833,
+   "vte": "VTE32583"
+  },
+  {
+   "code": "38039",
+   "name": "Santa Úrsula",
+   "ipva": "IPVA8605",
+   "prov": "38",
+   "adrh": "ADRH92535",
+   "adrhTable": 31187,
+   "vte": "VTE27093"
+  },
+  {
+   "code": "39075",
+   "name": "Santander",
+   "ipva": "IPVA8594",
+   "prov": "39",
+   "adrh": "ADRH92355",
+   "adrhTable": 30953,
+   "vte": "VTE27003"
+  },
+  {
+   "code": "07057",
+   "name": "Santanyí",
+   "ipva": "IPVA9071",
+   "prov": "07",
+   "adrh": "ADRH102323",
+   "adrhTable": 30887,
+   "vte": "VTE31987"
+  },
+  {
+   "code": "15078",
+   "name": "Santiago de Compostela",
+   "ipva": "IPVA8903",
+   "prov": "15",
+   "adrh": "ADRH99623",
+   "adrhTable": 30989,
+   "vte": "VTE30637"
+  },
+  {
+   "code": "38040",
+   "name": "Santiago del Teide",
+   "ipva": "IPVA8604",
+   "prov": "38",
+   "adrh": "ADRH92533",
+   "adrhTable": 31187,
+   "vte": "VTE27092"
+  },
+  {
+   "code": "30901",
+   "name": "Santomera",
+   "ipva": "IPVA8698",
+   "prov": "30",
+   "adrh": "ADRH94799",
+   "adrhTable": 31115,
+   "vte": "VTE28225"
+  },
+  {
+   "code": "39079",
+   "name": "Santoña",
+   "ipva": "IPVA8593",
+   "prov": "39",
+   "adrh": "ADRH92347",
+   "adrhTable": 30953,
+   "vte": "VTE26999"
+  },
+  {
+   "code": "36051",
+   "name": "Sanxenxo",
+   "ipva": "IPVA8631",
+   "prov": "36",
+   "adrh": "ADRH93361",
+   "adrhTable": 31160,
+   "vte": "VTE27506"
+  },
+  {
+   "code": "27057",
+   "name": "Sarria",
+   "ipva": "IPVA8800",
+   "prov": "27",
+   "adrh": "ADRH95473",
+   "adrhTable": 31088,
+   "vte": "VTE28562"
+  },
+  {
+   "code": "03123",
+   "name": "Sax",
+   "ipva": "IPVA10213",
+   "prov": "03",
+   "adrh": "ADRH103511",
+   "adrhTable": 30833,
+   "vte": "VTE32581"
+  },
+  {
+   "code": "46223",
+   "name": "Sedaví",
+   "ipva": "IPVA8477",
+   "prov": "46",
+   "adrh": "ADRH89613",
+   "adrhTable": 31250,
+   "vte": "VTE25632"
+  },
+  {
+   "code": "40194",
+   "name": "Segovia",
+   "ipva": "IPVA8591",
+   "prov": "40",
+   "adrh": "ADRH91963",
+   "adrhTable": 31196,
+   "vte": "VTE26807"
+  },
+  {
+   "code": "45161",
+   "name": "Seseña",
+   "ipva": "IPVA8528",
+   "prov": "45",
+   "adrh": "ADRH90147",
+   "adrhTable": 31241,
+   "vte": "VTE25899"
+  },
+  {
+   "code": "25203",
+   "name": "Seu d'Urgell, La",
+   "ipva": "IPVA8810",
+   "prov": "25",
+   "adrh": "ADRH96047",
+   "adrhTable": 31079,
+   "vte": "VTE28849"
+  },
+  {
+   "code": "41091",
+   "name": "Sevilla",
+   "ipva": "IPVA8556",
+   "prov": "41",
+   "adrh": "ADRH91701",
+   "adrhTable": 31205,
+   "vte": "VTE26676"
+  },
+  {
+   "code": "33066",
+   "name": "Siero",
+   "ipva": "IPVA8674",
+   "prov": "33",
+   "adrh": "ADRH93937",
+   "adrhTable": 30860,
+   "vte": "VTE27794"
+  },
+  {
+   "code": "46230",
+   "name": "Silla",
+   "ipva": "IPVA8476",
+   "prov": "46",
+   "adrh": "ADRH89599",
+   "adrhTable": 31250,
+   "vte": "VTE25625"
+  },
+  {
+   "code": "08270",
+   "name": "Sitges",
+   "ipva": "IPVA8996",
+   "prov": "08",
+   "adrh": "ADRH101767",
+   "adrhTable": 30896,
+   "vte": "VTE31709"
+  },
+  {
+   "code": "13078",
+   "name": "Socuéllamos",
+   "ipva": "IPVA8938",
+   "prov": "13",
+   "adrh": "ADRH99977",
+   "adrhTable": 30971,
+   "vte": "VTE30814"
+  },
+  {
+   "code": "13079",
+   "name": "Solana, La",
+   "ipva": "IPVA8937",
+   "prov": "13",
+   "adrh": "ADRH99975",
+   "adrhTable": 30971,
+   "vte": "VTE30813"
+  },
+  {
+   "code": "07061",
+   "name": "Sóller",
+   "ipva": "IPVA9070",
+   "prov": "07",
+   "adrh": "ADRH102315",
+   "adrhTable": 30887,
+   "vte": "VTE31983"
+  },
+  {
+   "code": "07062",
+   "name": "Son Servera",
+   "ipva": "IPVA9069",
+   "prov": "07",
+   "adrh": "ADRH102313",
+   "adrhTable": 30887,
+   "vte": "VTE31982"
+  },
+  {
+   "code": "45163",
+   "name": "Sonseca",
+   "ipva": "IPVA8527",
+   "prov": "45",
+   "adrh": "ADRH90143",
+   "adrhTable": 31241,
+   "vte": "VTE25897"
+  },
+  {
+   "code": "42173",
+   "name": "Soria",
+   "ipva": "IPVA8552",
+   "prov": "42",
+   "adrh": "ADRH91385",
+   "adrhTable": 31214,
+   "vte": "VTE26518"
+  },
+  {
+   "code": "46235",
+   "name": "Sueca",
+   "ipva": "IPVA8475",
+   "prov": "46",
+   "adrh": "ADRH89589",
+   "adrhTable": 31250,
+   "vte": "VTE25620"
+  },
+  {
+   "code": "38043",
+   "name": "Tacoronte",
+   "ipva": "IPVA8603",
+   "prov": "38",
+   "adrh": "ADRH92527",
+   "adrhTable": 31187,
+   "vte": "VTE27089"
+  },
+  {
+   "code": "45165",
+   "name": "Talavera de la Reina",
+   "ipva": "IPVA8526",
+   "prov": "45",
+   "adrh": "ADRH90139",
+   "adrhTable": 31241,
+   "vte": "VTE25895"
+  },
+  {
+   "code": "16203",
+   "name": "Tarancón",
+   "ipva": "IPVA8900",
+   "prov": "16",
+   "adrh": "ADRH99239",
+   "adrhTable": 30998,
+   "vte": "VTE30445"
+  },
+  {
+   "code": "50251",
+   "name": "Tarazona",
+   "ipva": "IPVA8460",
+   "prov": "50",
+   "adrh": "ADRH87871",
+   "adrhTable": 31277,
+   "vte": "VTE24761"
+  },
+  {
+   "code": "11035",
+   "name": "Tarifa",
+   "ipva": "IPVA8961",
+   "prov": "11",
+   "adrh": "ADRH100423",
+   "adrhTable": 30944,
+   "vte": "VTE31037"
+  },
+  {
+   "code": "43148",
+   "name": "Tarragona",
+   "ipva": "IPVA8544",
+   "prov": "43",
+   "adrh": "ADRH91013",
+   "adrhTable": 31223,
+   "vte": "VTE26332"
+  },
+  {
+   "code": "25217",
+   "name": "Tàrrega",
+   "ipva": "IPVA8809",
+   "prov": "25",
+   "adrh": "ADRH96023",
+   "adrhTable": 31079,
+   "vte": "VTE28837"
+  },
+  {
+   "code": "46238",
+   "name": "Tavernes de la Valldigna",
+   "ipva": "IPVA8474",
+   "prov": "46",
+   "adrh": "ADRH89583",
+   "adrhTable": 31250,
+   "vte": "VTE25617"
+  },
+  {
+   "code": "38046",
+   "name": "Tegueste",
+   "ipva": "IPVA8602",
+   "prov": "38",
+   "adrh": "ADRH92521",
+   "adrhTable": 31187,
+   "vte": "VTE27086"
+  },
+  {
+   "code": "35024",
+   "name": "Teguise",
+   "ipva": "IPVA8655",
+   "prov": "35",
+   "adrh": "ADRH93483",
+   "adrhTable": 31151,
+   "vte": "VTE27567"
+  },
+  {
+   "code": "35026",
+   "name": "Telde",
+   "ipva": "IPVA8654",
+   "prov": "35",
+   "adrh": "ADRH93479",
+   "adrhTable": 31151,
+   "vte": "VTE27565"
+  },
+  {
+   "code": "15082",
+   "name": "Teo",
+   "ipva": "IPVA8902",
+   "prov": "15",
+   "adrh": "ADRH99615",
+   "adrhTable": 30989,
+   "vte": "VTE30633"
+  },
+  {
+   "code": "35027",
+   "name": "Teror",
+   "ipva": "IPVA8653",
+   "prov": "35",
+   "adrh": "ADRH93477",
+   "adrhTable": 31151,
+   "vte": "VTE27564"
+  },
+  {
+   "code": "08279",
+   "name": "Terrassa",
+   "ipva": "IPVA8995",
+   "prov": "08",
+   "adrh": "ADRH101749",
+   "adrhTable": 30896,
+   "vte": "VTE31700"
+  },
+  {
+   "code": "44216",
+   "name": "Teruel",
+   "ipva": "IPVA8535",
+   "prov": "44",
+   "adrh": "ADRH90557",
+   "adrhTable": 31232,
+   "vte": "VTE26104"
+  },
+  {
+   "code": "03128",
+   "name": "Teulada",
+   "ipva": "IPVA9120",
+   "prov": "03",
+   "adrh": "ADRH103503",
+   "adrhTable": 30833,
+   "vte": "VTE32577"
+  },
+  {
+   "code": "35028",
+   "name": "Tías",
+   "ipva": "IPVA8652",
+   "prov": "35",
+   "adrh": "ADRH93475",
+   "adrhTable": 31151,
+   "vte": "VTE27563"
+  },
+  {
+   "code": "45168",
+   "name": "Toledo",
+   "ipva": "IPVA8525",
+   "prov": "45",
+   "adrh": "ADRH90133",
+   "adrhTable": 31241,
+   "vte": "VTE25892"
+  },
+  {
+   "code": "41093",
+   "name": "Tomares",
+   "ipva": "IPVA8555",
+   "prov": "41",
+   "adrh": "ADRH91697",
+   "adrhTable": 31205,
+   "vte": "VTE26674"
+  },
+  {
+   "code": "13082",
+   "name": "Tomelloso",
+   "ipva": "IPVA8936",
+   "prov": "13",
+   "adrh": "ADRH99969",
+   "adrhTable": 30971,
+   "vte": "VTE30810"
+  },
+  {
+   "code": "36054",
+   "name": "Tomiño",
+   "ipva": "IPVA8630",
+   "prov": "36",
+   "adrh": "ADRH93355",
+   "adrhTable": 31160,
+   "vte": "VTE27503"
+  },
+  {
+   "code": "08284",
+   "name": "Tordera",
+   "ipva": "IPVA8994",
+   "prov": "08",
+   "adrh": "ADRH101739",
+   "adrhTable": 30896,
+   "vte": "VTE31695"
+  },
+  {
+   "code": "08285",
+   "name": "Torelló",
+   "ipva": "IPVA8993",
+   "prov": "08",
+   "adrh": "ADRH101737",
+   "adrhTable": 30896,
+   "vte": "VTE31694"
+  },
+  {
+   "code": "30037",
+   "name": "Torre-Pacheco",
+   "ipva": "IPVA8703",
+   "prov": "30",
+   "adrh": "ADRH94813",
+   "adrhTable": 31115,
+   "vte": "VTE28232"
+  },
+  {
+   "code": "23086",
+   "name": "Torredelcampo",
+   "ipva": "IPVA8823",
+   "prov": "23",
+   "adrh": "ADRH96853",
+   "adrhTable": 31061,
+   "vte": "VTE29252"
+  },
+  {
+   "code": "43153",
+   "name": "Torredembarra",
+   "ipva": "IPVA8543",
+   "prov": "43",
+   "adrh": "ADRH91003",
+   "adrhTable": 31223,
+   "vte": "VTE26327"
+  },
+  {
+   "code": "23087",
+   "name": "Torredonjimeno",
+   "ipva": "IPVA8822",
+   "prov": "23",
+   "adrh": "ADRH96851",
+   "adrhTable": 31061,
+   "vte": "VTE29251"
+  },
+  {
+   "code": "28148",
+   "name": "Torrejón de Ardoz",
+   "ipva": "IPVA8756",
+   "prov": "28",
+   "adrh": "ADRH95169",
+   "adrhTable": 31097,
+   "vte": "VTE28410"
+  },
+  {
+   "code": "28149",
+   "name": "Torrejón de la Calzada",
+   "ipva": "IPVA10195",
+   "prov": "28",
+   "adrh": "ADRH95167",
+   "adrhTable": 31097,
+   "vte": "VTE28409"
+  },
+  {
+   "code": "39087",
+   "name": "Torrelavega",
+   "ipva": "IPVA8592",
+   "prov": "39",
+   "adrh": "ADRH92331",
+   "adrhTable": 30953,
+   "vte": "VTE26991"
+  },
+  {
+   "code": "28152",
+   "name": "Torrelodones",
+   "ipva": "IPVA8755",
+   "prov": "28",
+   "adrh": "ADRH95161",
+   "adrhTable": 31097,
+   "vte": "VTE28406"
+  },
+  {
+   "code": "29901",
+   "name": "Torremolinos",
+   "ipva": "IPVA8728",
+   "prov": "29",
+   "adrh": "ADRH94893",
+   "adrhTable": 31106,
+   "vte": "VTE28272"
+  },
+  {
+   "code": "46244",
+   "name": "Torrent",
+   "ipva": "IPVA8473",
+   "prov": "46",
+   "adrh": "ADRH89571",
+   "adrhTable": 31250,
+   "vte": "VTE25611"
+  },
+  {
+   "code": "30038",
+   "name": "Torres de Cotillas, Las",
+   "ipva": "IPVA8702",
+   "prov": "30",
+   "adrh": "ADRH94811",
+   "adrhTable": 31115,
+   "vte": "VTE28231"
+  },
+  {
+   "code": "03133",
+   "name": "Torrevieja",
+   "ipva": "IPVA9119",
+   "prov": "03",
+   "adrh": "ADRH103493",
+   "adrhTable": 30833,
+   "vte": "VTE32572"
+  },
+  {
+   "code": "45173",
+   "name": "Torrijos",
+   "ipva": "IPVA8524",
+   "prov": "45",
+   "adrh": "ADRH90123",
+   "adrhTable": 31241,
+   "vte": "VTE25887"
+  },
+  {
+   "code": "17199",
+   "name": "Torroella de Montgrí",
+   "ipva": "IPVA8880",
+   "prov": "17",
+   "adrh": "ADRH98739",
+   "adrhTable": 31016,
+   "vte": "VTE30195"
+  },
+  {
+   "code": "29091",
+   "name": "Torrox",
+   "ipva": "IPVA8730",
+   "prov": "29",
+   "adrh": "ADRH94913",
+   "adrhTable": 31106,
+   "vte": "VTE28282"
+  },
+  {
+   "code": "43155",
+   "name": "Tortosa",
+   "ipva": "IPVA8542",
+   "prov": "43",
+   "adrh": "ADRH90999",
+   "adrhTable": 31223,
+   "vte": "VTE26325"
+  },
+  {
+   "code": "30039",
+   "name": "Totana",
+   "ipva": "IPVA8701",
+   "prov": "30",
+   "adrh": "ADRH94809",
+   "adrhTable": 31115,
+   "vte": "VTE28230"
+  },
+  {
+   "code": "28903",
+   "name": "Tres Cantos",
+   "ipva": "IPVA8747",
+   "prov": "28",
+   "adrh": "ADRH95093",
+   "adrhTable": 31097,
+   "vte": "VTE28372"
+  },
+  {
+   "code": "36055",
+   "name": "Tui",
+   "ipva": "IPVA8629",
+   "prov": "36",
+   "adrh": "ADRH93353",
+   "adrhTable": 31160,
+   "vte": "VTE27502"
+  },
+  {
+   "code": "35030",
+   "name": "Tuineje",
+   "ipva": "IPVA8651",
+   "prov": "35",
+   "adrh": "ADRH93471",
+   "adrhTable": 31151,
+   "vte": "VTE27561"
+  },
+  {
+   "code": "23092",
+   "name": "Úbeda",
+   "ipva": "IPVA8821",
+   "prov": "23",
+   "adrh": "ADRH96843",
+   "adrhTable": 31061,
+   "vte": "VTE29247"
+  },
+  {
+   "code": "11038",
+   "name": "Ubrique",
+   "ipva": "IPVA8960",
+   "prov": "11",
+   "adrh": "ADRH100417",
+   "adrhTable": 30944,
+   "vte": "VTE31034"
+  },
+  {
+   "code": "30041",
+   "name": "Unión, La",
+   "ipva": "IPVA8700",
+   "prov": "30",
+   "adrh": "ADRH94805",
+   "adrhTable": 31115,
+   "vte": "VTE28228"
+  },
+  {
+   "code": "50272",
+   "name": "Utebo",
+   "ipva": "IPVA8459",
+   "prov": "50",
+   "adrh": "ADRH87829",
+   "adrhTable": 31277,
+   "vte": "VTE24740"
+  },
+  {
+   "code": "46249",
+   "name": "Utiel",
+   "ipva": "IPVA8472",
+   "prov": "46",
+   "adrh": "ADRH89561",
+   "adrhTable": 31250,
+   "vte": "VTE25606"
+  },
+  {
+   "code": "41095",
+   "name": "Utrera",
+   "ipva": "IPVA8554",
+   "prov": "41",
+   "adrh": "ADRH91693",
+   "adrhTable": 31205,
+   "vte": "VTE26672"
+  },
+  {
+   "code": "28160",
+   "name": "Valdemorillo",
+   "ipva": "IPVA8754",
+   "prov": "28",
+   "adrh": "ADRH95145",
+   "adrhTable": 31097,
+   "vte": "VTE28398"
+  },
+  {
+   "code": "28161",
+   "name": "Valdemoro",
+   "ipva": "IPVA8753",
+   "prov": "28",
+   "adrh": "ADRH95143",
+   "adrhTable": 31097,
+   "vte": "VTE28397"
+  },
+  {
+   "code": "13087",
+   "name": "Valdepeñas",
+   "ipva": "IPVA8935",
+   "prov": "13",
+   "adrh": "ADRH99959",
+   "adrhTable": 30971,
+   "vte": "VTE30805"
+  },
+  {
+   "code": "33034",
+   "name": "Valdés",
+   "ipva": "IPVA8680",
+   "prov": "33",
+   "adrh": "ADRH94001",
+   "adrhTable": 30860,
+   "vte": "VTE27826"
+  },
+  {
+   "code": "46250",
+   "name": "València",
+   "ipva": "IPVA8471",
+   "prov": "46",
+   "adrh": "ADRH89559",
+   "adrhTable": 31250,
+   "vte": "VTE25605"
+  },
+  {
+   "code": "12126",
+   "name": "Vall d'Uixó, la",
+   "ipva": "IPVA8949",
+   "prov": "12",
+   "adrh": "ADRH100169",
+   "adrhTable": 30962,
+   "vte": "VTE30910"
+  },
+  {
+   "code": "47186",
+   "name": "Valladolid",
+   "ipva": "IPVA8467",
+   "prov": "47",
+   "adrh": "ADRH89165",
+   "adrhTable": 31259,
+   "vte": "VTE25408"
+  },
+  {
+   "code": "08295",
+   "name": "Vallirana",
+   "ipva": "IPVA8992",
+   "prov": "08",
+   "adrh": "ADRH101717",
+   "adrhTable": 30896,
+   "vte": "VTE31684"
+  },
+  {
+   "code": "43161",
+   "name": "Valls",
+   "ipva": "IPVA8541",
+   "prov": "43",
+   "adrh": "ADRH90987",
+   "adrhTable": 31223,
+   "vte": "VTE26319"
+  },
+  {
+   "code": "21072",
+   "name": "Valverde del Camino",
+   "ipva": "IPVA8840",
+   "prov": "21",
+   "adrh": "ADRH97429",
+   "adrhTable": 31043,
+   "vte": "VTE29540"
+  },
+  {
+   "code": "18911",
+   "name": "Vegas del Genil",
+   "ipva": "IPVA8859",
+   "prov": "18",
+   "adrh": "ADRH98333",
+   "adrhTable": 31025,
+   "vte": "VTE29992"
+  },
+  {
+   "code": "11039",
+   "name": "Vejer de la Frontera",
+   "ipva": "IPVA8959",
+   "prov": "11",
+   "adrh": "ADRH100415",
+   "adrhTable": 30944,
+   "vte": "VTE31033"
+  },
+  {
+   "code": "29094",
+   "name": "Vélez-Málaga",
+   "ipva": "IPVA8729",
+   "prov": "29",
+   "adrh": "ADRH94907",
+   "adrhTable": 31106,
+   "vte": "VTE28279"
+  },
+  {
+   "code": "28167",
+   "name": "Velilla de San Antonio",
+   "ipva": "IPVA8752",
+   "prov": "28",
+   "adrh": "ADRH95131",
+   "adrhTable": 31097,
+   "vte": "VTE28391"
+  },
+  {
+   "code": "43163",
+   "name": "Vendrell, El",
+   "ipva": "IPVA8540",
+   "prov": "43",
+   "adrh": "ADRH90983",
+   "adrhTable": 31223,
+   "vte": "VTE26317"
+  },
+  {
+   "code": "04100",
+   "name": "Vera",
+   "ipva": "IPVA9105",
+   "prov": "04",
+   "adrh": "ADRH103277",
+   "adrhTable": 30842,
+   "vte": "VTE32464"
+  },
+  {
+   "code": "32085",
+   "name": "Verín",
+   "ipva": "IPVA8692",
+   "prov": "32",
+   "adrh": "ADRH94083",
+   "adrhTable": 31133,
+   "vte": "VTE27867"
+  },
+  {
+   "code": "08298",
+   "name": "Vic",
+   "ipva": "IPVA8991",
+   "prov": "08",
+   "adrh": "ADRH101711",
+   "adrhTable": 30896,
+   "vte": "VTE31681"
+  },
+  {
+   "code": "04102",
+   "name": "Vícar",
+   "ipva": "IPVA9104",
+   "prov": "04",
+   "adrh": "ADRH103273",
+   "adrhTable": 30842,
+   "vte": "VTE32462"
+  },
+  {
+   "code": "36057",
+   "name": "Vigo",
+   "ipva": "IPVA8628",
+   "prov": "36",
+   "adrh": "ADRH93349",
+   "adrhTable": 31160,
+   "vte": "VTE27500"
+  },
+  {
+   "code": "03139",
+   "name": "Vila Joiosa, la/Villajoyosa",
+   "ipva": "IPVA9118",
+   "prov": "03",
+   "adrh": "ADRH103481",
+   "adrhTable": 30833,
+   "vte": "VTE32566"
+  },
+  {
+   "code": "12135",
+   "name": "Vila-real",
+   "ipva": "IPVA8948",
+   "prov": "12",
+   "adrh": "ADRH100151",
+   "adrhTable": 30962,
+   "vte": "VTE30901"
+  },
+  {
+   "code": "43171",
+   "name": "Vila-seca",
+   "ipva": "IPVA8539",
+   "prov": "43",
+   "adrh": "ADRH90967",
+   "adrhTable": 31223,
+   "vte": "VTE26309"
+  },
+  {
+   "code": "08301",
+   "name": "Viladecans",
+   "ipva": "IPVA8990",
+   "prov": "08",
+   "adrh": "ADRH101705",
+   "adrhTable": 30896,
+   "vte": "VTE31678"
+  },
+  {
+   "code": "08305",
+   "name": "Vilafranca del Penedès",
+   "ipva": "IPVA8988",
+   "prov": "08",
+   "adrh": "ADRH101697",
+   "adrhTable": 30896,
+   "vte": "VTE31674"
+  },
+  {
+   "code": "36060",
+   "name": "Vilagarcía de Arousa",
+   "ipva": "IPVA8627",
+   "prov": "36",
+   "adrh": "ADRH93343",
+   "adrhTable": 31160,
+   "vte": "VTE27497"
+  },
+  {
+   "code": "27065",
+   "name": "Vilalba",
+   "ipva": "IPVA8799",
+   "prov": "27",
+   "adrh": "ADRH95457",
+   "adrhTable": 31088,
+   "vte": "VTE28554"
+  },
+  {
+   "code": "46256",
+   "name": "Vilamarxant",
+   "ipva": "IPVA10169",
+   "prov": "46",
+   "adrh": "ADRH89547",
+   "adrhTable": 31250,
+   "vte": "VTE25599"
+  },
+  {
+   "code": "36061",
+   "name": "Vilanova de Arousa",
+   "ipva": "IPVA8626",
+   "prov": "36",
+   "adrh": "ADRH93341",
+   "adrhTable": 31160,
+   "vte": "VTE27496"
+  },
+  {
+   "code": "08302",
+   "name": "Vilanova del Camí",
+   "ipva": "IPVA8989",
+   "prov": "08",
+   "adrh": "ADRH101703",
+   "adrhTable": 30896,
+   "vte": "VTE31677"
+  },
+  {
+   "code": "08307",
+   "name": "Vilanova i la Geltrú",
+   "ipva": "IPVA8987",
+   "prov": "08",
+   "adrh": "ADRH101693",
+   "adrhTable": 30896,
+   "vte": "VTE31672"
+  },
+  {
+   "code": "08219",
+   "name": "Vilassar de Mar",
+   "ipva": "IPVA9008",
+   "prov": "08",
+   "adrh": "ADRH101869",
+   "adrhTable": 30896,
+   "vte": "VTE31760"
+  },
+  {
+   "code": "23095",
+   "name": "Villacarrillo",
+   "ipva": "IPVA8820",
+   "prov": "23",
+   "adrh": "ADRH96837",
+   "adrhTable": 31061,
+   "vte": "VTE29244"
+  },
+  {
+   "code": "06149",
+   "name": "Villafranca de los Barros",
+   "ipva": "IPVA9095",
+   "prov": "06",
+   "adrh": "ADRH102469",
+   "adrhTable": 30878,
+   "vte": "VTE32060"
+  },
+  {
+   "code": "28172",
+   "name": "Villalbilla",
+   "ipva": "IPVA8751",
+   "prov": "28",
+   "adrh": "ADRH95121",
+   "adrhTable": 31097,
+   "vte": "VTE28386"
+  },
+  {
+   "code": "11041",
+   "name": "Villamartín",
+   "ipva": "IPVA8958",
+   "prov": "11",
+   "adrh": "ADRH100411",
+   "adrhTable": 30944,
+   "vte": "VTE31031"
+  },
+  {
+   "code": "28176",
+   "name": "Villanueva de la Cañada",
+   "ipva": "IPVA8750",
+   "prov": "28",
+   "adrh": "ADRH95113",
+   "adrhTable": 31097,
+   "vte": "VTE28382"
+  },
+  {
+   "code": "06153",
+   "name": "Villanueva de la Serena",
+   "ipva": "IPVA9094",
+   "prov": "06",
+   "adrh": "ADRH102461",
+   "adrhTable": 30878,
+   "vte": "VTE32056"
+  },
+  {
+   "code": "28177",
+   "name": "Villanueva del Pardillo",
+   "ipva": "IPVA8749",
+   "prov": "28",
+   "adrh": "ADRH95111",
+   "adrhTable": 31097,
+   "vte": "VTE28381"
+  },
+  {
+   "code": "24222",
+   "name": "Villaquilambre",
+   "ipva": "IPVA8814",
+   "prov": "24",
+   "adrh": "ADRH96415",
+   "adrhTable": 31070,
+   "vte": "VTE29033"
+  },
+  {
+   "code": "02081",
+   "name": "Villarrobledo",
+   "ipva": "IPVA9153",
+   "prov": "02",
+   "adrh": "ADRH103765",
+   "adrhTable": 30656,
+   "vte": "VTE32708"
+  },
+  {
+   "code": "33076",
+   "name": "Villaviciosa",
+   "ipva": "IPVA8673",
+   "prov": "33",
+   "adrh": "ADRH93917",
+   "adrhTable": 30860,
+   "vte": "VTE27784"
+  },
+  {
+   "code": "28181",
+   "name": "Villaviciosa de Odón",
+   "ipva": "IPVA8748",
+   "prov": "28",
+   "adrh": "ADRH95103",
+   "adrhTable": 31097,
+   "vte": "VTE28377"
+  },
+  {
+   "code": "03140",
+   "name": "Villena",
+   "ipva": "IPVA9117",
+   "prov": "03",
+   "adrh": "ADRH103479",
+   "adrhTable": 30833,
+   "vte": "VTE32565"
+  },
+  {
+   "code": "12138",
+   "name": "Vinaròs",
+   "ipva": "IPVA8947",
+   "prov": "12",
+   "adrh": "ADRH100145",
+   "adrhTable": 30962,
+   "vte": "VTE30898"
+  },
+  {
+   "code": "41102",
+   "name": "Viso del Alcor, El",
+   "ipva": "IPVA8553",
+   "prov": "41",
+   "adrh": "ADRH91679",
+   "adrhTable": 31205,
+   "vte": "VTE26665"
+  },
+  {
+   "code": "27066",
+   "name": "Viveiro",
+   "ipva": "IPVA8798",
+   "prov": "27",
+   "adrh": "ADRH95455",
+   "adrhTable": 31088,
+   "vte": "VTE28553"
+  },
+  {
+   "code": "03082",
+   "name": "Xàbia/Jávea",
+   "ipva": "IPVA9132",
+   "prov": "03",
+   "adrh": "ADRH103589",
+   "adrhTable": 30833,
+   "vte": "VTE32620"
+  },
+  {
+   "code": "46145",
+   "name": "Xàtiva",
+   "ipva": "IPVA8495",
+   "prov": "46",
+   "adrh": "ADRH89769",
+   "adrhTable": 31250,
+   "vte": "VTE25710"
+  },
+  {
+   "code": "46110",
+   "name": "Xirivella",
+   "ipva": "IPVA8500",
+   "prov": "46",
+   "adrh": "ADRH89839",
+   "adrhTable": 31250,
+   "vte": "VTE25745"
+  },
+  {
+   "code": "35034",
+   "name": "Yaiza",
+   "ipva": "IPVA8650",
+   "prov": "35",
+   "adrh": "ADRH93463",
+   "adrhTable": 31151,
+   "vte": "VTE27557"
+  },
+  {
+   "code": "30043",
+   "name": "Yecla",
+   "ipva": "IPVA8699",
+   "prov": "30",
+   "adrh": "ADRH94801",
+   "adrhTable": 31115,
+   "vte": "VTE28226"
+  },
+  {
+   "code": "45205",
+   "name": "Yuncos",
+   "ipva": "IPVA8523",
+   "prov": "45",
+   "adrh": "ADRH90061",
+   "adrhTable": 31241,
+   "vte": "VTE25856"
+  },
+  {
+   "code": "06158",
+   "name": "Zafra",
+   "ipva": "IPVA9093",
+   "prov": "06",
+   "adrh": "ADRH102451",
+   "adrhTable": 30878,
+   "vte": "VTE32051"
+  },
+  {
+   "code": "49275",
+   "name": "Zamora",
+   "ipva": "IPVA8465",
+   "prov": "49",
+   "adrh": "ADRH88357",
+   "adrhTable": 31268,
+   "vte": "VTE25004"
+  },
+  {
+   "code": "50297",
+   "name": "Zaragoza",
+   "ipva": "IPVA8458",
+   "prov": "50",
+   "adrh": "ADRH87779",
+   "adrhTable": 31277,
+   "vte": "VTE24715"
+  },
+  {
+   "code": "18193",
+   "name": "Zubia, La",
+   "ipva": "IPVA8861",
+   "prov": "18",
+   "adrh": "ADRH98357",
+   "adrhTable": 31025,
+   "vte": "VTE30004"
+  }
+ ]
+}

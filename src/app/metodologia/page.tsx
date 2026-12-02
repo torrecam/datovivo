@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Prose } from "@/components/Prose";
+
+export const metadata: Metadata = { title: "Metodología" };
+
+export default function Metodologia() {
+  return (
+    <Prose>
+      <h1>Metodología</h1>
+      <h2>Mi inflación personal</h2>
+      <p>
+        Tomamos la tasa de variación anual de cada uno de los 13 grupos de la clasificación ECOICOP v2 en la provincia elegida
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=76141">tabla 76141</a>) y la ponderamos con tus pesos. Por defecto usamos las
+        ponderaciones oficiales del año en curso para esa provincia (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=76166">tabla 76166</a>).
+        Usamos el último mes en el que todos los grupos tienen dato (el avance del IPC solo publica el índice general nacional).
+      </p>
+      <p>
+        Inflación personal = Σ (peso del grupo × variación anual del grupo) / Σ pesos. Es una aproximación: el IPC oficial agrega
+        índices encadenados y las ponderaciones cambian cada enero, por lo que con los pesos oficiales el resultado puede diferir en
+        alguna décima del dato publicado. Ejemplo: La Rioja, octubre de 2026, pesos oficiales → 4,64 % frente al 4,6 % publicado.
+      </p>
+      <h2>Termómetro del alquiler</h2>
+      <ul>
+        <li>Alquiler: Índice de Precios de Vivienda en Alquiler, municipios de más de 10.000 habitantes (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=59060">tabla 59060</a>, estadística experimental).</li>
+        <li>Renta: renta neta media por persona del Atlas de Distribución de Renta de los Hogares (una tabla por provincia; p. ej. <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=31169">31169</a> para La Rioja).</li>
+        <li>Vivienda turística: porcentaje de viviendas turísticas sobre el total de viviendas (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=39366">tabla 39366</a>, estadística experimental).</li>
+      </ul>
+      <p>
+        La gráfica pone renta y alquiler en base 100 en el primer año en que hay ambos datos. El indicador de tensión (0–100) suma
+        dos componentes: la brecha entre el crecimiento del alquiler y el de la renta en los dos últimos años comunes
+        (35 + 3,5 × brecha en puntos, acotado entre 0 y 70) y el porcentaje de viviendas turísticas (6 × %, acotado a 30). Niveles:
+        &lt;30 baja, 30–49 moderada, 50–69 alta, ≥70 muy alta. Es un indicador orientativo de elaboración propia.
+      </p>
+      <h2>Panel por comunidad</h2>
+      <p>
+        Tasa de paro de la EPA (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=14506">14506</a>), variación anual del IPC por comunidades
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=76140">76140</a>) y población residente de la Estadística Continua de Población
+        (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=56940">56940</a>). La población se muestra en índice base 100 para comparar con España.
+      </p>
+      <h2>Alertas</h2>
+      <p>
+        Cada día, a las 9:20 (hora peninsular de invierno; 10:20 en verano), consultamos el calendario oficial de publicaciones del INE.
+        Solo revisamos las series cuya publicación es ese día. Si el último periodo con valor es nuevo (o el INE lo ha revisado) avisamos
+        a quien tenga una alerta de «nuevo dato», y a quien tenga un umbral si el dato lo cumple. Nunca enviamos dos avisos del mismo periodo.
+      </p>
+      <h2>Caché y actualización</h2>
+      <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas.</p>
+    </Prose>
+  );
+}
