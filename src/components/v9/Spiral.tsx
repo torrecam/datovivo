@@ -9,12 +9,11 @@ const col = (v: number) => (v < 0 ? "#60a5fa" : v < 2 ? "#2dd4bf" : v < 4 ? "#a3
 /** Espiral de la inflación: cada vuelta es un año, el radio es la tasa anual del IPC de ese mes. */
 export function Spiral({ s }: { s: [string, number][] }) {
   const years = useMemo(() => [...new Set(s.map((x) => +x[0].slice(0, 4)))], [s]);
-  const { t, playing, toggle, seek, ref } = useTimeline(years.length, { stepMs: 260 });
+  const { t, playing, toggle, seek, ref } = useTimeline(s.length, { stepMs: 22 });
   const C = 260, R0 = 34, K = 7.2; // radio = R0 + (tasa + 2) · K
   const rr = (v: number) => R0 + (Math.max(-2, v) + 2) * K;
   const pt = (k: string, v: number) => { const a = ((+k.slice(5, 7) - 1) / 12) * 2 * Math.PI - Math.PI / 2; return [C + rr(v) * Math.cos(a), C + rr(v) * Math.sin(a)]; };
-  const limit = years[0] + t; const cut = Math.floor(limit), frac = limit - cut;
-  const shown = s.filter((x) => { const y = +x[0].slice(0, 4), m = +x[0].slice(5, 7); return y < cut || (y === cut && m <= Math.max(1, Math.ceil(frac * 12 + 0.001))); });
+  const shown = s.slice(0, Math.floor(t) + 1); // un punto por mes publicado, hasta el último
   const cur = shown.at(-1)!;
   const peak = useMemo(() => s.reduce((a, b) => (b[1] > a[1] ? b : a)), [s]);
   return (
@@ -30,7 +29,7 @@ export function Spiral({ s }: { s: [string, number][] }) {
         <span className="block text-[13px] text-muted">IPC, tasa anual · {cur ? `${MES[+cur[0].slice(5) - 1]} ${cur[0].slice(0, 4)}` : ""}</span>
         <span className="dv-bignum block text-[52px] leading-none" style={{ color: cur ? col(cur[1]) : undefined }}>{cur ? n1.format(cur[1]) : "—"}<small className="ml-1 text-[18px] text-muted">%</small></span>
         <span className="mt-2 block text-[13px] text-muted">Máximo: <b className="text-text">{n1.format(peak[1])} %</b> ({MES[+peak[0].slice(5) - 1]} {peak[0].slice(0, 4)}) · línea discontinua: objetivo del 2 %</span>
-        <div className="mt-2"><PlayBar t={t} n={years.length} playing={playing} toggle={toggle} seek={seek} label={`Año ${cur?.[0].slice(0, 4)}`} color="#f97316" /></div>
+        <div className="mt-2"><PlayBar t={t} n={s.length} playing={playing} toggle={toggle} seek={seek} label={`${cur ? MES[+cur[0].slice(5) - 1] : ""} ${cur?.[0].slice(0, 4)}`} color="#f97316" /></div>
       </div>
     </div>
   );
