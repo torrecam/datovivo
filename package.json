@@ -12,7 +12,8 @@
     "catalog": "node scripts/build-catalog.mjs",
     "test:ipc": "node scripts/check-ipc.mjs",
     "viz:data": "node scripts/build-viz-data.mjs",
-    "viz:map": "node scripts/build-map.mjs"
+    "viz:map": "node scripts/build-map.mjs",
+    "cruces:data": "node scripts/build-cruces.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
