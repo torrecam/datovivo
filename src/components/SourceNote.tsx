@@ -1,27 +1,17 @@
 import type { TableInfo } from "@/lib/ine";
 import { fmtDateTimeMadrid } from "@/lib/format";
+import { SourceFooter } from "@/components/ui";
 
-/** Nota de fuente obligatoria en cada vista (condiciones de reutilización del INE). */
+/** Nota de fuente obligatoria (condiciones de reutilización del INE): una línea visible y el detalle plegado. */
 export function SourceNote({ tables, extra }: { tables: TableInfo[]; extra?: string }) {
   return (
-    <aside aria-label="Fuente de los datos" className="card mt-8 p-4 text-sm text-muted">
-      <p className="font-semibold text-text">Fuente</p>
-      <p className="mt-1">
-        Elaboración propia con datos extraídos del sitio web del INE:{" "}
-        <a href="https://www.ine.es" className="underline text-accent" rel="noopener noreferrer">www.ine.es</a>
-      </p>
-      <ul className="mt-2 space-y-1">
+    <SourceFooter orgs={["INE"]} how={extra ? <p>{extra}</p> : undefined}>
+      <ul className="space-y-1">
         {tables.map((t) => (
-          <li key={t.id}>
-            <a href={t.url} className="underline text-accent" rel="noopener noreferrer">
-              Tabla {t.id}: {t.name}
-            </a>{" "}
-            · última actualización en el INE: {fmtDateTimeMadrid(t.updated)}
-          </li>
+          <li key={t.id}><a href={t.url} className="underline text-accent" rel="noopener noreferrer">Tabla {t.id}: {t.name}</a> · actualizada en el INE el {fmtDateTimeMadrid(t.updated)}</li>
         ))}
       </ul>
-      {extra ? <p className="mt-2">{extra}</p> : null}
-      <p className="mt-2">El INE no participa ni patrocina esta web. Datos consultados en tiempo real (caché máx. 6 horas).</p>
-    </aside>
+      <p>Datos consultados en tiempo real (caché máxima de 6 horas). Licencia: <a className="underline text-accent" href="https://www.ine.es/aviso_legal" rel="noopener noreferrer">aviso legal del INE</a>.</p>
+    </SourceFooter>
   );
 }

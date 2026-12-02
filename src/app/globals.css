@@ -122,3 +122,16 @@ input[type="range"] { accent-color: var(--accent); }
 .dv-skel { background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%); background-size: 400% 100%; animation: dv-skel 1.4s ease infinite; border-radius: .75rem; }
 @keyframes dv-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 @media (prefers-reduced-motion: reduce) { .dv-skel { animation: none; } }
+
+/* ——— Sistema visual v5 ——— */
+.dv-how summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 13.5px; list-style: none; display: inline-flex; gap: .35rem; align-items: center; }
+.dv-how summary::-webkit-details-marker { display: none; }
+.dv-how summary::before { content: "ⓘ"; font-weight: 700; }
+.dv-how[open] summary::after { content: "▴"; font-size: 11px; }
+.dv-how:not([open]) summary::after { content: "▾"; font-size: 11px; }
+.dv-one { font-size: 1.0625rem; color: var(--muted); max-width: 44rem; }
+.dv-tabs { display: flex; gap: .375rem; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.dv-tabs a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+.dv-tabs a:hover { color: var(--text); border-color: var(--text); }
+.dv-tabs a[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.dv-new { font-size: 10px; font-weight: 800; text-transform: uppercase; border-radius: 999px; padding: 1px 6px; background: #fbbf24; color: #0b1120; vertical-align: middle; }
