@@ -21,7 +21,16 @@ const miny = Math.min(...all.map((p) => p[1])), maxy = Math.max(...all.map((p) =
 const W = 1000, sc = W / (maxx - minx), H = Math.round((maxy - miny) * sc);
 const out = {};
 for (const { code, rings } of feats) {
-  const d = rings.map((r) => "M" + r.map(([x, y]) => `${((x - minx) * sc).toFixed(1)},${((y - miny) * sc).toFixed(1)}`).join("L") + "Z").join("");
+  // coordenadas enteras (1 unidad = 1/1000 del ancho) y comandos relativos: ~60 % menos de peso sin pérdida visible
+  const d = rings.map((r) => {
+    const pts = r.map(([x, y]) => [Math.round((x - minx) * sc), Math.round((y - miny) * sc)])
+      .filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
+    if (pts.length < 3) return "";
+    const n = (v) => (v < 0 ? `${v}` : ` ${v}`);
+    let s = `M${pts[0][0]} ${pts[0][1]}l`;
+    for (let i = 1; i < pts.length; i++) s += `${n(pts[i][0] - pts[i - 1][0])}${n(pts[i][1] - pts[i - 1][1])}`;
+    return s.replace("l ", "l") + "z";
+  }).join("");
   out[code] = d;
 }
 // recuadro de Canarias
