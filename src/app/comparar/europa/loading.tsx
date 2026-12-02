@@ -1,5 +1,5 @@
 import { VizSkeleton } from "@/components/viz/VizSkeleton";
 
 export default function Loading() {
-  return <VizSkeleton label="las regiones europeas" />;
+  return <VizSkeleton label="Europa" />;
 }
