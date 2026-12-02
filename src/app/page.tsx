@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Pyramid } from "@/components/viz/Pyramid";
-import { getPyramid } from "@/lib/viz/data";
+import { QuickStart } from "@/components/viz/QuickStart";
+import { nameMap } from "@/components/viz/indicators";
+import { getProvincial, getPyramid } from "@/lib/viz/data";
 
 export const revalidate = 86400;
 
@@ -16,9 +18,9 @@ const FEATURES = [
     text: "Mapa provincial de población, edad media, envejecimiento, esperanza de vida y paro, con su evolución en el tiempo.",
   },
   {
-    href: "/duelo",
-    title: "Duelo de territorios",
-    text: "Elige dos provincias y compáralas cara a cara en cinco indicadores oficiales y en medio siglo de población.",
+    href: "/cara-a-cara",
+    title: "Cara a cara",
+    text: "Pon dos provincias frente a frente en seis indicadores oficiales y en medio siglo de población.",
   },
   {
     href: "/tu-vida",
@@ -48,7 +50,9 @@ const FEATURES = [
 ];
 
 export default async function Home() {
-  const pyr = await getPyramid();
+  const [pyr, prov] = await Promise.all([getPyramid(), getProvincial()]);
+  const names = nameMap(prov);
+  const provinces = prov.provinces.filter((p) => p.code !== "00").map((p) => ({ code: p.code, name: names[p.code] }));
   const hero = { ...pyr, years: pyr.years.filter((y) => y <= pyr.obsLast) };
   hero.men = pyr.men.slice(0, hero.years.length);
   hero.women = pyr.women.slice(0, hero.years.length);
@@ -62,7 +66,7 @@ export default async function Home() {
               {hero.years[0]} → {pyr.obsLast}: <span className="dv-grad">así ha envejecido España</span>
             </h1>
             <p className="mt-4 text-lg text-muted">
-              Medio siglo de población en una pirámide animada. DatoVivo cruza series oficiales que se publican por separado y las adapta a ti.
+              Medio siglo de población en una pirámide animada. DatoVivo cruza estadísticas oficiales que se publican por separado, las adapta a tu caso y te avisa cuando cambian. Sin fines comerciales.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/tu-vida" className="btn-primary no-underline">Ver mi vida en datos</Link>
@@ -74,34 +78,27 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="rounded-3xl bg-accent-soft/60 p-6 sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent">Herramientas para tu día a día</p>
-        <h2 className="font-display mt-2 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-          Los datos oficiales, cruzados y explicados para tu caso.
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted">
-          DatoVivo junta series que se publican por separado, las adapta a ti y te avisa cuando cambian. Proyecto sin fines
-          comerciales que reutiliza los datos abiertos publicados en www.ine.es.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/inflacion" className="btn-primary no-underline">Calcular mi inflación</Link>
-          <Link href="/alertas" className="btn-ghost no-underline">Crear una alerta</Link>
-        </div>
-      </section>
+      <QuickStart provinces={provinces} />
 
       <section aria-labelledby="que-hay">
-        <h2 id="que-hay" className="text-2xl font-bold">Qué puedes hacer</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f) => (
+        <h2 id="que-hay" className="font-display text-2xl font-bold tracking-tight">Qué puedes hacer</h2>
+        {[["Explorar", "Visualizaciones para entender cómo cambia España", FEATURES.slice(0, 4)], ["Herramientas", "Cálculos a tu medida y avisos cuando sale un dato nuevo", FEATURES.slice(4)]].map(([g, sub, list]) => (
+        <div key={g as string} className="mt-5">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">{g as string}</h3>
+        <p className="text-sm text-muted">{sub as string}</p>
+        <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {(list as typeof FEATURES).map((f) => (
             <li key={f.href}>
               <Link href={f.href} className="card block h-full p-5 no-underline transition hover:border-accent">
-                <h3 className="font-display text-lg font-bold tracking-tight text-text">{f.title}</h3>
+                <h4 className="font-display text-lg font-bold tracking-tight text-text">{f.title}</h4>
                 <p className="mt-2 text-muted">{f.text}</p>
                 <span className="mt-3 inline-block font-semibold text-accent">Abrir →</span>
               </Link>
             </li>
           ))}
         </ul>
+        </div>
+        ))}
       </section>
 
       <section className="card p-5 text-sm text-muted">
