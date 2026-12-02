@@ -36,8 +36,6 @@ export default function AvisoLegal() {
         página de <a href="/metodologia">metodología</a>. Los datos pueden ser provisionales y el INE puede revisarlos; ante cualquier
         duda, prevalece siempre la tabla oficial.
       </p>
-      <h2>Código</h2>
-      <p>El código fuente está publicado en <a href="https://github.com/torrecam/datovivo" rel="noopener noreferrer">github.com/torrecam/datovivo</a>.</p>
     </Prose>
   );
 }

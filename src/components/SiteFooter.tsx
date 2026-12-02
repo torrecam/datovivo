@@ -21,7 +21,6 @@ export function SiteFooter() {
             <li><Link className="underline" href="/aviso-legal">Aviso legal y fuentes</Link></li>
             <li><Link className="underline" href="/privacidad">Política de privacidad</Link></li>
             <li><Link className="underline" href="/metodologia">Metodología</Link></li>
-            <li><a className="underline" href="https://github.com/torrecam/datovivo" rel="noopener noreferrer">Código fuente</a></li>
           </ul>
         </nav>
       </div>

@@ -58,7 +58,7 @@ Sin `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` todas las vistas, gráficas y fee
 
 ### 3. Vercel
 
-1. Importa el repositorio `torrecam/datovivo` (framework Next.js, sin ajustes de build).
+1. Importa el repositorio privado del proyecto (framework Next.js, sin ajustes de build).
 2. Añade las variables de entorno de la tabla anterior (Production y Preview). Genera `CRON_SECRET` con `openssl rand -hex 32`.
 3. Despliega. `vercel.json` registra el cron diario `20 8 * * *` (UTC) → 9:20 en invierno y 10:20 en verano (hora peninsular), después de las publicaciones del INE de las 9:00. En el plan Hobby los cron son diarios, suficiente para este uso.
 4. Prueba el cron a mano:
