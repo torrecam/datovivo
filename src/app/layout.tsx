@@ -11,9 +11,9 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "sw
 export const metadata: Metadata = {
   title: { default: "DatoVivo · tu municipio en datos oficiales", template: "%s · DatoVivo" },
   description:
-    "Busca tu municipio y mira en una pantalla su alquiler, renta, paro, gasolina de hoy, calor y población, con datos oficiales del INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus. Sin fines comerciales.",
+    "Busca tu municipio y mira en una ficha su vivienda, precios, trabajo, población y clima, con datos oficiales del INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus. Explora España y compara. Sin fines comerciales.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://datovivo-chi.vercel.app"),
-  openGraph: { siteName: "DatoVivo", locale: "es_ES", type: "website" },
+  openGraph: { siteName: "DatoVivo", locale: "es_ES", type: "website", title: "DatoVivo · ¿Dónde vives?", description: "Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima de tu municipio, con datos oficiales." },
 };
 
 export const viewport: Viewport = {

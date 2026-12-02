@@ -33,12 +33,25 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    // «Duelo de territorios» pasó a llamarse «Cara a cara»; Next conserva los parámetros (?a=&b=)
-    // v5: el radar municipal pasa a ser la ficha única de cada municipio (/municipio/[código-nombre]); /municipio?m= redirige a la ficha.
+    // v6 («Un buscador y una ficha»): las 14 vistas antiguas pasan a ser pestañas de la ficha, de Explorar España o de Comparar.
+    // Todas con 301; Next conserva la query original (?m=, ?p=, ?a=&b=…). Los códigos se validan con regex y después en la página.
+    const m = (key: string) => [{ type: "query" as const, key, value: "^(?<m>\\d{5})$" }];
+    const r = (source: string, destination: string, has?: ReturnType<typeof m>) => ({ source, destination, statusCode: 301 as const, ...(has ? { has } : {}) });
     return [
-      { source: "/duelo", destination: "/cara-a-cara", statusCode: 301 },
-      { source: "/radar", destination: "/municipio", statusCode: 301 },
-      { source: "/radar/:path*", destination: "/municipio", statusCode: 301 },
+      r("/municipio", "/municipio/:m", m("m")),
+      r("/radar", "/municipio/:m", m("m")), r("/radar", "/municipio"), r("/radar/:path*", "/municipio"),
+      r("/cuanto-cuesta", "/municipio/:m/alquilar", m("m")), r("/cuanto-cuesta", "/municipio?v=alquilar"),
+      r("/hipoteca", "/municipio?v=comprar"),
+      r("/alquiler", "/municipio/:m/evolucion", m("muni")), r("/alquiler", "/municipio?v=evolucion"),
+      r("/deposito", "/municipio/:m/deposito", m("m")), r("/deposito", "/municipio?v=deposito"),
+      r("/inflacion", "/municipio?v=inflacion"),
+      r("/tu-vida", "/municipio?v=quinta"),
+      r("/panel", "/explorar/comunidades"),
+      r("/piramide", "/explorar/piramide"),
+      r("/calor", "/explorar/calor"),
+      r("/mapa", "/explorar/mapa"),
+      r("/cara-a-cara", "/comparar"), r("/duelo", "/comparar"),
+      r("/europa", "/comparar/europa"),
     ];
   },
   async headers() {
