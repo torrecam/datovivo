@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ProvincePicker } from "@/components/viz/ProvincePicker";
 import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
 import { MortgageInputs } from "./MortgageInputs";
+import { getPlace, setPlace } from "@/lib/place";
 import { cuota, supuestosDesdeUrl, SUPUESTOS_BASE, type Supuestos } from "@/lib/cruces/mortgage";
 
 /** [código, nombre, provincia, alquiler, P25, P75, m², viviendas, renta hogar] */
@@ -41,7 +42,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const m = q.get("m"); if (m && /^\d{5}$/.test(m) && by[m]) setCode(m);
+    const m = q.get("m") ?? getPlace()?.m; if (m && /^\d{5}$/.test(m) && by[m]) setCode(m);
     const i = Number(q.get("i")); if (q.has("i") && Number.isFinite(i) && i >= 300 && i <= 20000) setInc(Math.round(i));
     setS(supuestosDesdeUrl(q, base));
     setMounted(true);
@@ -49,6 +50,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
   useEffect(() => {
     if (!mounted) return;
     const d = (k: keyof Supuestos) => (s[k] === base[k] ? null : s[k]);
+    if (by[code]) setPlace({ m: code, n: by[code][1], p: by[code][2] });
     syncUrl({ m: code, i: inc, ent: d("entrada"), pla: d("plazo"), dif: d("diferencial"), eur: d("euribor"), gas: d("gastos") });
   }, [code, inc, s, mounted]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -88,7 +90,8 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
         <section className="card p-5" aria-labelledby="cc-alq">
           <h2 id="cc-alq" className="dv-eyebrow !text-muted">🏠 Alquilar · {eur(rent)}/mes</h2>
           <p className="dv-bignum mt-2 text-6xl sm:text-7xl" style={{ color: tone(rp) }}>{pct(rp)}</p>
-          <p className="mt-1 text-muted">de los ingresos netos para un alquiler mediano{m2 ? <> de <b className="text-text">{n0.format(m2)} m²</b></> : null} ({verdict(rp)}).{p25 && p75 ? ` La mitad de los contratos de ${name} están entre ${eur(p25)} y ${eur(p75)}.` : ""}</p>
+          <p className="mt-1 text-muted">de los ingresos · <b className="text-text">{verdict(rp)}</b>{m2 ? ` · ${n0.format(m2)} m²` : ""}</p>
+          {p25 && p75 ? <span className="mt-2 inline-block rounded-full bg-surface-2 px-2.5 py-0.5 text-[12.5px] font-semibold">La mitad, entre {eur(p25)} y {eur(p75)}</span> : null}
           <Gauge p={rp} label="Alquiler" />
         </section>
         <section className="card p-5" aria-labelledby="cc-hip">
@@ -96,7 +99,8 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
           {q && bp && price ? (
             <>
               <p className="dv-bignum mt-2 text-6xl sm:text-7xl" style={{ color: tone(bp) }}>{pct(bp)}</p>
-              <p className="mt-1 text-muted">para la cuota de una vivienda de {n0.format(m2!)} m² valorada en unos <b className="text-text">{eur(price)}</b> ({verdict(bp)}). Antes hay que reunir <b className="text-text">{eur(upfront!)}</b> de entrada y gastos.</p>
+              <p className="mt-1 text-muted">de los ingresos · <b className="text-text">{verdict(bp)}</b> · vivienda de {eur(price)}</p>
+              <span className="mt-2 inline-block rounded-full bg-surface-2 px-2.5 py-0.5 text-[12.5px] font-semibold">Entrada y gastos: {eur(upfront!)}</span>
               <Gauge p={bp} label="Hipoteca" />
             </>
           ) : <p className="mt-3 text-muted">No hay valor tasado publicado para la provincia de {provName}.</p>}
@@ -107,7 +111,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
         <div><dt className="text-[12.5px] text-muted">Renta neta media por hogar ({data.rentaYear})</dt><dd className="dv-bignum text-2xl">{eur(rh)}<span className="text-sm font-normal text-muted"> /año</span></dd></div>
         <div><dt className="text-[12.5px] text-muted">Viviendas en alquiler declaradas ({data.rentYear})</dt><dd className="dv-bignum text-2xl">{viv ? n0.format(viv) : "—"}</dd></div>
         <div><dt className="text-[12.5px] text-muted">Valor tasado medio en {provName} ({t?.q ?? "—"})</dt><dd className="dv-bignum text-2xl">{t ? `${n0.format(t.v)} €/m²` : "—"}</dd></div>
-        <div><dt className="text-[12.5px] text-muted">Años para ahorrar la entrada y los gastos guardando el 10 % de los ingresos</dt><dd className="dv-bignum text-2xl">{saveYears ? n1.format(saveYears) : "—"}</dd></div>
+        <div><dt className="text-[12.5px] text-muted">Años ahorrando el 10 % para la entrada</dt><dd className="dv-bignum text-2xl">{saveYears ? n1.format(saveYears) : "—"}</dd></div>
       </dl>
       <p className="mt-3 text-[15px]">
         Para un hogar medio, alquilar en <b>{name}</b> cuesta más esfuerzo que en el <b>{rankPct} %</b> de los municipios con datos.
@@ -118,14 +122,14 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
 
       <section className="card mt-6 p-5" aria-labelledby="cc-sc">
         <h2 id="cc-sc" className="font-display text-xl font-bold tracking-tight">Todos los municipios de un vistazo</h2>
-        <p className="mt-1 text-sm text-muted">Cada punto es un municipio. Por encima de la línea naranja, el alquiler mediano supera el 30 % de los ingresos netos de un hogar medio. En violeta, los de la provincia de {provName}.</p>
+        <p className="mt-1 text-sm text-muted">Cada punto, un municipio. Sobre la línea naranja, el alquiler supera el 30 % de los ingresos. En violeta, {provName}.</p>
         {mounted ? <Scatter munis={data.munis} sel={m} prov={prov} /> : <div className="dv-skel mt-3 aspect-[1000/420] w-full" aria-hidden="true" />}
       </section>
 
       {provList.length >= 2 ? (
         <section className="card mt-6 p-5" aria-labelledby="cc-rk">
           <h2 id="cc-rk" className="font-display text-xl font-bold tracking-tight">Dónde cuesta más y menos en {provName}</h2>
-          <p className="mt-1 text-sm text-muted">Alquiler mediano sobre los ingresos del hogar medio, en los municipios con al menos 100 viviendas en alquiler declaradas.</p>
+          <p className="mt-1 text-sm text-muted">Municipios con 100 viviendas en alquiler o más.</p>
           <div className="mt-3 grid gap-6 sm:grid-cols-2">
             {[["Más esfuerzo", provList.slice(0, half)], ["Menos esfuerzo", provList.slice(-half).reverse()]].map(([title, list]) => (
               <div key={title as string}>

@@ -1,4 +1,5 @@
 "use client";
+import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProvincialData } from "@/lib/viz/data";
 import { INDICATORS, nameMap, type IndKey } from "./indicators";
@@ -27,7 +28,7 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const i = q.get("i") as IndKey | null; if (i && INDICATORS.some((d) => d.key === i)) { setKey(i); setIdx(data[i].labels.length - 1); }
-    const p = q.get("p"); if (p && NAME[p]) setSel(p);
+    const p = q.get("p") ?? getPlace()?.p ?? null; if (p && NAME[p]) setSel(p);
     const t = q.get("t"); const k = i && INDICATORS.some((d) => d.key === i) ? i : "pop";
     if (t) { const ti = data[k].labels.indexOf(t); if (ti >= 0) setIdx(ti); }
     setReady(true);

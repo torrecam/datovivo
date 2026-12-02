@@ -1,4 +1,5 @@
 "use client";
+import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useState } from "react";
 import type { FaceData, FmtKind } from "@/lib/viz/faceoff";
 import { ProvincePicker } from "./ProvincePicker";
@@ -28,7 +29,7 @@ export function CaraACara({ data, geo }: { data: FaceData; geo: MapGeo }) {
   useEffect(() => {
     setMounted(true);
     const q = new URLSearchParams(window.location.search);
-    const qa = q.get("a"), qb = q.get("b");
+    const qa = q.get("a") ?? getPlace()?.p ?? null, qb = q.get("b");
     if (qa && NAME[qa]) setA(qa); if (qb && NAME[qb]) setB(qb);
   }, [NAME]);
   useEffect(() => { if (mounted) syncUrl({ a, b }); }, [a, b, mounted]);

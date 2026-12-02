@@ -1,4 +1,5 @@
 "use client";
+import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useState } from "react";
 import type { LifeBase, ProvAges } from "@/lib/viz/data";
 import { f0, f1, fEur } from "./fmt";
@@ -32,7 +33,7 @@ export function LifeInData({ ages, life, provinces, provCcaa }: LifeProps) {
   const [sex, setSex] = useState<"H" | "M">("H");
   const [prov, setProv] = useState("26");
   // solo la provincia puede venir en el enlace (desde la portada); el resto de datos nunca sale del navegador
-  useEffect(() => { const p = new URLSearchParams(window.location.search).get("p"); if (p && provinces.some((x) => x.code === p)) setProv(p); }, [provinces]);
+  useEffect(() => { const p = new URLSearchParams(window.location.search).get("p") ?? getPlace()?.p ?? null; if (p && provinces.some((x) => x.code === p)) setProv(p); }, [provinces]);
   const months = useMemo(() => Object.keys(life.ipc).sort(), [life.ipc]);
   const firstY = Number(months[0].slice(0, 4)), lastM = months[months.length - 1];
   const num = (t: string, lo: number, hi: number, d: number) => { const v = Number(t.replace(/\./g, "").replace(",", ".")); return t.trim() !== "" && Number.isFinite(v) && v >= lo && v <= hi ? v : d; };

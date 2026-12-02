@@ -1,4 +1,5 @@
 "use client";
+import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useState } from "react";
 import { ProvincePicker } from "@/components/viz/ProvincePicker";
 import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
@@ -27,7 +28,7 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const pp = q.get("p"); if (pp && /^\d{2}$/.test(pp) && data.prov[pp] && data.tasado[pp]) setP(pp);
+    const pp = q.get("p") ?? getPlace()?.p ?? null; if (pp && /^\d{2}$/.test(pp) && data.prov[pp] && data.tasado[pp]) setP(pp);
     const m = Number(q.get("m2")); if (q.has("m2") && m >= 20 && m <= 300) setM2Txt(String(Math.round(m)));
     setS(supuestosDesdeUrl(q, base)); setMounted(true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
