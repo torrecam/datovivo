@@ -20,7 +20,9 @@
     "gasto:data": "node scripts/build-v8.mjs gasto",
     "turismo:data": "node scripts/build-v8.mjs turismo",
     "vaciado:data": "node scripts/build-v8.mjs vaciado",
-    "test:v8": "node scripts/check-v8.mjs"
+    "test:v8": "node scripts/check-v8.mjs",
+    "v9:data": "node scripts/build-v9.mjs",
+    "test:v9": "node scripts/check-v9.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
