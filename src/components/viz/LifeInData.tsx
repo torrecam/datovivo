@@ -1,7 +1,8 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { LifeBase, ProvAges } from "@/lib/viz/data";
 import { f0, f1, fEur } from "./fmt";
+import { ProvincePicker } from "./ProvincePicker";
 
 const CCAA: Record<string, string> = {
   "00": "España", "01": "Andalucía", "02": "Aragón", "03": "Asturias", "04": "Illes Balears", "05": "Canarias", "06": "Cantabria",
@@ -24,14 +25,21 @@ function percentile(s: number, t: LifeBase["salaries"][string]) {
 
 export function LifeInData({ ages, life, provinces, provCcaa }: LifeProps) {
   const refYear = Number((ages.date ?? "2026").slice(0, 4));
-  const [by, setBy] = useState(1990);
+  // los campos guardan el texto tal cual (se puede borrar y reescribir); el cálculo usa el último valor válido
+  const [byTxt, setByTxt] = useState("1990");
+  const [salTxt, setSalTxt] = useState("26000");
+  const [sinceTxt, setSinceTxt] = useState("2010");
   const [sex, setSex] = useState<"H" | "M">("H");
   const [prov, setProv] = useState("26");
-  const [sal, setSal] = useState(26000);
+  // solo la provincia puede venir en el enlace (desde la portada); el resto de datos nunca sale del navegador
+  useEffect(() => { const p = new URLSearchParams(window.location.search).get("p"); if (p && provinces.some((x) => x.code === p)) setProv(p); }, [provinces]);
   const months = useMemo(() => Object.keys(life.ipc).sort(), [life.ipc]);
   const firstY = Number(months[0].slice(0, 4)), lastM = months[months.length - 1];
-  const [since, setSince] = useState(2010);
-
+  const num = (t: string, lo: number, hi: number, d: number) => { const v = Number(t.replace(/\./g, "").replace(",", ".")); return t.trim() !== "" && Number.isFinite(v) && v >= lo && v <= hi ? v : d; };
+  const by = Math.round(num(byTxt, refYear - 110, refYear, 1990));
+  const sal = num(salTxt, 0, 1e7, 0);
+  const since = Math.round(num(sinceTxt, firstY, 2100, 2010));
+  const byBad = byTxt.trim() !== "" && num(byTxt, refYear - 110, refYear, -1) < 0;
   const age = refYear - by, a = Math.min(100, Math.max(0, age)), valid = age >= 0 && age <= 110;
   const nat = ages.ages["00"], loc = ages.ages[prov];
   const tot = (g: { H: number[]; M: number[] }, i: number) => g.H[i] + g.M[i];
@@ -71,28 +79,28 @@ export function LifeInData({ ages, life, provinces, provCcaa }: LifeProps) {
     <div>
       <form className="card grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-5" onSubmit={(e) => e.preventDefault()} autoComplete="off">
         <label className="text-sm text-muted">Año de nacimiento
-          <input className="dv-field mt-1" type="number" inputMode="numeric" min={refYear - 100} max={refYear} value={by} onChange={(e) => setBy(Number(e.target.value) || 1990)} />
+          <input className="dv-field mt-1" type="text" inputMode="numeric" maxLength={4} value={byTxt} aria-invalid={byBad} aria-describedby="by-help" onChange={(e) => setByTxt(e.target.value.replace(/\D/g, ""))} />
+          <span id="by-help" className={`mt-1 block text-[12px] ${byBad ? "text-danger" : "text-faint"}`}>{byBad ? `Entre ${refYear - 110} y ${refYear}` : "Ej.: 1990"}</span>
         </label>
-        <fieldset className="text-sm text-muted"><legend>Sexo</legend>
-          <div className="mt-1 flex gap-2">
-            <button type="button" className="dv-chip" aria-pressed={sex === "H"} onClick={() => setSex("H")}>Hombre</button>
-            <button type="button" className="dv-chip" aria-pressed={sex === "M"} onClick={() => setSex("M")}>Mujer</button>
+        <fieldset className="text-sm text-muted"><legend className="mb-1">Sexo</legend>
+          <div className="flex gap-2" role="group" aria-label="Sexo">
+            <button type="button" className="dv-chip py-2" aria-pressed={sex === "H"} onClick={() => setSex("H")}>Hombre</button>
+            <button type="button" className="dv-chip py-2" aria-pressed={sex === "M"} onClick={() => setSex("M")}>Mujer</button>
           </div>
         </fieldset>
-        <label className="text-sm text-muted">Provincia
-          <select className="dv-field mt-1" value={prov} onChange={(e) => setProv(e.target.value)}>
-            {provinces.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
-          </select>
-        </label>
+        <ProvincePicker label="Provincia" options={provinces} value={prov} onChange={setProv} className="text-sm" />
         <label className="text-sm text-muted">Sueldo bruto anual (€)
-          <input className="dv-field mt-1" type="number" inputMode="numeric" min={0} step={500} value={sal} onChange={(e) => setSal(Math.max(0, Number(e.target.value) || 0))} />
+          <input className="dv-field mt-1" type="text" inputMode="numeric" value={salTxt} aria-describedby="sal-help" onChange={(e) => setSalTxt(e.target.value.replace(/[^\d.]/g, ""))} />
+          <span id="sal-help" className="mt-1 block text-[12px] text-faint">Antes de impuestos, todo el año</span>
         </label>
         <label className="text-sm text-muted">Comparar precios desde
-          <input className="dv-field mt-1" type="number" inputMode="numeric" min={firstY} max={Number(lastM.slice(0, 4)) - 1} value={since} onChange={(e) => setSince(Number(e.target.value) || 2010)} />
+          <input className="dv-field mt-1" type="text" inputMode="numeric" maxLength={4} value={sinceTxt} aria-describedby="since-help" onChange={(e) => setSinceTxt(e.target.value.replace(/\D/g, ""))} />
+          <span id="since-help" className="mt-1 block text-[12px] text-faint">Desde {firstY}</span>
         </label>
         <p className="text-[12.5px] text-faint sm:col-span-2 lg:col-span-5">🔒 Todo se calcula en tu navegador. DatoVivo no envía, guarda ni registra estos datos: si recargas la página, desaparecen.</p>
       </form>
 
+      <div aria-live="polite" className="sr-only">{valid ? `Tienes ${age} años; te quedan de media ${f1(ex)} años; tu sueldo supera al ${Math.round(p)} % de los asalariados de ${place}.` : ""}</div>
       {!valid ? <p className="card mt-4 p-5">Introduce un año de nacimiento entre {refYear - 100} y {refYear}.</p> : (
         <>
           <section className="dv-glow card mt-4 p-6">
