@@ -39,14 +39,14 @@ export default async function ExplorarPage() {
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
       <PageHeader href="/explorar" title="Explorar" highlight="España" lead="El país de un vistazo, sin elegir municipio." />
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="dv-stagger grid gap-4 md:grid-cols-2">
         {EXPLORAR.map((e) => { const f = facts[e.href]; return (
           <li key={e.href}>
             <Link href={e.href} className="dv-hub h-full min-h-[17rem]" style={{ "--c": e.color } as React.CSSProperties}>
               <span aria-hidden="true" className="text-4xl">{e.icon}</span>
               <span className="font-display mt-1 text-2xl font-bold sm:text-3xl">{e.title}</span>
               <span className="text-[14.5px] text-muted">{e.desc}</span>
-              <span className="dv-bignum mt-3 text-5xl">{f.big}<small className="ml-1.5 text-base font-semibold text-muted">{f.unit}</small></span>
+              <span className="dv-bignum mt-3 text-5xl"><span data-count="">{f.big}</span><small className="ml-1.5 text-base font-semibold text-muted">{f.unit}</small></span>
               <span className="text-[13.5px] text-muted">{f.cap}</span>
               {f.viz ? <span className="mt-auto block pt-3"><Spark v={f.viz.v} kind={f.viz.kind} color={e.color} h={44} /></span> : null}
             </Link>

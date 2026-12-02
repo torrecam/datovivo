@@ -38,7 +38,7 @@ export default async function Home() {
     <div className="space-y-14">
       <section className="dv-glow -mx-4 -mt-8 px-4 pb-2 pt-12 text-center" aria-labelledby="hero-t">
         <p className="dv-eyebrow">{n0.format(total)} municipios · datos oficiales</p>
-        <h1 id="hero-t" className="dv-display mt-2 text-5xl sm:text-7xl">¿Dónde <span className="dv-grad">vives</span>?</h1>
+        <h1 id="hero-t" className="dv-display mt-3 text-[3.4rem] leading-[.95] sm:text-8xl">¿Dónde <span className="dv-grad dv-grad-anim">vives</span>?</h1>
         <p className="dv-one mx-auto mt-4">Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima.</p>
         <div id="buscar" className="mx-auto mt-6 flex max-w-xl justify-center text-left"><MuniSearch current="" path="/municipio" label="Tu municipio" /></div>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -49,20 +49,20 @@ export default async function Home() {
 
       <section aria-labelledby="hoy-t">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="hoy-t" className="font-display text-3xl font-bold tracking-tight">Hoy en los datos</h2>
+          <h2 id="hoy-t" className="dv-h2">Hoy en los datos</h2>
           <p className="text-sm capitalize-first text-muted">{today} · último dato publicado</p>
         </div>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="dv-stagger mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {hoy.map((c) => (
             <li key={c.id}>
-              <Link href={c.href} className="card flex h-full flex-col p-5 text-text no-underline hover:border-accent" style={{ boxShadow: `inset 0 3px 0 ${c.color}` }}>
+              <Link href={c.href} className="card dv-kpi dv-lift dv-topline flex h-full flex-col p-5 text-text no-underline" style={{ "--c": c.color } as React.CSSProperties}>
                 <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-muted"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: c.color }} />{c.topic}</span>
                 <span className="font-display mt-2 text-[17px] font-bold leading-snug">{c.title}</span>
-                <span className="dv-bignum mt-2 text-5xl">{c.value}{c.unit ? <small className="ml-1 text-base font-semibold text-muted">{c.unit}</small> : null}</span>
+                <span className="dv-bignum mt-2 text-5xl"><span data-count="">{c.value}</span>{c.unit ? <small className="ml-1 text-base font-semibold text-muted">{c.unit}</small> : null}</span>
                 {c.badge ? <span className={`mt-2 inline-flex w-fit rounded-full bg-surface-2 px-2.5 py-0.5 text-[13px] font-bold ${c.badge.good === null ? "text-muted" : c.badge.good ? "text-ok" : "text-danger"}`}>{c.badge.tone === "up" ? "▲" : c.badge.tone === "down" ? "▼" : "="} {c.badge.text}</span> : null}
                 {c.viz ? <span className="mt-3 block"><Spark v={c.viz.v} kind={c.viz.kind} color={c.color} /></span> : null}
                 <span className="mt-3 text-[13.5px] text-muted">{c.caption}</span>
-                <span className="mt-auto flex items-center justify-between pt-3 text-[12px] text-faint"><span>{c.source}</span><span className="font-bold text-accent">Abrir →</span></span>
+                <span className="mt-auto flex items-center justify-between pt-3 text-[12px] text-faint"><span>{c.source}</span><span className="dv-go font-bold text-accent">Abrir <span aria-hidden="true">→</span></span></span>
               </Link>
             </li>
           ))}
@@ -70,14 +70,14 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="ficha-t">
-        <h2 id="ficha-t" className="font-display text-3xl font-bold tracking-tight">Lo que verás en tu ficha</h2>
+        <h2 id="ficha-t" className="dv-h2">Lo que verás en tu ficha</h2>
         <p className="mt-1 text-[15px] text-muted">Ejemplo real: <Link href={ex} className="font-semibold text-accent">{name} →</Link></p>
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <ul className="dv-reveal mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {preview.map((p) => (
             <li key={p.b.id}>
-              <Link href={`${ex}#${p.b.id}`} className="card block h-full p-4 text-text no-underline hover:border-accent" style={{ boxShadow: `inset 0 3px 0 ${p.b.color}` }}>
+              <Link href={p.b.id === "resumen" ? ex : `${ex}/${p.b.id}`} className="card dv-kpi dv-lift dv-topline block h-full p-4 text-text no-underline" style={{ "--c": p.b.color } as React.CSSProperties}>
                 <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-muted"><span aria-hidden="true">{p.b.icon}</span>{p.b.title}</span>
-                <span className="dv-bignum mt-1 block text-2xl sm:text-3xl">{p.v}</span>
+                <span className="dv-bignum mt-1 block text-2xl sm:text-3xl" data-count="">{p.v}</span>
                 <span className="text-[13px] text-muted">{p.l}</span>
               </Link>
             </li>
@@ -85,7 +85,7 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section aria-label="Más allá de tu municipio" className="grid gap-4 md:grid-cols-2">
+      <section aria-label="Más allá de tu municipio" className="dv-reveal grid gap-4 md:grid-cols-2">
         <Link href="/explorar" className="dv-hub" style={{ "--c": "#14b8a6" } as React.CSSProperties}>
           <span aria-hidden="true" className="text-3xl">🗺️</span>
           <span className="font-display text-2xl font-bold">Explorar España</span>

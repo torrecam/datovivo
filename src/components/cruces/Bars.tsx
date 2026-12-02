@@ -10,7 +10,7 @@ export function Bars({ title, items, color = "var(--accent)" }: { title: string;
         {items.map((i) => (
           <li key={i.label} className="grid grid-cols-[minmax(0,9rem)_1fr_3.5rem] items-center gap-2 text-[13.5px]">
             <span className="truncate text-muted">{i.label}</span>
-            <span className="h-2.5 rounded-full bg-surface-2" aria-hidden="true"><i className="block h-full rounded-full" style={{ width: `${(Math.max(0, i.v) / max) * 100}%`, background: color }} /></span>
+            <span className="h-2.5 rounded-full bg-surface-2" aria-hidden="true"><i className="dv-barx block h-full rounded-full" style={{ width: `${(Math.max(0, i.v) / max) * 100}%`, background: color }} /></span>
             <span className="text-right tabular-nums">{cnt(i.v)}</span>
           </li>
         ))}
@@ -25,7 +25,7 @@ export function HeatStripes({ series, first, label }: { series: number[]; first:
   const ticks = [first, first + 20, first + 40, first + n - 1];
   return (
     <svg viewBox={`0 0 ${W} ${H + 22}`} className="mt-2 w-full" role="img" aria-label={label}>
-      {series.map((v, i) => <rect key={i} x={i * bw + 1} width={bw - 2} y={H - Math.max(2, (v / mx) * H)} height={Math.max(2, (v / mx) * H)} rx={2} fill={col(v)}><title>{`${first + i}: ${v} días`}</title></rect>)}
+      {series.map((v, i) => <rect key={i} className="dv-grow" style={{ animationDelay: `${Math.round(i * (700 / n))}ms` }} x={i * bw + 1} width={bw - 2} y={H - Math.max(2, (v / mx) * H)} height={Math.max(2, (v / mx) * H)} rx={2} fill={col(v)}><title>{`${first + i}: ${v} días`}</title></rect>)}
       {ticks.map((y, k) => <text key={y} x={k === 0 ? 0 : k === ticks.length - 1 ? W : (y - first + 0.5) * bw} y={H + 18} fontSize="13" fill="var(--faint)" textAnchor={k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle"} fontFamily="ui-monospace,monospace">{y}</text>)}
     </svg>
   );

@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { themeScript } from "@/components/ThemeToggle";
+import { Motion } from "@/components/Motion";
 
 const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading", display: "swap", weight: ["600", "700", "800"] });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -29,10 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen">
+      <body className="dv-body min-h-screen">
         <a href="#contenido" className="skip-link">Saltar al contenido</a>
         <SiteHeader />
         <main id="contenido" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <Motion />
         <SiteFooter />
       </body>
     </html>
