@@ -7,6 +7,8 @@ import { SourceNote } from "@/components/SourceNote";
 import { DataTable } from "@/components/DataTable";
 import { fmt1 } from "@/lib/format";
 import { ErrorBox } from "@/components/ErrorBox";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const metadata: Metadata = { title: "Mi inflación personal" };
 
@@ -23,17 +25,12 @@ export default async function InflacionPage({ searchParams }: { searchParams: Pr
 
   return (
     <div>
-      <header className="mb-6 space-y-3">
-        <h1 className="text-3xl font-bold">Mi inflación personal</h1>
-        <p className="max-w-3xl text-muted">
-          El IPC mide cuánto suben los precios para el hogar medio. Pero si gastas más en transporte, en vivienda o en
-          restaurantes, tu inflación es otra. Ajusta tu cesta y la recalculamos con la variación anual de cada grupo en tu
-          provincia.
-        </p>
+      <PageHeader href="/inflacion" compact title="Mi inflación" highlight="personal"
+        lead="El IPC mide cuánto suben los precios para el hogar medio. Pero si gastas más en transporte, en vivienda o en restaurantes, tu inflación es otra. Ajusta tu cesta y la recalculamos con la variación anual de cada grupo en tu provincia.">
         <AutoSelect name="prov" label="Provincia" value={prov.code}>
           {provs.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
         </AutoSelect>
-      </header>
+      </PageHeader>
 
       {data ? (
         <>
@@ -57,6 +54,7 @@ export default async function InflacionPage({ searchParams }: { searchParams: Pr
       ) : (
         <ErrorBox />
       )}
+      <NextSteps from="/inflacion" />
     </div>
   );
 }

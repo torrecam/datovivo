@@ -3,6 +3,8 @@ import { LifeInData } from "@/components/viz/LifeInData";
 import { fixName } from "@/components/viz/indicators";
 import { VizSource } from "@/components/viz/VizSource";
 import { getLifeBase, getProvAges, getProvincial, getTableInfos, PROV_CCAA, T } from "@/lib/viz/data";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const revalidate = 86400;
 export const metadata: Metadata = {
@@ -18,13 +20,13 @@ export default async function TuVidaPage() {
   const fetchedAt = [ages.fetchedAt, life.fetchedAt].sort()[0];
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
-      <p className="dv-eyebrow">Tu vida en datos</p>
-      <h1 className="dv-display mt-2 max-w-4xl text-4xl sm:text-6xl">Tu vida, <span className="dv-grad">contada por la estadística oficial</span></h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">Cinco datos sobre ti y cuatro tarjetas: cuántos sois en tu quinta, cuánto te queda de media, dónde está tu sueldo y cuánto ha encogido tu euro.</p>
-      <div className="mt-6">
+      <PageHeader href="/tu-vida" title="Tu vida en datos:" highlight="contada por la estadística oficial"
+        lead="Cinco datos sobre ti y cuatro tarjetas: cuántos sois en tu quinta, cuánto te queda de media, dónde está tu sueldo y cuánto ha encogido tu euro. Nada sale de tu navegador." />
+      <div>
         <LifeInData ages={ages} provinces={provinces} provCcaa={PROV_CCAA}
           life={{ ex: life.ex, sv: life.sv, mortYear: life.mortYear, salaries: life.salaries, salYear: life.salYear, ipc: life.ipc, ipcAlq: life.ipcAlq }} />
       </div>
+      <NextSteps from="/tu-vida" />
       <VizSource tables={tables} fetchedAt={fetchedAt} live={life.live}
         notes={[
           `Personas por edad y provincia a ${ages.date ? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ages.date}T00:00:00Z`)) : "1 de enero"} (Estadística Continua de Población, copia anual incluida en DatoVivo). La última edad agrupa 100 años o más.`,

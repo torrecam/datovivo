@@ -9,6 +9,8 @@ import { DataTable } from "@/components/DataTable";
 import { Stat } from "@/components/Stat";
 import { ErrorBox } from "@/components/ErrorBox";
 import { fmt1, fmt2, fmtInt, fmtSigned } from "@/lib/format";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const metadata: Metadata = { title: "Panel por comunidad autónoma" };
 
@@ -41,13 +43,12 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <header className="mb-6 space-y-3">
-        <h1 className="text-3xl font-bold">Panel de {name}</h1>
-        <p className="max-w-3xl text-muted">Paro, inflación y población de la comunidad autónoma comparados con el total de España, desde 2015.</p>
+      <PageHeader href="/panel" compact title="Panel de" highlight={name}
+        lead="Paro, inflación y población de la comunidad autónoma comparados con el total de España, desde 2015.">
         <AutoSelect name="ccaa" label="Comunidad o ciudad autónoma" value={ccaa.code}>
           {catalog.ccaa.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
         </AutoSelect>
-      </header>
+      </PageHeader>
 
       {!d ? <ErrorBox /> : (
         <>
@@ -95,6 +96,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
             extra="Los datos más recientes pueden ser provisionales o avances y el INE puede revisarlos. Los cambios de base del IPC se enlazan con las tasas publicadas por el INE." />
         </>
       )}
+      <NextSteps from="/panel" />
     </div>
   );
 }

@@ -3,6 +3,8 @@ import { ProvinceMap } from "@/components/viz/ProvinceMap";
 import { VizSource } from "@/components/viz/VizSource";
 import { getProvincial, getTableInfos, T } from "@/lib/viz/data";
 import geo from "@/data/viz/mapa-provincias.json";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const revalidate = 86400;
 export const metadata: Metadata = {
@@ -14,10 +16,10 @@ export default async function MapaPage() {
   const [d, tables] = await Promise.all([getProvincial(), getTableInfos([T.popProv, T.edad, T.enve, T.esp, T.paro])]);
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
-      <p className="dv-eyebrow">España se mueve</p>
-      <h1 className="dv-display mt-2 max-w-4xl text-4xl sm:text-6xl">Medio siglo de cambios, <span className="dv-grad">provincia a provincia</span></h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">Elige un indicador y pulsa reproducir. Toca una provincia para ver su evolución frente a la media de España y su puesto en el ranking.</p>
-      <div className="mt-6"><ProvinceMap data={d} geo={geo} /></div>
+      <PageHeader href="/mapa" title="España se mueve:" highlight="medio siglo, provincia a provincia"
+        lead={<>Elige un indicador y pulsa <b className="text-text">Reproducir</b>. Toca una provincia o búscala por su nombre para ver su evolución frente a España y su puesto en el ranking.</>} />
+      <div><ProvinceMap data={d} geo={geo} /></div>
+      <NextSteps from="/mapa" />
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live} map
         notes={[
           "Población a 1 de enero (Estadística Continua de Población); el índice compara cada año con el primer año de la serie (1971 = 100).",

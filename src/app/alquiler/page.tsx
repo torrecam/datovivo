@@ -8,6 +8,8 @@ import { DataTable } from "@/components/DataTable";
 import { Stat } from "@/components/Stat";
 import { ErrorBox } from "@/components/ErrorBox";
 import { fmt1, fmt2, fmtEur, fmtSigned } from "@/lib/format";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const metadata: Metadata = { title: "Termómetro del alquiler municipal" };
 
@@ -33,12 +35,8 @@ export default async function AlquilerPage({ searchParams }: { searchParams: Pro
 
   return (
     <div>
-      <header className="mb-6 space-y-3">
-        <h1 className="text-3xl font-bold">Termómetro del alquiler municipal</h1>
-        <p className="max-w-3xl text-muted">
-          ¿Sube el alquiler más deprisa que lo que ganan los vecinos? Cruzamos el índice de precios de vivienda en alquiler,
-          la renta neta media por persona y el porcentaje de viviendas turísticas de cada municipio de más de 10.000 habitantes.
-        </p>
+      <PageHeader href="/alquiler" compact title="Termómetro del" highlight="alquiler"
+        lead="¿Sube el alquiler más deprisa que lo que ganan los vecinos? Cruzamos el índice de precios de vivienda en alquiler, la renta neta media por persona y el porcentaje de viviendas turísticas de cada municipio de más de 10.000 habitantes.">
         <AutoSelect name="muni" label="Municipio" value={muni.code}>
           {groupedMunicipios().map((g) => (
             <optgroup key={g.prov} label={g.name}>
@@ -46,7 +44,7 @@ export default async function AlquilerPage({ searchParams }: { searchParams: Pro
             </optgroup>
           ))}
         </AutoSelect>
-      </header>
+      </PageHeader>
 
       {!data ? <ErrorBox /> : (
         <>
@@ -116,6 +114,7 @@ export default async function AlquilerPage({ searchParams }: { searchParams: Pro
           />
         </>
       )}
+      <NextSteps from="/alquiler" />
     </div>
   );
 }

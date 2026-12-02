@@ -5,6 +5,8 @@ import { VizSource } from "@/components/viz/VizSource";
 import { getProvincial, getTableInfos, T } from "@/lib/viz/data";
 import { compactFaceOff } from "@/lib/viz/faceoff";
 import geo from "@/data/viz/mapa-provincias.json";
+import { PageHeader } from "@/components/PageHeader";
+import { NextSteps } from "@/components/NextSteps";
 
 export const revalidate = 86400;
 export const metadata: Metadata = {
@@ -19,10 +21,10 @@ export default async function CaraACaraPage() {
   const data = compactFaceOff(d, nameMap(d));
   return (
     <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
-      <p className="dv-eyebrow">Cara a cara</p>
-      <h1 className="dv-display mt-2 max-w-4xl text-4xl sm:text-6xl">Dos provincias, <span className="dv-grad">frente a frente</span></h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">¿La Rioja o Navarra? ¿Soria o Teruel? Escribe dos provincias y compáralas con el último dato oficial de cada indicador. El enlace guarda la comparación para compartirla.</p>
-      <div className="mt-6"><CaraACara data={data} geo={geo} /></div>
+      <PageHeader href="/cara-a-cara" title="Cara a cara:" highlight="dos provincias, frente a frente"
+        lead="¿La Rioja o Navarra? ¿Soria o Teruel? Escribe dos provincias y compáralas con el último dato oficial de cada indicador. El enlace guarda la comparación para compartirla." />
+      <div><CaraACara data={data} geo={geo} /></div>
+      <NextSteps from="/cara-a-cara" />
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live} map
         notes={[
           "El marcador es un recurso de DatoVivo: cuenta en cuántos indicadores una provincia está en mejor posición (habitantes no puntúa). No es una estadística oficial ni un juicio sobre la calidad de vida.",

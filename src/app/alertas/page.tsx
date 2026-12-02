@@ -6,6 +6,7 @@ import { AlertForm } from "@/components/AlertForm";
 import { getPublicationDates } from "@/lib/ine";
 import { PUBLICATIONS } from "@/lib/catalog";
 import { fmtDateMadrid } from "@/lib/format";
+import { PageHeader } from "@/components/PageHeader";
 
 export const metadata: Metadata = { title: "Alertas por email" };
 
@@ -33,11 +34,8 @@ export default async function AlertasPage({ searchParams }: { searchParams: Prom
   return (
     <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
       <div>
-        <h1 className="text-3xl font-bold">Alertas por email</h1>
-        <p className="mt-2 max-w-2xl text-muted">
-          Te escribimos el mismo día en que el INE publica el dato. Solo guardamos tu email y la alerta que elijas; tienes que
-          confirmarla desde tu correo (doble confirmación) y puedes darte de baja con un clic desde cualquier aviso.
-        </p>
+        <PageHeader href="/alertas" compact title="Alertas" highlight="por email"
+          lead="Te escribimos el mismo día en que el INE publica el dato. Solo guardamos tu email y la alerta que elijas; tienes que confirmarla desde tu correo (doble confirmación) y puedes darte de baja con un clic desde cualquier aviso." />
         <div className="mt-6">
           <AlertForm series={series} enabled={alertsEnabled()} defaultSeries={def} consentText={CONSENT_TEXT} />
         </div>
