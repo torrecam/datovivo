@@ -5,9 +5,10 @@ const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 
 /** Buscador de provincia accesible (patrón combobox de WAI-ARIA): escribe para filtrar, sin tildes ni mayúsculas;
  *  flechas para moverte, Intro para elegir, Escape para cerrar. */
-export function ProvincePicker({ options, value, onChange, label, className = "", accent, hideLabel = false, size = "md" }: {
-  options: { code: string; name: string }[]; value: string; onChange: (code: string) => void; label: string;
+export function ProvincePicker({ options, value, onChange, label, className = "", accent, hideLabel = false, size = "md", max = 400, noun = "provincia" }: {
+  options: { code: string; name: string; hint?: string }[]; value: string; onChange: (code: string) => void; label: string;
   className?: string; accent?: string; hideLabel?: boolean; size?: "md" | "lg";
+  /** Máximo de opciones visibles (listas largas, p. ej. municipios). */ max?: number; noun?: string;
 }) {
   const id = useId();
   const current = options.find((o) => o.code === value)?.name ?? "";
@@ -21,11 +22,11 @@ export function ProvincePicker({ options, value, onChange, label, className = ""
   const sorted = useMemo(() => [...options].sort((a, b) => a.name.localeCompare(b.name, "es")), [options]);
   const items = useMemo(() => {
     const n = norm(q);
-    if (!n || q === current) return sorted;
+    if (!n || q === current) return sorted.slice(0, max);
     const starts = sorted.filter((o) => norm(o.name).split(/[ /-]/).some((w) => w.startsWith(n)) || norm(o.name).startsWith(n));
     const rest = sorted.filter((o) => !starts.includes(o) && norm(o.name).includes(n));
-    return [...starts, ...rest];
-  }, [q, sorted, current]);
+    return [...starts, ...rest].slice(0, max);
+  }, [q, sorted, current, max]);
 
   useEffect(() => { list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [active]);
 
@@ -60,9 +61,9 @@ export function ProvincePicker({ options, value, onChange, label, className = ""
             <li key={o.code} id={`${id}-o-${o.code}`} role="option" aria-selected={o.code === value} data-i={i}
               onMouseDown={(e) => { e.preventDefault(); pick(o.code); }} onMouseEnter={() => setActive(i)}
               className={`cursor-pointer rounded-lg px-3 py-2 text-[15px] ${i === active ? "bg-surface-2" : ""} ${o.code === value ? "font-semibold text-accent" : ""}`}>
-              {o.name}
+              {o.name}{o.hint ? <span className="ml-1 text-[13px] font-normal text-muted">· {o.hint}</span> : null}
             </li>
-          )) : <li className="px-3 py-2 text-sm text-muted">Ninguna provincia coincide con «{q}»</li>}
+          )) : <li className="px-3 py-2 text-sm text-muted">{noun === "provincia" ? "Ninguna provincia" : `Ningún ${noun}`} coincide con «{q}»</li>}
         </ul>
       ) : null}
     </div>
