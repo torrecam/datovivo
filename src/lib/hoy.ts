@@ -6,6 +6,7 @@ import { getPanelData } from "@/lib/data/panel";
 import { provinciaNames } from "@/lib/catalog";
 import { muniHref } from "@/lib/place";
 import { fiesta, getGasto } from "@/lib/cruces/v8-data";
+import { getMig, migOf } from "@/lib/cruces/v9-data";
 
 /** «Hoy en los datos»: tarjetas de la portada calculadas en el servidor con los últimos datos (nada fijo a mano). */
 export type HoyCard = {
@@ -72,7 +73,15 @@ export async function getHoy(): Promise<HoyCard[]> {
         viz: { kind: "bars", v: ds.filter((d) => d[0] >= `${y}-11-01`).map((d) => d[1]!) }, href: "/municipio?v=gasto", source: "INE · CDMGE (experimental)" });
     }
   } catch (e) { console.error(e); }
-  // 7 · Población (INE)
+  // 7 · Migraciones entre provincias (INE, EMCR): la que más gana y la que más pierde
+  try {
+    const D = migOf(await getMig(), "28"); const Y = D.years.at(-1)!; const r = Object.entries(Y.net).sort((a, b) => b[1] - a[1]);
+    const nets = D.years.map((y) => y.net[r[0][0]] ?? 0);
+    out.push({ id: "mig", topic: "Población", color: "#22d3ee", title: `${D.names[r[0][0]]}, la que más gente atrae`, value: `+${n0.format(r[0][1])}`, unit: "personas",
+      caption: `Saldo de mudanzas entre provincias en ${Y.y}. La que más pierde: ${D.names[r.at(-1)![0]]} (−${n0.format(Math.abs(r.at(-1)![1]))}).`,
+      viz: { kind: "bars", v: nets }, href: `/explorar/migraciones?p=${r[0][0]}`, source: "INE · EMCR" });
+  } catch (e) { console.error(e); }
+  // 8 · Población (INE)
   if (panel) {
     const pb = panel.poblacion; const ch = (pb.latest.value / pb.first.value - 1) * 100;
     out.push({ id: "pob", topic: "Población", color: "#f43f5e", title: "Vivimos en España", value: n0.format(pb.latest.value), unit: "personas",

@@ -10,10 +10,10 @@ export default function Metodologia() {
       <h2>Cómo está organizada la web</h2>
       <p>
         Todo parte de la <strong>ficha de tu municipio</strong> (<code>/municipio/código-nombre</code>), con siete pestañas, cada una en su propia pantalla:
-        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión · Turismo), Precios (Depósito · Mi inflación · Calendario), Trabajo, Población (Pirámide · Tu quinta · Vaciado), Clima y Comparar.
+        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión · Turismo), Precios (Depósito · Mi inflación · Calendario), Trabajo, Población (Pirámide · Tu quinta · Vaciado · Migraciones), Clima y Comparar (Huella).
         Cada pestaña y subpestaña tiene su dirección (<code>/municipio/código-nombre/vivienda/comprar</code>…) y solo carga lo que necesita.
         Las direcciones de la versión anterior (<code>/municipio/código-nombre/comprar</code>…) redirigen (301) a la nueva. Lo que no depende de un municipio está en <strong>Explorar España</strong>
-        (mapa provincial, pirámide, calor, huella del turismo y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
+        (mapa provincial, pirámide, calor, huella del turismo, la carrera, migraciones, espiral de la inflación, alquiler en movimiento y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
         Las direcciones antiguas (<code>/cuanto-cuesta</code>, <code>/hipoteca</code>, <code>/alquiler</code>, <code>/deposito</code>, <code>/inflacion</code>, <code>/tu-vida</code>,
         <code>/panel</code>, <code>/piramide</code>, <code>/calor</code>, <code>/mapa</code>, <code>/cara-a-cara</code>, <code>/europa</code>, <code>/duelo</code> y <code>/radar</code>)
         redirigen de forma permanente (301) a su nuevo sitio conservando los parámetros.
@@ -144,6 +144,19 @@ export default function Metodologia() {
         total, «comercio, transporte y hostelería» —secciones G a I— y «educación y sanidad» —P y Q—) por cada 1.000 habitantes del mismo año, y el número de gasolineras que publican precio hoy en el MITECO.
         El DIRCE cuenta empresas con sede en el municipio, no establecimientos; en municipios pequeños el INE omite secciones por secreto estadístico.
       </p>
+      <h2>Gráficas animadas <small>(Explorar España y ficha)</small></h2>
+      <p>
+        Todas se dibujan con SVG propio y <code>requestAnimationFrame</code> (sin librerías de gráficos), arrancan al entrar en pantalla, tienen botón de play/pausa y deslizador,
+        y con «reducir movimiento» activado muestran directamente el último fotograma. Entre dos años, los valores se interpolan linealmente solo para la animación; las cifras que se leen son las publicadas.
+      </p>
+      <p>
+        <strong>La carrera</strong>: población de cada provincia (suma de sus municipios) o de los 40 mayores municipios de una provincia según las cifras oficiales del padrón (INE, tabla 29005), 1996–último año.
+        <strong> De dónde viene la gente</strong>: diagrama de flujos con los cambios de residencia entre provincias de la <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=69742">Estadística de Migraciones y Cambios de Residencia</a> (INE, tabla 69742, ambos sexos, desde 2021; no incluye el extranjero). Se muestran las 7 provincias con más flujo y el resto agrupado; la serie anterior a 2021 (Estadística de Migraciones) tiene otro método y no se mezcla.
+        <strong> La espiral de los precios</strong>: tasa de variación anual del IPC general nacional de cada mes desde 1962 (INE, serie IPC290750): el ángulo es el mes y la distancia al centro, la tasa.
+        <strong> Alquiler en movimiento</strong>: habitantes (padrón, escala logarítmica) frente al alquiler mediano de vivienda colectiva (SERPAVI, MIVAU) de cada municipio, 2011–último año; si falta un año se mantiene el valor más cercano.
+        <strong> Huella</strong> (ficha · Comparar): percentil del municipio entre todos los de España en renta por hogar, alquiler, esfuerzo del alquiler, paro registrado por 100 habitantes, % de viviendas turísticas, variación del padrón desde 1996 y empresas por 1.000 habitantes.
+        Sustituciones: la pirámide animada y el mapa provincial animado ya existían (La pirámide del tiempo, España se mueve), así que no se duplican; no hay un mapa municipal de La Rioja porque DatoVivo no incluye geometrías municipales con licencia verificada.
+      </p>
       <h2>Tu región en Europa <small>(Comparar)</small></h2>
       <p>
         Cinco indicadores regionales NUTS 2 de Eurostat (nama_10r_2gdp, lfst_r_lfu3rt, demo_r_pjanind2, demo_r_mlifexp y edat_lfse_04), último año disponible de cada uno,
@@ -157,7 +170,7 @@ export default function Metodologia() {
       </p>
       <h2>Caché y actualización</h2>
       <p>Los datos se piden a la API del INE en tiempo real y se guardan en caché un máximo de 6 horas. Las visualizaciones (pirámide, mapa, cara a cara y tu vida) se regeneran como mucho cada 24 horas; si el INE no responde se usa una copia de los datos incluida en el código, y las edades por provincia, por su tamaño, se actualizan una vez al año desde esa copia.</p>
-      <p>Los precios de carburantes (MITECO) se consultan desde el servidor cada 30 minutos. El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. Los cruces del calendario del gasto, la huella del turismo y el termómetro del vaciado piden sus series a la API del INE desde el servidor con revalidación diaria (24 horas) y, si falla, usan la copia del código que regenera <code>npm run v8:data</code> (el ranking y la nube nacional del turismo y el desglose sectorial del DIRCE salen siempre de esa copia). El navegador nunca contacta con servidores de terceros.</p>
+      <p>Los precios de carburantes (MITECO) se consultan desde el servidor cada 30 minutos. El Euríbor (Banco de España), el valor tasado (MIVAU) y los indicadores de Eurostat se consultan desde el servidor y se renuevan cada 24 horas, con copia de respaldo en el código. SERPAVI, la renta del ADRH, el padrón y el paro registrado del SEPE, por su tamaño (decenas de megas), se sirven desde una copia que se regenera cada mes con <code>npm run cruces:data</code>. Los cruces del calendario del gasto, la huella del turismo y el termómetro del vaciado piden sus series a la API del INE desde el servidor con revalidación diaria (24 horas) y, si falla, usan la copia del código que regenera <code>npm run v8:data</code> (el ranking y la nube nacional del turismo y el desglose sectorial del DIRCE salen siempre de esa copia). Las migraciones entre provincias y el IPC desde 1962 se consultan con revalidación diaria (las migraciones, reducidas antes de guardarse en caché porque la tabla supera los 2 MB) y tienen copia en el código que regenera <code>npm run v9:data</code>. El navegador nunca contacta con servidores de terceros.</p>
     </Prose>
   );
 }

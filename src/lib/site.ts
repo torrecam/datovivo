@@ -10,9 +10,9 @@ export const BLOCKS: Block[] = [
     tabs: [{ v: "alquilar", label: "Alquilar" }, { v: "comprar", label: "Comprar" }, { v: "evolucion", label: "Evolución" }, { v: "tension", label: "Tensión" }, { v: "turismo", label: "Turismo" }] },
   { id: "precios", title: "Precios", icon: "🛒", color: "#f59e0b", tabs: [{ v: "deposito", label: "Depósito" }, { v: "inflacion", label: "Mi inflación" }, { v: "gasto", label: "Calendario" }] },
   { id: "trabajo", title: "Trabajo", icon: "💼", color: "#3b82f6" },
-  { id: "poblacion", title: "Población", icon: "👥", color: "#f43f5e", tabs: [{ v: "piramide", label: "Pirámide" }, { v: "quinta", label: "Tu quinta" }, { v: "vaciado", label: "Vaciado" }] },
+  { id: "poblacion", title: "Población", icon: "👥", color: "#f43f5e", tabs: [{ v: "piramide", label: "Pirámide" }, { v: "quinta", label: "Tu quinta" }, { v: "vaciado", label: "Vaciado" }, { v: "flujos", label: "Migraciones" }] },
   { id: "clima", title: "Clima", icon: "🌡️", color: "#ef4444" },
-  { id: "comparar", title: "Comparar", icon: "⚖️", color: "#0ea5e9" },
+  { id: "comparar", title: "Comparar", icon: "⚖️", color: "#0ea5e9", tabs: [{ v: "huella", label: "Huella" }] },
 ];
 export const VISTAS = BLOCKS.flatMap((b) => (b.tabs ?? []).map((t) => ({ ...t, block: b.id })));
 export const blockOfVista = (v?: string) => VISTAS.find((x) => x.v === v)?.block ?? null;
@@ -33,6 +33,10 @@ export const EXPLORAR: HubItem[] = [
   { href: "/explorar/piramide", title: "La pirámide del tiempo", icon: "👵", desc: "España de 1971 a 2076, año a año.", color: "#f43f5e" },
   { href: "/explorar/calor", title: "Más calor, más mayores", icon: "🌡️", desc: "Días de 35 °C desde 1961 y población mayor.", color: "#ef4444" },
   { href: "/explorar/turismo", title: "Huella del turismo", icon: "🧳", desc: "Pisos turísticos y alquiler, municipio a municipio.", color: "#ec4899" },
+  { href: "/explorar/carrera", title: "La carrera", icon: "🏁", desc: "Provincias y municipios, 1996–hoy, a toda velocidad.", color: "#818cf8" },
+  { href: "/explorar/migraciones", title: "De dónde viene la gente", icon: "🔀", desc: "Quién llega y quién se va, provincia a provincia.", color: "#22d3ee" },
+  { href: "/explorar/espiral", title: "La espiral de los precios", icon: "🌀", desc: "Inflación mes a mes desde 1962.", color: "#f97316" },
+  { href: "/explorar/burbujas", title: "Alquiler en movimiento", icon: "🫧", desc: "Tamaño y alquiler de los municipios, año a año.", color: "#f472b6" },
   { href: "/explorar/comunidades", title: "Tu comunidad", icon: "📊", desc: "Paro, IPC y población frente a España.", color: "#3b82f6" },
 ];
 /** Comparar: un único comparador con tres pestañas. */
