@@ -7,10 +7,10 @@ export type Block = { id: string; title: string; icon: string; color: string; ta
 export const BLOCKS: Block[] = [
   { id: "resumen", title: "Resumen", icon: "✨", color: "#14b8a6" },
   { id: "vivienda", title: "Vivienda", icon: "🏠", color: "#6366f1",
-    tabs: [{ v: "alquilar", label: "Alquilar" }, { v: "comprar", label: "Comprar" }, { v: "evolucion", label: "Evolución" }, { v: "tension", label: "Tensión" }] },
-  { id: "precios", title: "Precios", icon: "🛒", color: "#f59e0b", tabs: [{ v: "deposito", label: "Depósito" }, { v: "inflacion", label: "Mi inflación" }] },
+    tabs: [{ v: "alquilar", label: "Alquilar" }, { v: "comprar", label: "Comprar" }, { v: "evolucion", label: "Evolución" }, { v: "tension", label: "Tensión" }, { v: "turismo", label: "Turismo" }] },
+  { id: "precios", title: "Precios", icon: "🛒", color: "#f59e0b", tabs: [{ v: "deposito", label: "Depósito" }, { v: "inflacion", label: "Mi inflación" }, { v: "gasto", label: "Calendario" }] },
   { id: "trabajo", title: "Trabajo", icon: "💼", color: "#3b82f6" },
-  { id: "poblacion", title: "Población", icon: "👥", color: "#f43f5e", tabs: [{ v: "piramide", label: "Pirámide" }, { v: "quinta", label: "Tu quinta" }] },
+  { id: "poblacion", title: "Población", icon: "👥", color: "#f43f5e", tabs: [{ v: "piramide", label: "Pirámide" }, { v: "quinta", label: "Tu quinta" }, { v: "vaciado", label: "Vaciado" }] },
   { id: "clima", title: "Clima", icon: "🌡️", color: "#ef4444" },
   { id: "comparar", title: "Comparar", icon: "⚖️", color: "#0ea5e9" },
 ];
@@ -32,6 +32,7 @@ export const EXPLORAR: HubItem[] = [
   { href: "/explorar/mapa", title: "España se mueve", icon: "🗺️", desc: "52 provincias, medio siglo, cinco indicadores.", color: "#14b8a6" },
   { href: "/explorar/piramide", title: "La pirámide del tiempo", icon: "👵", desc: "España de 1971 a 2076, año a año.", color: "#f43f5e" },
   { href: "/explorar/calor", title: "Más calor, más mayores", icon: "🌡️", desc: "Días de 35 °C desde 1961 y población mayor.", color: "#ef4444" },
+  { href: "/explorar/turismo", title: "Huella del turismo", icon: "🧳", desc: "Pisos turísticos y alquiler, municipio a municipio.", color: "#ec4899" },
   { href: "/explorar/comunidades", title: "Tu comunidad", icon: "📊", desc: "Paro, IPC y población frente a España.", color: "#3b82f6" },
 ];
 /** Comparar: un único comparador con tres pestañas. */

@@ -240,3 +240,12 @@ a:hover .dv-go span { transform: translateX(4px); }
 .dv-search { border-color: #14b8a6; box-shadow: inset 4px 0 0 #14b8a6, var(--shadow-1); transition: box-shadow .2s, background-color .2s; }
 .dv-search:focus, .dv-search:focus-visible { outline: none; background: var(--surface); box-shadow: inset 4px 0 0 #14b8a6, 0 0 0 3px color-mix(in srgb, #14b8a6 60%, transparent), 0 14px 34px -14px #14b8a6; }
 .dv-page-in { animation: dv-rise .4s cubic-bezier(.2,.8,.2,1) both; }
+
+/* ——— v8: cruces (calendario, turismo, vaciado) ——— */
+.dv-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dv-draw 1.2s cubic-bezier(.3,.7,.2,1) .15s forwards; }
+@keyframes dv-draw { to { stroke-dashoffset: 0; } }
+.dv-pulse { transform-box: fill-box; transform-origin: center; animation: dv-pulse 1.8s ease-out infinite; }
+@keyframes dv-pulse { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.dv-dot { transition: fill .35s, opacity .35s, transform .35s; transform-box: fill-box; transform-origin: center; }
+.dv-dot[data-off="1"] { opacity: .22; transform: scale(.7); }
+@media (prefers-reduced-motion: reduce) { .dv-draw { stroke-dashoffset: 0; } .dv-pulse { display: none; } }
