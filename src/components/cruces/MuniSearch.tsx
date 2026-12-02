@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { muniHref, setPlace } from "@/lib/place";
 
-type Item = { code: string; name: string; prov: string };
+export type Item = { code: string; name: string; prov: string };
 /** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
-export function MuniSearch({ current, path = "/radar", label = "Busca tu municipio" }: { current: string; path?: string; label?: string }) {
+export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void }) {
   const id = useId(); const router = useRouter();
   const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
@@ -19,14 +20,18 @@ export function MuniSearch({ current, path = "/radar", label = "Busca tu municip
     }, 150);
     return () => clearTimeout(t);
   }, [q, open, current]);
-  const pick = (it: Item) => { setOpen(false); setQ(it.name); router.push(`${path}?m=${it.code}`, { scroll: false }); };
+  const pick = (it: Item) => {
+    setOpen(false); setQ(it.name); setPlace({ m: it.code, n: it.name, p: it.code.slice(0, 2) });
+    if (onPick) { onPick(it); return; }
+    router.push(path === "/municipio" ? muniHref(it.code, it.name) : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
+  };
   return (
-    <div className="relative max-w-xl">
+    <div className="relative w-full max-w-xl">
       <label htmlFor={`${id}-i`} className="mb-1 block text-sm text-muted">{label}</label>
       <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list"
         aria-activedescendant={open && items[active] ? `${id}-o-${items[active].code}` : undefined} autoComplete="off" spellCheck={false}
         className="dv-field font-display text-lg font-bold sm:text-2xl" style={{ borderColor: "#14b8a6", boxShadow: "inset 4px 0 0 #14b8a6" }}
-        value={q} placeholder="Escribe al menos dos letras"
+        value={q} placeholder="Logroño, Vigo, Albacete…"
         onFocus={(e) => { e.currentTarget.select(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(e) => {
