@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { weightedInflation, type GroupRate } from "@/lib/inflation";
-import { ContributionBars } from "./charts";
+import { ContributionBars } from "./charts-lazy";
 
 const f1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

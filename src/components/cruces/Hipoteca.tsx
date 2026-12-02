@@ -3,7 +3,7 @@ import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useState } from "react";
 import { ProvincePicker } from "@/components/viz/ProvincePicker";
 import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
-import { CompareLineChart } from "@/components/charts";
+import { CompareLineChart } from "@/components/charts-lazy";
 import { DataTable } from "@/components/DataTable";
 import { MortgageInputs } from "./MortgageInputs";
 import { cuota, supuestosDesdeUrl, SUPUESTOS_BASE, type Supuestos } from "@/lib/cruces/mortgage";

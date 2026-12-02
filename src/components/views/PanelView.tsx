@@ -3,7 +3,7 @@ import { catalog, findCcaa } from "@/lib/catalog";
 import { getPanelData } from "@/lib/data/panel";
 import { AutoSelect } from "@/components/AutoSelect";
 import { SourceNote } from "@/components/SourceNote";
-import { CompareLineChart } from "@/components/charts";
+import { CompareLineChart } from "@/components/charts-lazy";
 import { DataTable } from "@/components/DataTable";
 import { vs } from "@/components/ui";
 import { Stat } from "@/components/Stat";

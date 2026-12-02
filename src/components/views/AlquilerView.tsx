@@ -1,7 +1,7 @@
 import { catalog } from "@/lib/catalog";
 import { getRentData } from "@/lib/data/alquiler";
 import { SourceNote } from "@/components/SourceNote";
-import { CompareLineChart } from "@/components/charts";
+import { CompareLineChart } from "@/components/charts-lazy";
 import { DataTable } from "@/components/DataTable";
 import { Stat } from "@/components/Stat";
 import { ErrorBox } from "@/components/ErrorBox";
