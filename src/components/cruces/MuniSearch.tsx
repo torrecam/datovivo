@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { muniHref, setPlace } from "@/lib/place";
 
 export type Item = { code: string; name: string; prov: string };
 /** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
-/** `vista`: abre esa pestaña de la ficha (p. ej. «comprar»). */
-export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string }) {
-  const id = useId(); const router = useRouter();
+/** `vista`: abre esa pantalla de la ficha (p. ej. «vivienda/comprar»). `keepTab`: dentro de la ficha, conserva la pestaña actual. */
+export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista, keepTab }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string; keepTab?: boolean }) {
+  const id = useId(); const router = useRouter(); const pathname = usePathname();
   const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
   const ctrl = useRef<AbortController | null>(null);
@@ -24,14 +24,15 @@ export function MuniSearch({ current, path = "/municipio", label = "Busca tu mun
   const pick = (it: Item) => {
     setOpen(false); setQ(it.name); setPlace({ m: it.code, n: it.name, p: it.code.slice(0, 2) });
     if (onPick) { onPick(it); return; }
-    router.push(path === "/municipio" ? `${muniHref(it.code, it.name)}${vista && /^[a-z]+$/.test(vista) ? `/${vista}` : ""}` : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
+    const sub = keepTab ? (/^\/municipio\/[^/]+\/([a-z]+(?:\/[a-z]+)?)$/.exec(pathname)?.[1] ?? "") : vista && /^[a-z]+(\/[a-z]+)?$/.test(vista) ? vista : "";
+    router.push(path === "/municipio" ? `${muniHref(it.code, it.name)}${sub ? `/${sub}` : ""}` : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
   };
   return (
     <div className="relative w-full max-w-xl">
       <label htmlFor={`${id}-i`} className="mb-1 block text-sm text-muted">{label}</label>
       <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list"
         aria-activedescendant={open && items[active] ? `${id}-o-${items[active].code}` : undefined} autoComplete="off" spellCheck={false}
-        className="dv-field font-display text-lg font-bold sm:text-2xl" style={{ borderColor: "#14b8a6", boxShadow: "inset 4px 0 0 #14b8a6" }}
+        className="dv-field dv-search font-display text-lg font-bold sm:text-2xl"
         value={q} placeholder="Logroño, Vigo, Albacete…"
         onFocus={(e) => { e.currentTarget.select(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}

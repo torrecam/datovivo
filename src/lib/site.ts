@@ -17,6 +17,14 @@ export const BLOCKS: Block[] = [
 export const VISTAS = BLOCKS.flatMap((b) => (b.tabs ?? []).map((t) => ({ ...t, block: b.id })));
 export const blockOfVista = (v?: string) => VISTAS.find((x) => x.v === v)?.block ?? null;
 export const isVista = (v: unknown): v is string => typeof v === "string" && VISTAS.some((x) => x.v === v);
+/** v7: cada bloque es una pantalla con su ruta (/municipio/[código-nombre]/[bloque]/[pestaña]); el resumen es la raíz.
+ *  `fichaPath("comprar")` → "vivienda/comprar"; `fichaPath("trabajo")` → "trabajo"; otra cosa → null. */
+export function fichaPath(v: unknown): string | null {
+  if (typeof v !== "string") return null;
+  const t = VISTAS.find((x) => x.v === v); if (t) return `${t.block}/${t.v}`;
+  return BLOCKS.some((b) => b.id === v && b.id !== "resumen") ? v : null;
+}
+export const blockById = (id: string) => BLOCKS.find((b) => b.id === id)!;
 
 export type HubItem = { href: string; title: string; icon: string; desc: string; color: string };
 /** Explorar España: un hub de tarjetas grandes, sin submenús. */

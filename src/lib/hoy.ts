@@ -57,7 +57,7 @@ export async function getHoy(): Promise<HoyCard[]> {
   const big = V.munis.filter((m) => (R.munis[m[0]]?.[2] ?? 0) >= 50000).map((m) => ({ m, e: m[3] / (m[8] / 12) })).sort((a, b) => b.e - a.e)[0];
   if (eff.length) out.push({ id: "alq", topic: "Vivienda", color: "#6366f1", title: "Lo que se lleva el alquiler", value: n1.format(med(eff) * 100), unit: "% del ingreso",
     caption: big ? `Mediana de ${n0.format(eff.length)} municipios. Entre los de 50.000 hab. o más, el máximo: ${big.m[1]} (${n1.format(big.e * 100)} %).` : `Mediana de ${n0.format(eff.length)} municipios.`,
-    href: big ? muniHref(big.m[0], big.m[1]) + "#vivienda" : "/municipio?v=alquilar", source: `MIVAU ${V.rentYear} · INE ${V.rentaYear ?? ""}` });
+    href: big ? muniHref(big.m[0], big.m[1]) + "/vivienda" : "/municipio?v=alquilar", source: `MIVAU ${V.rentYear} · INE ${V.rentaYear ?? ""}` });
   // 6 · Población (INE)
   if (panel) {
     const pb = panel.poblacion; const ch = (pb.latest.value / pb.first.value - 1) * 100;
