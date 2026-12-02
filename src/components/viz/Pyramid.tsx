@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { PyramidData } from "@/lib/viz/data";
 import { f0, f1, fM } from "./fmt";
+import { ShareButton, syncUrl } from "./ShareButton";
 
 const GENS = [
   { k: "Anteriores a 1946", a: 0, b: 1945, c: "#8794a8" },
@@ -13,7 +14,7 @@ const GENS = [
   { k: "Alfa y siguientes (2013→)", a: 2013, b: 9999, c: "#c084fc" },
 ];
 const genOf = (by: number) => GENS.findIndex((g) => by >= g.a && by <= g.b);
-const W = 1000, H = 520, CX = 500, PT = 16, PB = 34, HALF = 440;
+const W = 1000, H = 530, CX = 500, PT = 28, PB = 34, HALF = 440;
 const ROW = (H - PT - PB) / 101;
 
 type Props = { data: PyramidData; variant?: "full" | "hero"; projUntil?: number };
@@ -28,6 +29,7 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
   const [mode, setMode] = useState<"gen" | "sex">("gen");
   const [ghost, setGhost] = useState(true);
   const [by, setBy] = useState(1990);
+  const [byTxt, setByTxt] = useState("1990");
   const raf = useRef<number | null>(null);
   const started = useRef(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -37,8 +39,12 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
     if (variant !== "full") return;
     const q = new URLSearchParams(window.location.search);
     const y = Number(q.get("y")); if (y >= Y0 && y <= Y1) setCur(y);
-    const n = Number(q.get("nac")); if (n > 1900 && n < 2080) setBy(n);
+    const n = Number(q.get("nac")); if (n > 1900 && n < 2080) { setBy(n); setByTxt(String(n)); }
+    setReady(true);
   }, [variant, Y0, Y1]);
+  const [ready, setReady] = useState(false);
+  const yrNow = Math.round(Math.min(Math.max(cur, Y0), Y1));
+  useEffect(() => { if (variant === "full" && ready && !playing) syncUrl({ y: yrNow === obsLast ? null : yrNow }); }, [variant, ready, playing, yrNow, obsLast]);
 
   const play = useCallback((from?: number) => {
     let c = from ?? cur; if (c >= Y1 - 0.05) c = Y0;
@@ -119,12 +125,14 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
           <span className="dv-pill" style={{ color: proj ? "var(--viz-warm)" : "var(--accent)" }}>{proj ? "proyección INE" : "dato observado"}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="dv-play" onClick={() => (playing ? stop() : play())}>{playing ? "❚❚ Pausa" : "▶ Reproducir"}</button>
+          <button type="button" className="dv-play" onClick={() => (playing ? stop() : play())} aria-label={playing ? "Pausar la animación" : `Reproducir de ${Y0} a ${Y1}`}>{playing ? "❚❚ Pausa" : "▶ Reproducir"}</button>
           {variant === "full" ? (
             <>
-              <button type="button" className="dv-chip" aria-pressed={mode === "gen"} onClick={() => setMode("gen")}>Por generación</button>
-              <button type="button" className="dv-chip" aria-pressed={mode === "sex"} onClick={() => setMode("sex")}>Por sexo</button>
-              <button type="button" className="dv-chip" aria-pressed={ghost} onClick={() => setGhost(!ghost)}>Contorno {obsLast}</button>
+              <span role="group" aria-label="Color de las barras" className="inline-flex gap-1 rounded-full border border-border p-0.5">
+                <button type="button" className="dv-chip border-0" aria-pressed={mode === "gen"} onClick={() => setMode("gen")}>Por generación</button>
+                <button type="button" className="dv-chip border-0" aria-pressed={mode === "sex"} onClick={() => setMode("sex")}>Por sexo</button>
+              </span>
+              <button type="button" className="dv-chip" aria-pressed={ghost} onClick={() => setGhost(!ghost)}>{ghost ? "✓ " : ""}Contorno {obsLast}</button>
             </>
           ) : null}
         </div>
@@ -135,14 +143,14 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
         {[100000, 200000, 300000, 400000].filter((v) => v < MAX).map((v) => [-1, 1].map((s) => (
           <g key={`${v}${s}`}>
             <line x1={CX + s * mm(v)} x2={CX + s * mm(v)} y1={PT} y2={H - PB} stroke="currentColor" opacity={0.1} />
-            <text className="dv-xl" x={CX + s * mm(v)} y={H - PB + 16} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.55}>{v / 1000} mil</text>
+            <text className={v % 200000 ? "dv-xl" : "dv-xl2"} x={CX + s * mm(v)} y={H - PB + 16} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.55}>{v / 1000} mil</text>
           </g>
         )))}
         {Array.from({ length: 11 }, (_, k) => k * 10).map((a) => [-1, 1].map((s) => (
           <text key={`${a}${s}`} x={CX + s * (HALF + 8)} y={H - PB - (a + 0.5) * ROW + 4} textAnchor={s < 0 ? "end" : "start"} fontSize={11} fill="currentColor" opacity={0.6}>{a === 100 ? "100+" : `${a} a.`}</text>
         )))}
-        <text x={CX - HALF} y={11} fontSize={12} fontWeight={700} fill="currentColor" opacity={0.7}>← Hombres</text>
-        <text x={CX + HALF} y={11} textAnchor="end" fontSize={12} fontWeight={700} fill="currentColor" opacity={0.7}>Mujeres →</text>
+        <text x={CX - HALF} y={20} fontSize={12} fontWeight={700} fill="currentColor" opacity={0.7}>← Hombres</text>
+        <text x={CX + HALF} y={20} textAnchor="end" fontSize={12} fontWeight={700} fill="currentColor" opacity={0.7}>Mujeres →</text>
         {Array.from({ length: 101 }, (_, a) => {
           const birth = yr - a, gi = genOf(birth), fut = birth > obsLast;
           const cm = mode === "gen" ? GENS[gi].c : "#38bdf8", cw = mode === "gen" ? GENS[gi].c : "#f472b6";
@@ -171,7 +179,8 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
           <i className="absolute inset-y-0 left-0 opacity-60" style={{ width: `${pct(Math.min(obsLast, Y1))}%`, background: "linear-gradient(90deg,var(--accent),var(--series-b))" }} />
           {Y1 > obsLast ? <i className="absolute inset-y-0 right-0 opacity-60" style={{ left: `${pct(obsLast)}%`, background: "repeating-linear-gradient(45deg,var(--viz-warm) 0 5px,transparent 5px 10px)" }} /> : null}
         </div>
-        <input type="range" min={Y0} max={Y1} step={0.01} value={y} aria-label="Año" className="relative w-full"
+        <input type="range" min={Y0} max={Y1} step={0.01} value={y} aria-label="Año" aria-valuetext={`${yr}${proj ? ", proyección" : ""}`} className="relative w-full"
+          onKeyDown={(e) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown"].includes(e.key)) { e.preventDefault(); stop(); const d = e.key === "PageUp" ? 10 : e.key === "PageDown" ? -10 : e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1; setCur(Math.min(Y1, Math.max(Y0, Math.round(y) + d))); } }}
           onChange={(e) => { stop(); setCur(Number(e.target.value)); }} />
       </div>
       <div className="relative mx-1 h-4 font-mono text-[11px] text-faint" aria-hidden="true">
@@ -210,7 +219,7 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
             <p className="dv-eyebrow">Tu generación</p>
             <h2 className="font-display mt-1 text-2xl font-bold tracking-tight">¿Dónde estás tú en esta pirámide?</h2>
             <label className="mt-3 flex items-center gap-3 text-sm text-muted">Año de nacimiento
-              <input type="number" min={1920} max={2076} value={by} onChange={(e) => setBy(Number(e.target.value) || 1990)} className="dv-field w-28" />
+              <input type="text" inputMode="numeric" maxLength={4} value={byTxt} onChange={(e) => { const t = e.target.value.replace(/\D/g, ""); setByTxt(t); const v = Number(t); if (t.length === 4 && v >= 1900 && v <= 2076) setBy(v); }} className="dv-field w-28" />
             </label>
             <p className="mt-3 text-[15px] text-muted">
               {age < 0 ? <>En <b className="text-text">{yr}</b> todavía no has nacido: naces en {by}.</>
@@ -232,6 +241,9 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
               );
             })() : null}
             {hito ? <button type="button" className="btn-ghost mt-3" onClick={() => { stop(); setCur(hito); }}>Ir a {hito}</button> : null}
+          </div>
+          <div className="md:col-span-2">
+            <ShareButton title={`España en ${yr}: la pirámide de población · DatoVivo`} label={`Compartir la pirámide de ${yr}`} className="dv-chip" />
           </div>
         </div>
       ) : (
