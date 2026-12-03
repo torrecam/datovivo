@@ -18,6 +18,8 @@ export default function Privacidad() {
       <h2>Qué datos tratamos y para qué</h2>
       <ul>
         <li><strong>Consultar la web:</strong> no pedimos registro, no usamos cookies de seguimiento ni analítica de terceros. Solo guardamos en tu navegador (localStorage) si prefieres el modo claro u oscuro.</li>
+        <li><strong>Tu historia en datos:</strong> las respuestas del recorrido (municipio, año de nacimiento o edad, si vives de alquiler o en propiedad y cuánto pagas, a qué te dedicas y si tienes hijos) se procesan solo en tu navegador. Al servidor únicamente se le pide el municipio elegido, para descargar sus datos públicos; el resto nunca sale de tu dispositivo. Solo si marcas «Recordar mis respuestas», se guardan en el almacenamiento local de tu navegador (localStorage, clave <code>pw-perfil</code>), y puedes borrarlas desde el último paso del recorrido o limpiando los datos del sitio. La imagen para compartir también se genera en tu navegador. El enlace que compartes solo incluye el código del municipio, nunca tus respuestas.</li>
+        <li><strong>Municipio guardado:</strong> si eliges un municipio en el buscador de la ficha, se recuerda en tu navegador (localStorage) para ofrecerte volver a él; puedes olvidarlo con el botón «Olvidar».</li>
         <li><strong>Alertas por email:</strong> tu dirección de email, la serie y la condición de la alerta, la fecha y versión del consentimiento, y la fecha del último aviso. Sirven únicamente para enviarte los avisos que pides.</li>
       </ul>
       <h2>Base jurídica</h2>
