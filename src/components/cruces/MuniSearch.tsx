@@ -6,7 +6,7 @@ import { muniHref, setPlace } from "@/lib/place";
 export type Item = { code: string; name: string; prov: string };
 /** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
 /** `vista`: abre esa pantalla de la ficha (p. ej. «vivienda/comprar»). `keepTab`: dentro de la ficha, conserva la pestaña actual. */
-export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista, keepTab }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string; keepTab?: boolean }) {
+export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista, keepTab, remember = true, autoFocus = false }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string; keepTab?: boolean; remember?: boolean; autoFocus?: boolean }) {
   const id = useId(); const router = useRouter(); const pathname = usePathname();
   const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
@@ -22,7 +22,7 @@ export function MuniSearch({ current, path = "/municipio", label = "Busca tu mun
     return () => clearTimeout(t);
   }, [q, open, current]);
   const pick = (it: Item) => {
-    setOpen(false); setQ(it.name); setPlace({ m: it.code, n: it.name, p: it.code.slice(0, 2) });
+    setOpen(false); setQ(it.name); if (remember) setPlace({ m: it.code, n: it.name, p: it.code.slice(0, 2) });
     if (onPick) { onPick(it); return; }
     const sub = keepTab ? (/^\/municipio\/[^/]+\/([a-z]+(?:\/[a-z]+)?)$/.exec(pathname)?.[1] ?? "") : vista && /^[a-z]+(\/[a-z]+)?$/.test(vista) ? vista : "";
     router.push(path === "/municipio" ? `${muniHref(it.code, it.name)}${sub ? `/${sub}` : ""}` : `${path}?m=${it.code}`, { scroll: path !== "/municipio" ? false : true });
@@ -30,7 +30,7 @@ export function MuniSearch({ current, path = "/municipio", label = "Busca tu mun
   return (
     <div className="relative w-full max-w-xl">
       <label htmlFor={`${id}-i`} className="mb-1 block text-sm text-muted">{label}</label>
-      <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list"
+      <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list" autoFocus={autoFocus}
         aria-activedescendant={open && items[active] ? `${id}-o-${items[active].code}` : undefined} autoComplete="off" spellCheck={false}
         className="dv-field dv-search font-display text-lg font-bold sm:text-2xl"
         value={q} placeholder="Logroño, Vigo, Albacete…"
