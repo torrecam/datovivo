@@ -7,6 +7,8 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-border bg-surface pb-4">
       <div className="dv-shell py-7 text-sm text-muted">
         <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <Link className={lk} href="/tu-historia">✨ Tu historia</Link>
+          <Link className={lk} href="/hoy">Explorar todo</Link>
           <Link className={lk} href="/municipio">📍 Tu municipio</Link>
           <Link className={lk} href="/explorar">Explorar España</Link>
           <Link className={lk} href="/comparar">Comparar</Link>

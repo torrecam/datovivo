@@ -53,8 +53,7 @@ export const COMPARAR: HubItem[] = [
 ];
 
 export const NAV = [
-  { href: "/explorar", title: "Explorar España", color: "#14b8a6" },
-  { href: "/comparar", title: "Comparar", color: "#0ea5e9" },
+  { href: "/explorar", title: "Explorar", color: "#14b8a6" },
 ];
 
 /** Migas y color de cada destino. */
@@ -67,4 +66,4 @@ export function sectionOf(href: string): { title: string; color: string; href: s
 }
 
 /** Vistas indexables (además de las 8.135 fichas). */
-export const VIEWS = ["/", "/municipio", "/explorar", ...EXPLORAR.map((i) => i.href), ...COMPARAR.map((i) => i.href), "/alertas", "/metodologia", "/aviso-legal", "/privacidad"];
+export const VIEWS = ["/", "/tu-historia", "/hoy", "/municipio", "/explorar", ...EXPLORAR.map((i) => i.href), ...COMPARAR.map((i) => i.href), "/alertas", "/metodologia", "/aviso-legal", "/privacidad"];
