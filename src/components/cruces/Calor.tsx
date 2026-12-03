@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Kpi, How } from "@/components/ui";
 import { ProvincePicker } from "@/components/viz/ProvincePicker";
 import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
-import { HeatStripes } from "./Bars";
+import { HeatRise } from "@/components/v10/HeatRise";
 import { getPlace } from "@/lib/place";
 
 type P = { cap: string; d35a: number; d35b: number; n20a: number; n20b: number; d40b: number; series: number[]; pop: number; pct65: number | null; pct80: number | null; pop80: number };
@@ -44,7 +44,7 @@ export function Calor({ data }: { data: CalorProps }) {
       <section className="card mt-4 p-4 sm:p-5" aria-labelledby="cl-st">
         <h2 id="cl-st" className="font-display text-xl font-bold tracking-tight">{x.cap}: un verano por barra</h2>
         <p className="text-sm text-muted">Días de 35 °C o más cada año, de {data.first} a {data.last}.</p>
-        <HeatStripes series={x.series} first={data.first} label={`Días con máxima de 35 °C o más en ${x.cap} cada año`} />
+        <HeatRise key={sel} series={x.series} first={data.first} cap={x.cap} />
         <How>Temperatura máxima y mínima diarias del reanálisis ERA5 (Copernicus) en la celda de unos 25 km que contiene la capital, servidas por Open-Meteo. Un reanálisis suaviza los extremos: los recuentos pueden ser algo menores que en un observatorio de AEMET, pero la tendencia es comparable.</How>
       </section>
 

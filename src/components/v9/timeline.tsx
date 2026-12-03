@@ -3,23 +3,25 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Reloj de animación con requestAnimationFrame: t continuo de 0 a n-1 (60 fps), play/pausa y arrastre.
  *  Arranca solo al entrar en pantalla; con «reducir movimiento» se queda en el último fotograma. */
-export function useTimeline(n: number, { stepMs = 600, autoplay = true }: { stepMs?: number; autoplay?: boolean } = {}) {
-  const [t, setT] = useState(n - 1); const [playing, setPlaying] = useState(false);
+export function useTimeline(n: number, { stepMs = 600, autoplay = true, loop = false }: { stepMs?: number; autoplay?: boolean; loop?: boolean } = {}) {
+  const [t, setT] = useState(n - 1); const [playing, setPlaying] = useState(false); const [vis, setVis] = useState(true);
   const ref = useRef<HTMLDivElement>(null); const tRef = useRef(n - 1); const started = useRef(false);
   const set = useCallback((v: number) => { const c = Math.max(0, Math.min(n - 1, Number.isFinite(v) ? v : n - 1)); tRef.current = c; setT(c); }, [n]);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !vis) return;
     let raf = 0, last = performance.now();
     const tick = (now: number) => {
       const nt = Math.min(n - 1, tRef.current + Math.max(0, now - last) / stepMs); last = now; set(nt);
-      if (nt >= n - 1) { setPlaying(false); return; }
+      if (nt >= n - 1) { if (loop) { raf = window.setTimeout(() => { set(0); last = performance.now(); raf = requestAnimationFrame(tick); }, 1800) as unknown as number; return; } setPlaying(false); return; }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
-  }, [playing, n, stepMs, set]);
+    raf = requestAnimationFrame(tick); return () => { cancelAnimationFrame(raf); clearTimeout(raf); };
+  }, [playing, vis, n, stepMs, set, loop]);
   useEffect(() => {
-    if (!autoplay || !ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started.current) { started.current = true; set(0); setPlaying(true); io.disconnect(); } }, { threshold: 0.35 });
+    if (!ref.current || !("IntersectionObserver" in window)) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Arranca al entrar en pantalla y se detiene (sin perder el punto) cuando sale: nada se anima fuera de la vista.
+    const io = new IntersectionObserver(([e]) => { setVis(e.isIntersecting); if (autoplay && !reduce && e.intersectionRatio >= 0.3 && !started.current) { started.current = true; set(0); setPlaying(true); } }, { threshold: [0, 0.3, 0.6] });
     io.observe(ref.current); return () => io.disconnect();
   }, [autoplay, set]);
   const toggle = () => { if (!playing && tRef.current >= n - 1) set(0); setPlaying((p) => !p); };

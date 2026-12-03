@@ -3,7 +3,7 @@ import { getPlace } from "@/lib/place";
 import { useEffect, useMemo, useState } from "react";
 import { ProvincePicker } from "@/components/viz/ProvincePicker";
 import { ShareButton, syncUrl } from "@/components/viz/ShareButton";
-import { CompareLineChart } from "@/components/charts-lazy";
+import { AnimLines } from "@/components/v10/AnimLines";
 import { DataTable } from "@/components/DataTable";
 import { MortgageInputs } from "./MortgageInputs";
 import { cuota, supuestosDesdeUrl, SUPUESTOS_BASE, type Supuestos } from "@/lib/cruces/mortgage";
@@ -121,9 +121,8 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
           {cheaper.length ? ` La cuota fue más baja que el alquiler en ${cheaper.length} de ${rows.length} años (${cheaper[0]}${cheaper.length > 1 ? `–${cheaper[cheaper.length - 1]}` : ""}).` : " El alquiler fue más barato todos los años."}
           {first && now && ipcG0 && ipcG1 ? ` Desde ${first.y}, la cuota ha cambiado un ${n1.format((now.cuota / first.cuota - 1) * 100)} %, el alquiler un ${n1.format((now.alq / first.alq - 1) * 100)} % y los precios en general (IPC) un ${n1.format((ipcG1 / ipcG0 - 1) * 100)} %.` : ""}
         </p>
-        <CompareLineChart data={rows.map((r) => ({ year: r.est ? `${r.y}*` : String(r.y), cuota: Math.round(r.cuota), alquiler: Math.round(r.alq) }))} xKey="year" decimals={0} unit="€/mes"
-          series={[{ key: "cuota", name: "Cuota de la hipoteca", color: "var(--viz-warm)" }, { key: "alquiler", name: "Alquiler", color: "var(--series-a)", dashed: true }]}
-          ariaLabel={`Cuota de hipoteca frente a alquiler en ${P.n} de ${first?.y} a ${now?.y}`} />
+        <div className="mt-3"><AnimLines labels={rows.map((r) => (r.est ? `${r.y}*` : String(r.y)))} digits={0} unit=" €" stepMs={420} label={`Cuota de hipoteca frente a alquiler en ${P.n} de ${first?.y} a ${now?.y}, en euros al mes`}
+          series={[{ name: "Cuota hipoteca", color: "var(--viz-warm)", v: rows.map((r) => Math.round(r.cuota)) }, { name: "Alquiler", color: "var(--series-a)", dashed: true, v: rows.map((r) => Math.round(r.alq)) }]} /></div>
         <p className="mt-1 text-[12.5px] text-faint">* Alquiler estimado con el IPC de alquiler de vivienda (SERPAVI llega hasta {data.rentYear}). El último año usa el Euríbor de tus supuestos.</p>
         <DataTable caption={`Hipoteca y alquiler en ${P.n}, por año`} columns={["Año", "Valor tasado (€/m²)", "Euríbor medio (%)", "Cuota (€/mes)", "Alquiler (€/mes)"]}
           rows={rows.map((r) => [r.est ? `${r.y}*` : r.y, n0.format(r.tas), n1.format(r.eur), n0.format(r.cuota), n0.format(r.alq)])} />
