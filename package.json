@@ -22,7 +22,9 @@
     "vaciado:data": "node scripts/build-v8.mjs vaciado",
     "test:v8": "node scripts/check-v8.mjs",
     "v9:data": "node scripts/build-v9.mjs",
-    "test:v9": "node scripts/check-v9.mjs"
+    "test:v9": "node scripts/check-v9.mjs",
+    "v10:data": "node scripts/build-v10.mjs",
+    "test:v10": "node scripts/check-v10.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

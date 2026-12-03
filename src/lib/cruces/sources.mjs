@@ -46,6 +46,14 @@ export const SOURCES = {
     url: "https://open-meteo.com/en/docs/historical-weather-api",
     license: "Creative Commons Atribución 4.0 (CC BY 4.0); API gratuita solo para uso no comercial. Contiene información modificada del Copernicus Climate Change Service", licenseUrl: "https://open-meteo.com/en/licence",
   },
+  wikidata: {
+    short: "Wikidata", org: "Wikidata (Fundación Wikimedia)", name: "Coordenadas de los municipios (propiedades P625 y P772, código INE)",
+    url: "https://www.wikidata.org/wiki/Property:P772", license: "Dominio público (CC0 1.0)", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+  },
+  ign: {
+    short: "IGN", org: "Instituto Geográfico Nacional (IGN)", name: "Unidades administrativas: límites de provincias (WFS INSPIRE, simplificado)",
+    url: "https://www.ign.es/wfs-inspire/unidades-administrativas", license: "Creative Commons Atribución 4.0 (CC BY 4.0), scne.es", licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.es",
+  },
   ine: {
     short: "INE", org: "Instituto Nacional de Estadística (INE)", name: "Atlas de Distribución de Renta de los Hogares, Padrón continuo e IPC",
     url: "https://www.ine.es", license: "Reutilización citando la fuente (aviso legal del INE)", licenseUrl: "https://www.ine.es/aviso_legal",
