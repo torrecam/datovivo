@@ -10,10 +10,10 @@ export default function Metodologia() {
       <h2>Cómo está organizada la web</h2>
       <p>
         Todo parte de la <strong>ficha de tu municipio</strong> (<code>/municipio/código-nombre</code>), con siete pestañas, cada una en su propia pantalla:
-        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión · Turismo), Precios (Depósito · Mi inflación · Calendario), Trabajo, Población (Pirámide · Tu quinta · Vaciado · Migraciones), Clima y Comparar (Huella).
+        Resumen (la de entrada), Vivienda (Alquilar · Comprar · Evolución · Tensión · Turismo), Precios (Depósito · Mi inflación · Calendario), Trabajo, Población (Pirámide · Tu quinta · Vaciado · Migraciones), Clima y Comparar (Huella). Cada bloque abre con una gráfica animada: la línea de vida del municipio (Resumen), alquiler en movimiento de su provincia (Vivienda), la espiral del IPC (Precios), el río del empleo de su provincia (Trabajo), el reloj de la población (Población), el calor que sube (Clima) y su huella (Comparar).
         Cada pestaña y subpestaña tiene su dirección (<code>/municipio/código-nombre/vivienda/comprar</code>…) y solo carga lo que necesita.
         Las direcciones de la versión anterior (<code>/municipio/código-nombre/comprar</code>…) redirigen (301) a la nueva. Lo que no depende de un municipio está en <strong>Explorar España</strong>
-        (mapa provincial, pirámide, calor, huella del turismo, la carrera, migraciones, espiral de la inflación, alquiler en movimiento y panel por comunidad) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
+        (arriba, «En movimiento» con las gráficas animadas; debajo, todo por temas: Población, Vivienda, Precios, Trabajo y Clima, con el distintivo ▶ en las animadas) y en <strong>Comparar</strong> (cara a cara entre provincias, municipio gemelo y tu región en Europa).
         Las direcciones antiguas (<code>/cuanto-cuesta</code>, <code>/hipoteca</code>, <code>/alquiler</code>, <code>/deposito</code>, <code>/inflacion</code>, <code>/tu-vida</code>,
         <code>/panel</code>, <code>/piramide</code>, <code>/calor</code>, <code>/mapa</code>, <code>/cara-a-cara</code>, <code>/europa</code>, <code>/duelo</code> y <code>/radar</code>)
         redirigen de forma permanente (301) a su nuevo sitio conservando los parámetros.
@@ -156,6 +156,18 @@ export default function Metodologia() {
         <strong> Alquiler en movimiento</strong>: habitantes (padrón, escala logarítmica) frente al alquiler mediano de vivienda colectiva (SERPAVI, MIVAU) de cada municipio, 2011–último año; si falta un año se mantiene el valor más cercano.
         <strong> Huella</strong> (ficha · Comparar): percentil del municipio entre todos los de España en renta por hogar, alquiler, esfuerzo del alquiler, paro registrado por 100 habitantes, % de viviendas turísticas, variación del padrón desde 1996 y empresas por 1.000 habitantes.
         Sustituciones: la pirámide animada y el mapa provincial animado ya existían (La pirámide del tiempo, España se mueve), así que no se duplican; no hay un mapa municipal de La Rioja porque DatoVivo no incluye geometrías municipales con licencia verificada.
+      </p>
+      <p>
+        <strong>v10 · España, punto a punto</strong>: cada municipio es un punto (área proporcional a los habitantes, color según el cambio frente a 1996) con el padrón de cada año (INE, tabla 29005).
+        Las coordenadas son las de Wikidata (propiedades P625 y P772, dominio público CC0), proyectadas igual que los límites provinciales del IGN (CC BY 4.0). Para que el mapa pese poco, el navegador recibe el padrón del último año exacto
+        y, para los demás años, la proporción frente a él redondeada (error máximo ±1,6 %); los recuentos que se leen («municipios con menos habitantes que en 1996») se calculan en el servidor con las cifras exactas.
+        <strong> El río del empleo</strong>: ocupados por sector económico (agricultura, industria, construcción y servicios) de la Encuesta de Población Activa, por provincia y trimestre desde 2008 (INE, tabla 65354), como un stream graph centrado.
+        <strong> El reloj de la población</strong>: nacimientos de la Estimación Mensual de Nacimientos (INE, tabla 46682) y defunciones de la Estimación del número de defunciones (EDeS, tabla 62278) de los últimos 12 meses publicados,
+        repartidos de forma uniforme en el tiempo: «nace un bebé cada…» es el ritmo medio, no un registro en directo; «hoy» cuenta desde las 0:00 de Madrid.
+        <strong> La línea de vida</strong> (ficha · Resumen): padrón desde 1996, alquiler SERPAVI desde 2011, paro registrado de los últimos 24 meses y empresas del DIRCE; cada capítulo se dibuja al ritmo del desplazamiento.
+        <strong> El calor sube</strong> (ficha · Clima y Explorar · calor): los días de 35 °C de cada año aparecen uno a uno con la media de los 30 años anteriores. El paro de la ficha · Trabajo se dibuja ahora en el tiempo (índice 100 = primer mes).
+        Todas las animadas tienen modo <em>Presentación</em> (pantalla completa) e <em>Imagen</em> (PNG con título y fuente, generado en tu navegador), se montan solo al acercarse a la pantalla y se detienen fuera de ella.
+        Copias de respaldo con <code>npm run v10:data</code>; la EPA y las estimaciones mensuales se consultan con revalidación diaria y se guardan reducidas porque las tablas superan los 2 MB.
       </p>
       <h2>Tu región en Europa <small>(Comparar)</small></h2>
       <p>

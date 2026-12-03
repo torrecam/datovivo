@@ -1,6 +1,9 @@
 import { fichaMeta, loadFicha, resolve, type SlugParams, n0, n3 } from "@/lib/ficha-ctx";
 import { BlockHead } from "@/components/ficha/BlockHead";
 import { Kpi, How } from "@/components/ui";
+import { Stage } from "@/components/v10/Stage";
+import { Spiral } from "@/components/v9/Spiral";
+import { getIpc } from "@/lib/cruces/v9-data";
 
 export const revalidate = 1800;
 type Props = { params: SlugParams };
@@ -10,9 +13,11 @@ export default async function Precios({ params }: Props) {
   const { slug } = await params;
   const { base, code } = resolve(slug, "precios");
   const { name, V, F, provName, viv, fuel, fuelS } = await loadFicha(code);
+  const ipc = await getIpc();
   return (
     <>
       <BlockHead id="precios" base={base} lead="Lo que cuesta el día a día aquí." />
+      <Stage title="La espiral de los precios · España" source={`INE, IPC general, tasa anual (serie IPC290750), ${ipc.s[0][0].slice(0, 4)}–${ipc.s.at(-1)![0].slice(0, 4)}`} color="#f59e0b" hero className="mb-5"><Spiral s={ipc.s} /></Stage>
           <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.2fr]">
             <div className="grid grid-cols-2 gap-3">
               <Kpi size="md" icon="💶" label={`Renta neta por hogar (${V.rentaYear})`} value={viv ? n0.format(viv[8]) : "—"} unit="€" />

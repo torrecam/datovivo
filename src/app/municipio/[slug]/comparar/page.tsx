@@ -5,6 +5,7 @@ import { provinciaNames } from "@/lib/catalog";
 import { muniHref } from "@/lib/place";
 import { Kpi, How, vs } from "@/components/ui";
 import { GEMELO_FEATS, GEMELO_MIN_POP, PROV_NUTS2 } from "@/lib/cruces/ficha";
+import { HuellaHero } from "@/components/v10/HuellaHero";
 
 export const revalidate = 1800;
 type Props = { params: SlugParams };
@@ -17,6 +18,7 @@ export default async function Comparar({ params }: Props) {
   return (
     <>
       <BlockHead id="comparar" base={base} lead="Municipios que se le parecen y su región frente a Europa." />
+      <div className="mb-5"><HuellaHero code={code} name={name} /></div>
         <div className="card p-5">
           <h3 className="font-display text-lg font-bold">🪞 Su municipio gemelo</h3>
           {twins.length ? (

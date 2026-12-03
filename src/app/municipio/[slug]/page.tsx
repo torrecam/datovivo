@@ -5,6 +5,9 @@ import { monthShort } from "@/lib/cruces/format";
 import { GEMELO_MIN_POP } from "@/lib/cruces/ficha";
 import Link from "next/link";
 import { BLOCKS } from "@/lib/site";
+import { Stage } from "@/components/v10/Stage";
+import { LifeLine } from "@/components/v10/LifeLine";
+import { lifeChapters } from "@/lib/cruces/v10-data";
 
 const TEASER: Record<string, string> = { vivienda: "Alquilar, comprar, evolución y tensión", precios: "Gasolineras más baratas, depósito y tu inflación", trabajo: "Paro mes a mes, por edad y sector", poblacion: "Pirámide y tu quinta", clima: "Días de 35 °C desde 1961", comparar: "Gemelos y tu región en Europa" };
 
@@ -16,8 +19,10 @@ export default async function Resumen({ params }: Props) {
   const { slug } = await params;
   const { base, code, name } = resolve(slug, "");
   const { R, F, provName, L, last, per100, esPer100, viv, inc, price, q, esRent, esRenta, fuel, k, twins, yoy } = await loadFicha(code);
+  const life = lifeChapters(code);
   return (
     <>
+      {life.length ? <Stage title={`La línea de vida de ${name}`} source="INE (padrón, DIRCE) · MIVAU (SERPAVI) · SEPE" color="#14b8a6" hero className="mb-6"><LifeLine chapters={life} grid /></Stage> : null}
       <section aria-label="Resumen" className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi color={COL.casa} icon="🏠" label="Alquiler mediano" value={viv ? n0.format(viv[3]) : "—"} unit={viv ? "€/mes" : undefined} href={`${base}/vivienda`}
           delta={viv ? vs(viv[3], esRent, "la mediana") : null} hint={viv && inc ? `${n1.format((viv[3] / inc) * 100)} % de lo que ingresa un hogar` : "SERPAVI no publica dato aquí"} />

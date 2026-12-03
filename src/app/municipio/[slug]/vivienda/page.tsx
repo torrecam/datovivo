@@ -3,6 +3,9 @@ import { BlockHead } from "@/components/ficha/BlockHead";
 import { CompareLineChart } from "@/components/charts-lazy";
 import { SUPUESTOS_BASE } from "@/lib/cruces/mortgage";
 import { Kpi, How } from "@/components/ui";
+import { Stage } from "@/components/v10/Stage";
+import { Bubbles } from "@/components/v9/Bubbles";
+import { bubbleData } from "@/lib/cruces/v9-data";
 
 export const revalidate = 1800;
 type Props = { params: SlugParams };
@@ -13,9 +16,11 @@ export default async function Vivienda({ params }: Props) {
   const { base, code } = resolve(slug, "vivienda");
   const { name, V, hist, provName, viv, inc, e, t, price, histYears } = await loadFicha(code);
   const rentHist = histYears.map((y) => hist![y]);
+  const bub = bubbleData(code.slice(0, 2)); const inBub = bub.pts.some((x) => x.c === code);
   return (
     <>
       <BlockHead id="vivienda" base={base} lead="Alquilar o comprar, frente a lo que ingresa un hogar." />
+      {bub.pts.length >= 3 ? <Stage title={`Alquiler en movimiento · ${provName}`} source={`MIVAU (SERPAVI) · INE (padrón), ${bub.years[0]}–${bub.years.at(-1)}`} color="#6366f1" hero className="mb-5"><Bubbles years={bub.years} pts={bub.pts} hl={inBub ? code : undefined} label={`Habitantes y alquiler de los municipios de ${provName}`} />{inBub ? null : <p className="mt-2 text-[13px] text-muted">{name} no tiene alquiler publicado todos los años; se muestran los municipios de su provincia.</p>}</Stage> : null}
       {viv && inc ? (
           <div className="card p-5">
             <div className="grid gap-4 sm:grid-cols-3">

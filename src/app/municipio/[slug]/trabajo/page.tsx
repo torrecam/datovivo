@@ -1,7 +1,10 @@
 import { fichaMeta, loadFicha, resolve, type SlugParams, n0, n2, cnt, ok } from "@/lib/ficha-ctx";
 import { BlockHead } from "@/components/ficha/BlockHead";
 import Link from "next/link";
-import { CompareLineChart } from "@/components/charts-lazy";
+import { AnimLines } from "@/components/v10/AnimLines";
+import { EmpleoView } from "@/components/v10/EmpleoView";
+import { CrossSource } from "@/components/cruces/CrossSource";
+import { getEmpleo } from "@/lib/cruces/v10-data";
 import { DataTable } from "@/components/DataTable";
 import { PROV_CCAA } from "@/lib/viz/data";
 import { How } from "@/components/ui";
@@ -16,16 +19,16 @@ export default async function Trabajo({ params }: Props) {
   const { slug } = await params;
   const { base, code } = resolve(slug, "trabajo");
   const { name, R, prov, paro, bd, sec, provName, P, L, last, per100, esPer100, provPer100 } = await loadFicha(code);
+  const E = await getEmpleo();
   const firstOk = paro.findIndex(ok); const idx = (s: (number | null)[], i: number) => { const b = s.find(ok); return ok(s[i]) && b ? Math.round((s[i]! / b) * 1000) / 10 : null; };
   return (
     <>
       <BlockHead id="trabajo" base={base} lead="Paro registrado y a qué se dedicaban." />
+      <div className="mb-5"><EmpleoView p={prov} hero sources={false} /></div>
         <div className="card p-5">
           <p className="text-[15px]"><b className="dv-bignum text-2xl">{cnt(last)}</b> parados registrados en {monthLabel(R.months[L])} · <b>{per100 != null ? n2.format(per100) : "—"}</b> por 100 habitantes (provincia {provPer100 != null ? n2.format(provPer100) : "—"}, España {n2.format(esPer100)})</p>
-          <CompareLineChart xKey="mes" decimals={1} height={240}
-            data={R.months.map((mo, i) => ({ mes: monthShort(mo), muni: idx(paro, i), prov: P ? idx(P.paro, i) : null, es: idx(R.es.paro, i) }))}
-            series={[{ key: "muni", name, color: "var(--series-a)" }, { key: "prov", name: provName, color: "var(--series-b)", dashed: true }, { key: "es", name: "España", color: "var(--viz-warm)", dashed: true }]}
-            ariaLabel={`Paro registrado en ${name}, ${provName} y España, índice base 100`} />
+          <div className="mt-3"><AnimLines labels={R.months.map((mo) => monthShort(mo))} base={100} digits={1} label={`Paro registrado en ${name}, ${provName} y España, índice base 100`}
+            series={[{ name, color: "#3b82f6", v: R.months.map((_, i) => idx(paro, i)) }, ...(P ? [{ name: provName, color: "#a78bfa", v: R.months.map((_, i) => idx(P.paro, i)), dashed: true }] : []), { name: "España", color: "#f59e0b", v: R.months.map((_, i) => idx(R.es.paro, i)), dashed: true }]} /></div>
           <DataTable caption={`Paro registrado en ${name}`} columns={["Mes", name, provName, "España"]}
             rows={R.months.map((mo, i) => [monthLabel(mo), cnt(paro[i]), P ? n0.format(P.paro[i]) : "—", n0.format(R.es.paro[i])]).reverse()} />
           {bd && sec ? (
@@ -37,6 +40,7 @@ export default async function Trabajo({ params }: Props) {
           <p className="mt-3 text-sm font-semibold"><Link href={`/explorar/comunidades?ccaa=${PROV_CCAA[prov] ?? "00"}`} className="text-accent">Tasa de paro (EPA), IPC y población de tu comunidad →</Link></p>
           <How>Índice base 100 = {firstOk >= 0 ? monthLabel(R.months[firstOk]) : "primer mes"}. Paro registrado del SEPE (demandantes inscritos el último día del mes), no la tasa de paro de la EPA. «Por 100 habitantes» usa toda la población empadronada. El SEPE oculta los valores menores de 5 («&lt;5»).</How>
         </div>
+      <CrossSource sources={[{ key: "ine", name: "Encuesta de Población Activa: ocupados por sector económico y provincia (tabla 65354)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=65354", period: `${E.q[0]} a ${E.q.at(-1)}`, fetchedAt: E.fetchedAt, live: E.live }]} notes={["El río del empleo es de la provincia (la EPA no da cifras municipales); el paro registrado sí es del municipio."]} />
     </>
   );
 }
