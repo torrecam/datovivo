@@ -26,18 +26,24 @@ export function fichaPath(v: unknown): string | null {
 }
 export const blockById = (id: string) => BLOCKS.find((b) => b.id === id)!;
 
-export type HubItem = { href: string; title: string; icon: string; desc: string; color: string };
+export type HubItem = { href: string; title: string; icon: string; desc: string; color: string; topic?: Topic; anim?: boolean };
+/** v10: temas de Explorar (la clasificación general se mantiene; las animadas llevan ▶ y además se destacan arriba). */
+export const TOPICS = ["Población", "Vivienda", "Precios", "Trabajo", "Clima"] as const;
+export type Topic = (typeof TOPICS)[number];
 /** Explorar España: un hub de tarjetas grandes, sin submenús. */
 export const EXPLORAR: HubItem[] = [
-  { href: "/explorar/mapa", title: "España se mueve", icon: "🗺️", desc: "52 provincias, medio siglo, cinco indicadores.", color: "#14b8a6" },
-  { href: "/explorar/piramide", title: "La pirámide del tiempo", icon: "👵", desc: "España de 1971 a 2076, año a año.", color: "#f43f5e" },
-  { href: "/explorar/calor", title: "Más calor, más mayores", icon: "🌡️", desc: "Días de 35 °C desde 1961 y población mayor.", color: "#ef4444" },
-  { href: "/explorar/turismo", title: "Huella del turismo", icon: "🧳", desc: "Pisos turísticos y alquiler, municipio a municipio.", color: "#ec4899" },
-  { href: "/explorar/carrera", title: "La carrera", icon: "🏁", desc: "Provincias y municipios, 1996–hoy, a toda velocidad.", color: "#818cf8" },
-  { href: "/explorar/migraciones", title: "De dónde viene la gente", icon: "🔀", desc: "Quién llega y quién se va, provincia a provincia.", color: "#22d3ee" },
-  { href: "/explorar/espiral", title: "La espiral de los precios", icon: "🌀", desc: "Inflación mes a mes desde 1962.", color: "#f97316" },
-  { href: "/explorar/burbujas", title: "Alquiler en movimiento", icon: "🫧", desc: "Tamaño y alquiler de los municipios, año a año.", color: "#f472b6" },
-  { href: "/explorar/comunidades", title: "Tu comunidad", icon: "📊", desc: "Paro, IPC y población frente a España.", color: "#3b82f6" },
+  { href: "/explorar/puntos", title: "España, punto a punto", icon: "🟢", desc: "8.100 municipios que crecen o se vacían, año a año.", color: "#14b8a6", topic: "Población", anim: true },
+  { href: "/explorar/carrera", title: "La carrera", icon: "🏁", desc: "Provincias y municipios, 1996–hoy, a toda velocidad.", color: "#818cf8", topic: "Población", anim: true },
+  { href: "/explorar/reloj", title: "El reloj de la población", icon: "⏱️", desc: "Cada cuánto nace un bebé y muere una persona.", color: "#fb7185", topic: "Población", anim: true },
+  { href: "/explorar/migraciones", title: "De dónde viene la gente", icon: "🔀", desc: "Quién llega y quién se va, provincia a provincia.", color: "#22d3ee", topic: "Población", anim: true },
+  { href: "/explorar/piramide", title: "La pirámide del tiempo", icon: "👵", desc: "España de 1971 a 2076, año a año.", color: "#f43f5e", topic: "Población", anim: true },
+  { href: "/explorar/mapa", title: "España se mueve", icon: "🗺️", desc: "52 provincias, medio siglo, cinco indicadores.", color: "#14b8a6", topic: "Población", anim: true },
+  { href: "/explorar/burbujas", title: "Alquiler en movimiento", icon: "🫧", desc: "Tamaño y alquiler de los municipios, año a año.", color: "#f472b6", topic: "Vivienda", anim: true },
+  { href: "/explorar/turismo", title: "Huella del turismo", icon: "🧳", desc: "Pisos turísticos y alquiler, municipio a municipio.", color: "#ec4899", topic: "Vivienda" },
+  { href: "/explorar/espiral", title: "La espiral de los precios", icon: "🌀", desc: "Inflación mes a mes desde 1962.", color: "#f97316", topic: "Precios", anim: true },
+  { href: "/explorar/empleo", title: "El río del empleo", icon: "🌊", desc: "Agricultura, industria, construcción y servicios desde 2008.", color: "#22d3ee", topic: "Trabajo", anim: true },
+  { href: "/explorar/comunidades", title: "Tu comunidad", icon: "📊", desc: "Paro, IPC y población frente a España.", color: "#3b82f6", topic: "Trabajo" },
+  { href: "/explorar/calor", title: "Más calor, más mayores", icon: "🌡️", desc: "Días de 35 °C desde 1961 y población mayor.", color: "#ef4444", topic: "Clima", anim: true },
 ];
 /** Comparar: un único comparador con tres pestañas. */
 export const COMPARAR: HubItem[] = [

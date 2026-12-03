@@ -9,6 +9,7 @@ import { BLOCKS, COMPARAR, EXPLORAR } from "@/lib/site";
 import { MuniSearch } from "@/components/cruces/MuniSearch";
 import { MyPlaceLink } from "@/components/cruces/MyPlaceLink";
 import { Spark } from "@/components/Spark";
+import { LiveRail } from "@/components/v10/LiveRail";
 
 export const revalidate = 1800;
 const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -45,6 +46,15 @@ export default async function Home() {
           <MyPlaceLink className="dv-chip no-underline" />
           {quick.map((c) => <Link key={c} href={muniHref(c, R.munis[c][0])} className="dv-chip no-underline">{R.munis[c][0]}</Link>)}
         </div>
+      </section>
+
+      <section aria-labelledby="mov-t">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 id="mov-t" className="dv-h2 flex items-center gap-2.5"><span className="dv-anim" style={{ "--c": "#f43f5e" } as React.CSSProperties} aria-hidden="true">▶</span>En movimiento</h2>
+          <Link href="/explorar" className="text-sm font-semibold text-accent no-underline">Todas las animadas →</Link>
+        </div>
+        <p className="mt-1 text-[15px] text-muted">Datos oficiales que se mueven solos. Toca uno para verlo en grande.</p>
+        <div className="mt-4"><LiveRail /></div>
       </section>
 
       <section aria-labelledby="hoy-t">
@@ -89,7 +99,7 @@ export default async function Home() {
         <Link href="/explorar" className="dv-hub" style={{ "--c": "#14b8a6" } as React.CSSProperties}>
           <span aria-hidden="true" className="text-3xl">🗺️</span>
           <span className="font-display text-2xl font-bold">Explorar España</span>
-          <span className="text-[14.5px] text-muted">{EXPLORAR.map((e) => e.title).join(" · ")}</span>
+          <span className="text-[14.5px] text-muted">{EXPLORAR.filter((e) => e.anim).length} gráficas animadas · {EXPLORAR.slice(0, 5).map((e) => e.title).join(" · ")}…</span>
         </Link>
         <Link href="/comparar" className="dv-hub" style={{ "--c": "#0ea5e9" } as React.CSSProperties}>
           <span aria-hidden="true" className="text-3xl">⚖️</span>
