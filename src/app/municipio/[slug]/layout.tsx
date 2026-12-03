@@ -40,7 +40,7 @@ export default async function FichaLayout({ children, params }: { children: Reac
           </div>
           <div className="flex w-full flex-wrap items-end gap-2 sm:w-auto">
             <div className="min-w-0 basis-full sm:w-72 sm:basis-auto"><MuniSearch current={p.name} path="/municipio" keepTab label="Cambiar de municipio" /></div>
-            <ShareButton title={`${p.name} en datos · DatoVivo`} label="Compartir" className="dv-chip dv-chip-lg" />
+            <ShareButton title={`${p.name} en datos · Powstats`} label="Compartir" className="dv-chip dv-chip-lg" />
             <Link href="/alertas" className="dv-chip dv-chip-lg no-underline">🔔 Avísame</Link>
           </div>
         </div>

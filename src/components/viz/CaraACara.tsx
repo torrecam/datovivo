@@ -70,7 +70,7 @@ export function CaraACara({ data, geo }: { data: FaceData; geo: MapGeo }) {
             const pick = () => codes[Math.floor(Math.random() * codes.length)];
             const x = pick(); let y = pick(); while (y === x) y = pick(); setA(x); setB(y);
           }}>🎲 Pareja al azar</button>
-          <ShareButton title={`${NAME[a]} frente a ${NAME[b]} · DatoVivo`} text={`${NAME[a]} frente a ${NAME[b]}: ${wa}-${wb}`} label="Compartir este cara a cara" className="dv-chip" />
+          <ShareButton title={`${NAME[a]} frente a ${NAME[b]} · Powstats`} text={`${NAME[a]} frente a ${NAME[b]}: ${wa}-${wb}`} label="Compartir este cara a cara" className="dv-chip" />
         </div>
       </div>
 

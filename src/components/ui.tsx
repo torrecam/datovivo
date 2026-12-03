@@ -66,7 +66,7 @@ export function SourceFooter({ orgs, ine = true, how, children }: { orgs: string
         <summary>Licencias, fechas y avisos</summary>
         <div className="mt-2 space-y-2 text-[13px]">
           {children}
-          <p>Cruces, cálculos y textos son responsabilidad de DatoVivo. Ninguno de los organismos citados participa, patrocina ni avala esta web. Proyecto sin fines comerciales.</p>
+          <p>Cruces, cálculos y textos son responsabilidad de Powstats. Ninguno de los organismos citados participa, patrocina ni avala esta web. Proyecto sin fines comerciales.</p>
         </div>
       </details>
     </footer>

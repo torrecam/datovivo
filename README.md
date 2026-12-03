@@ -1,4 +1,4 @@
-# DatoVivo
+# Powstats
 
 Web **sin fines comerciales** que explica, cruza y vigila estadísticas oficiales publicadas por el INE:
 
@@ -34,7 +34,7 @@ npm run catalog              # regenera src/data/catalog.json desde la API del I
 | `SUPABASE_URL` | Para alertas | URL del proyecto Supabase. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Para alertas | Clave *service role* (solo servidor, **secreta**). |
 | `RESEND_API_KEY` | No | Envío de emails. Sin ella, los emails se escriben en el log. |
-| `ALERTS_FROM_EMAIL` | Con Resend | Remitente verificado, p. ej. `DatoVivo <alertas@tu-dominio.es>`. |
+| `ALERTS_FROM_EMAIL` | Con Resend | Remitente verificado, p. ej. `Powstats <alertas@tu-dominio.es>`. |
 | `CRON_SECRET` | Para el cron | Protege `/api/cron/alertas`. Vercel lo envía como `Authorization: Bearer …`. |
 | `NEXT_PUBLIC_OWNER_NAME` | Recomendada | Titular en el aviso legal y la privacidad. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Recomendada | Contacto para ejercer derechos RGPD. |

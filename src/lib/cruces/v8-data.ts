@@ -8,7 +8,7 @@ import { PROV_CCAA } from "@/lib/viz/sources.mjs";
 
 /** Series del INE para los cruces v8: en vivo con revalidación diaria; si fallan, la instantánea del repositorio. */
 export const V8_REVALIDATE = 86400;
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 
 type IneSerie = { COD: string; Data: { Fecha: string | number; Anyo: number; T3_Periodo?: string; Valor: number | null }[] };
 async function serie(cod: string, nult: number): Promise<IneSerie> {

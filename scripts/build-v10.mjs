@@ -2,7 +2,7 @@
 // puntos.json: coordenadas de los municipios (Wikidata, CC0) proyectadas como el mapa de provincias del IGN (scripts/build-map.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { URL10, WIKIDATA_SPARQL, WIKIDATA_Q, parseEpa, parseMonthly, joinReloj, makeProjector, parseWikidataCsv } from "../src/lib/cruces/v10.mjs";
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 async function get(url, text = false) {
   for (let i = 0; i < 5; i++) {
     try { const r = await fetch(url, { headers: { ...UA, Accept: text ? "text/csv" : "application/json" }, signal: AbortSignal.timeout(180000) }); if (!r.ok) throw new Error(String(r.status)); return text ? await r.text() : await r.json(); }

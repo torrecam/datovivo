@@ -1,4 +1,4 @@
-// Descarga y procesamiento de datos del INE para las visualizaciones de DatoVivo.
+// Descarga y procesamiento de datos del INE para las visualizaciones de Powstats.
 // Módulo JS puro: lo usan el servidor de Next (con caché/revalidación) y scripts/build-viz-data.mjs
 // (instantánea de respaldo). Sin objetos Date: los periodos se leen de Anyo/T3_Periodo/Fecha como texto
 // para que el resultado sea el mismo en un servidor en UTC.

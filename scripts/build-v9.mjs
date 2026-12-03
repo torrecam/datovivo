@@ -2,7 +2,7 @@
 // La carrera y las burbujas reutilizan vaciado.json (npm run vaciado:data) y radar.json (npm run cruces:data).
 import { writeFileSync } from "node:fs";
 import { URL9, parseMig, parseIpc } from "../src/lib/cruces/v9.mjs";
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 async function get(url) {
   for (let i = 0; i < 5; i++) {
     try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(180000) }); if (!r.ok) throw new Error(String(r.status)); return await r.json(); }

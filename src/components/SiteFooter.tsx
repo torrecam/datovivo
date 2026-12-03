@@ -17,7 +17,7 @@ export function SiteFooter() {
           <Link className={lk} href="/privacidad">Privacidad</Link>
         </nav>
         <p className="mt-5 border-t border-border pt-4 text-[13px]">
-          <b className="text-text">DatoVivo · sin fines comerciales.</b> Elaboración propia con datos extraídos del sitio web del INE:{" "}
+          <b className="text-text">Powstats · sin fines comerciales.</b> Elaboración propia con datos extraídos del sitio web del INE:{" "}
           <a className="underline text-accent" href="https://www.ine.es" rel="noopener noreferrer">www.ine.es</a> y de los organismos citados en cada vista.
           Ninguno participa, patrocina ni avala esta web.
         </p>

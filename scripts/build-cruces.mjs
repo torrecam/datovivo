@@ -4,7 +4,7 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { URLS, parseEuribor, parseTasado, loadEurostat, parseSerpavi, parseSepe, ineByMuni } from "../src/lib/cruces/sources.mjs";
 
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 async function get(url, { as = "text", enc = "utf-8", timeoutMs = 180000 } = {}) {
   for (let i = 0; i < 5; i++) {
     try {

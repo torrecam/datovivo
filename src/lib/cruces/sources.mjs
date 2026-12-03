@@ -1,4 +1,4 @@
-// Orígenes y analizadores de los datos cruzados de DatoVivo (vivienda, Europa, ficha municipal).
+// Orígenes y analizadores de los datos cruzados de Powstats (vivienda, Europa, ficha municipal).
 // Módulo JS puro: lo usan el servidor (datos en vivo con revalidación) y scripts/build-cruces.mjs (instantáneas).
 // Lista blanca: solo se piden estas URL fijas; ningún parámetro de usuario llega a una URL externa (sin SSRF).
 

@@ -96,7 +96,7 @@ export function Calor({ data }: { data: CalorProps }) {
         </ol>
         <How>«Personas-día»: población de 80 años o más a 1 de enero (INE) por días medios de 35 °C en su capital. Es un índice de exposición, no de mortalidad: no tiene en cuenta el aire acondicionado, la vivienda ni la salud.</How>
       </section>
-      <div className="mt-3"><ShareButton title={`Más calor, más mayores: ${data.names[sel]} · DatoVivo`} className="dv-chip" /></div>
+      <div className="mt-3"><ShareButton title={`Más calor, más mayores: ${data.names[sel]} · Powstats`} className="dv-chip" /></div>
     </div>
   );
 }

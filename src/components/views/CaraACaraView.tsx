@@ -14,7 +14,7 @@ export async function CaraACaraView() {
       <div><CaraACara data={data} geo={geo} /></div>
       <VizSource tables={tables} fetchedAt={d.fetchedAt} live={d.live} map
         notes={[
-          "El marcador es un recurso de DatoVivo: cuenta en cuántos indicadores una provincia está en mejor posición (habitantes no puntúa). No es una estadística oficial ni un juicio sobre la calidad de vida.",
+          "El marcador es un recurso de Powstats: cuenta en cuántos indicadores una provincia está en mejor posición (habitantes no puntúa). No es una estadística oficial ni un juicio sobre la calidad de vida.",
           "Cada indicador usa el último periodo publicado, que puede diferir entre indicadores (anual o trimestral).",
           "Paro: estimación trimestral de la EPA; en provincias pequeñas tiene un error de muestreo apreciable.",
         ]} />

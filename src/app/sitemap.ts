@@ -4,7 +4,7 @@ import { getRadar } from "@/lib/cruces/data";
 import { muniHref } from "@/lib/place";
 
 export const revalidate = 86400;
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL || "https://datovivo-chi.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL || "https://powstats.vercel.app").replace(/\/$/, "");
 
 /** Portada, destinos (Explorar, Comparar), páginas legales y la ficha de cada municipio del padrón. */
 export default function sitemap(): MetadataRoute.Sitemap {

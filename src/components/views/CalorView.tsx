@@ -22,7 +22,7 @@ export async function CalorView() {
           "Generado con datos de Open-Meteo.com (CC BY 4.0) a partir del reanálisis ERA5 del Copernicus Climate Change Service. Ni la Comisión Europea ni el ECMWF responden del uso que se haga de esta información.",
           "Periodos de 30 años: 1961-1990 (referencia climática clásica) y los 30 últimos completos. Día de calor extremo: máxima ≥ 35 °C; noche tropical: mínima ≥ 20 °C.",
           "«Doble riesgo»: provincias por encima de la mediana provincial en porcentaje de 65 años o más y en días de 35 °C ganados.",
-          "Instantánea anual guardada en DatoVivo (la API gratuita de Open-Meteo limita las consultas); se regenera cada enero con `npm run calor:data`.",
+          "Instantánea anual guardada en Powstats (la API gratuita de Open-Meteo limita las consultas); se regenera cada enero con `npm run calor:data`.",
         ]} />
     </div>
   );

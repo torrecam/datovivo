@@ -100,7 +100,7 @@ export function LifeInData({ ages, life, provinces, provCcaa, lock }: LifeProps)
           <input className="dv-field mt-1" type="text" inputMode="numeric" maxLength={4} value={sinceTxt} aria-describedby="since-help" onChange={(e) => setSinceTxt(e.target.value.replace(/\D/g, ""))} />
           <span id="since-help" className="mt-1 block text-[12px] text-faint">Desde {firstY}</span>
         </label>
-        <p className="text-[12.5px] text-faint sm:col-span-2 lg:col-span-5">🔒 Todo se calcula en tu navegador. DatoVivo no envía, guarda ni registra estos datos: si recargas la página, desaparecen.</p>
+        <p className="text-[12.5px] text-faint sm:col-span-2 lg:col-span-5">🔒 Todo se calcula en tu navegador. Powstats no envía, guarda ni registra estos datos: si recargas la página, desaparecen.</p>
       </form>
 
       <div aria-live="polite" className="sr-only">{valid ? `Tienes ${age} años; te quedan de media ${f1(ex)} años; tu sueldo supera al ${Math.round(p)} % de los asalariados de ${place}.` : ""}</div>

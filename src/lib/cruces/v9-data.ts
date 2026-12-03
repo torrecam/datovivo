@@ -10,7 +10,7 @@ import { provinciaNames } from "@/lib/catalog";
 
 /** Revalidación diaria; si el INE falla, instantánea del repositorio (npm run v9:data). */
 export const V9_REVALIDATE = 86400;
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 type Meta = { fetchedAt: string; live: boolean };
 
 export type Mig = { years: number[]; prov: Record<string, string>; m: Record<string, Record<string, number>> };

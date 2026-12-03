@@ -28,7 +28,7 @@ export function Stage({ title, source, color = "var(--accent)", children, classN
     const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d")!;
     x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = text; x.font = "800 52px system-ui, sans-serif"; x.fillText(title, 48, 86);
     x.drawImage(img, 48, 120, iw * s, ih * s);
-    x.fillStyle = muted; x.font = "500 24px system-ui, sans-serif"; x.fillText(`${source} · DatoVivo`, 48, H - 36);
+    x.fillStyle = muted; x.font = "500 24px system-ui, sans-serif"; x.fillText(`${source} · Powstats`, 48, H - 36);
     const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/png")); if (!blob) return;
     const file = new File([blob], `${title.toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi, "-")}.png`, { type: "image/png" });
     if (navigator.canShare?.({ files: [file] }) && window.matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ files: [file], title }); return; } catch { /* cancelado */ } }

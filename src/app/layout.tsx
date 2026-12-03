@@ -10,11 +10,14 @@ const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "DatoVivo · tu municipio en datos oficiales", template: "%s · DatoVivo" },
+  title: { default: "Powstats · tu municipio en datos oficiales", template: "%s · Powstats" },
   description:
     "Busca tu municipio y mira en una ficha su vivienda, precios, trabajo, población y clima, con datos oficiales del INE, ministerios, Banco de España, SEPE, Eurostat y Copernicus. Explora España y compara. Sin fines comerciales.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://datovivo-chi.vercel.app"),
-  openGraph: { siteName: "DatoVivo", locale: "es_ES", type: "website", title: "DatoVivo · ¿Dónde vives?", description: "Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima de tu municipio, con datos oficiales." },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://powstats.vercel.app"),
+  applicationName: "Powstats",
+  openGraph: { siteName: "Powstats", locale: "es_ES", type: "website", title: "Powstats · ¿Dónde vives?", description: "Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima de tu municipio, con datos oficiales." },
+  twitter: { card: "summary_large_image", title: "Powstats · ¿Dónde vives?", description: "Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima de tu municipio, con datos oficiales." },
+  appleWebApp: { capable: true, title: "Powstats", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

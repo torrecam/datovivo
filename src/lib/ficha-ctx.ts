@@ -43,7 +43,7 @@ export function fichaMeta(slug: string, block: string, tab?: string): Metadata {
     title: `${p.name} en datos: vivienda, precios, trabajo, población y clima`,
     description: `Ficha de ${p.name} (${prov}) con datos oficiales: alquiler e hipoteca frente a la renta, paro registrado, gasolina de hoy, días de calor, población mayor y su municipio gemelo.`,
     alternates: { canonical: base },
-    openGraph: { title: `${p.name} en datos · DatoVivo`, description: `Vivienda, precios, trabajo, población y clima de ${p.name}, en una ficha.` },
+    openGraph: { title: `${p.name} en datos · Powstats`, description: `Vivienda, precios, trabajo, población y clima de ${p.name}, en una ficha.` },
   };
   const b = BLOCKS.find((x) => x.id === block)!; const t = tab ? VISTAS.find((x) => x.v === tab) : null;
   return {

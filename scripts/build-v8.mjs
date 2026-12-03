@@ -5,7 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { URL8, T, CDMGE_COD, ICM_ES_COD, parseCdmge, parseMonthly } from "../src/lib/cruces/v8.mjs";
 
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 async function get(url, timeoutMs = 300000) {
   for (let i = 0; i < 5; i++) {
     try {

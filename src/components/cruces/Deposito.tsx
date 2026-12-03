@@ -128,7 +128,7 @@ export function Deposito({ data }: { data: DepositoData }) {
         </svg>
         <How>Gris: todas las gasolineras de España. Ámbar: las de la provincia, con su propia escala (la más alta = el precio más repetido en la provincia).</How>
       </section>
-      <div className="mt-3"><ShareButton title={`¿Cuánto cuesta llenar el depósito en ${mf.name}? · DatoVivo`} className="dv-chip" /></div>
+      <div className="mt-3"><ShareButton title={`¿Cuánto cuesta llenar el depósito en ${mf.name}? · Powstats`} className="dv-chip" /></div>
     </div>
   );
 }

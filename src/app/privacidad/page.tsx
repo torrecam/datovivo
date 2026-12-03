@@ -4,7 +4,7 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = { title: "Política de privacidad" };
 
 export default function Privacidad() {
-  const owner = process.env.NEXT_PUBLIC_OWNER_NAME || "la persona responsable de DatoVivo";
+  const owner = process.env.NEXT_PUBLIC_OWNER_NAME || "la persona responsable de Powstats";
   const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   return (
     <Prose>
@@ -12,7 +12,7 @@ export default function Privacidad() {
       <p>Última actualización: 2 de diciembre de 2026.</p>
       <h2>Quién trata tus datos</h2>
       <p>
-        Responsable: {owner}{contact ? <> · contacto: <a href={`mailto:${contact}`}>{contact}</a></> : null}. DatoVivo es un proyecto
+        Responsable: {owner}{contact ? <> · contacto: <a href={`mailto:${contact}`}>{contact}</a></> : null}. Powstats es un proyecto
         personal sin fines comerciales.
       </p>
       <h2>Qué datos tratamos y para qué</h2>

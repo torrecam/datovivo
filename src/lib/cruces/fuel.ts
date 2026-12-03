@@ -13,7 +13,7 @@ type Carb = { fecha: string; st: Station[]; fetchedAt: string; live: boolean };
 
 const load = unstable_cache(async (): Promise<Carb> => {
   // URL fija de la lista blanca (sin parámetros del usuario). La respuesta pesa ~12 MB: se compacta antes de cachearla.
-  const r = await fetch(CARB_URL, { next: { revalidate: FUEL_REVALIDATE }, signal: AbortSignal.timeout(25000), headers: { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)", Accept: "application/json" } });
+  const r = await fetch(CARB_URL, { next: { revalidate: FUEL_REVALIDATE }, signal: AbortSignal.timeout(25000), headers: { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)", Accept: "application/json" } });
   if (!r.ok) throw new Error(`${r.status} MITECO`);
   return { ...(parseCarburantes(await r.json()) as { fecha: string; st: Station[] }), fetchedAt: new Date().toISOString(), live: true };
 }, ["carburantes-v1"], { revalidate: FUEL_REVALIDATE });

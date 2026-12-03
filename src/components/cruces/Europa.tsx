@@ -96,7 +96,7 @@ export function Europa({ data }: { data: EuropaData }) {
           ))}
         </ul>
       </section>
-      <div className="mt-4"><ShareButton title={`${me.n} en Europa · DatoVivo`} text={`Las regiones europeas que más se parecen a ${me.n}: ${twins.map((t) => t.r.n).join(", ")}.`} /></div>
+      <div className="mt-4"><ShareButton title={`${me.n} en Europa · Powstats`} text={`Las regiones europeas que más se parecen a ${me.n}: ${twins.map((t) => t.r.n).join(", ")}.`} /></div>
     </div>
   );
 }

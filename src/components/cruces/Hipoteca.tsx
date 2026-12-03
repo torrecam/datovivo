@@ -112,7 +112,7 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
       ) : null}
 
       <div className="mt-4"><MortgageInputs value={s} onChange={setS} base={base} /></div>
-      <div className="mt-3"><ShareButton title={`Hipoteca contra alquiler en ${P.n} · DatoVivo`} text={qNow && alqNow ? `En ${P.n}, una hipoteca nueva para ${m2} m² sale por ${eur(qNow)}/mes y el alquiler por ${eur(alqNow)}/mes.` : undefined} /></div>
+      <div className="mt-3"><ShareButton title={`Hipoteca contra alquiler en ${P.n} · Powstats`} text={qNow && alqNow ? `En ${P.n}, una hipoteca nueva para ${m2} m² sale por ${eur(qNow)}/mes y el alquiler por ${eur(alqNow)}/mes.` : undefined} /></div>
 
       <section className="card mt-6 p-5" aria-labelledby="hp-evo">
         <h2 id="hp-evo" className="font-display text-xl font-bold tracking-tight">¿Qué salía más barato cada año en {P.n}?</h2>

@@ -1,4 +1,4 @@
--- DatoVivo · alertas por email (doble opt-in, datos mínimos)
+-- Powstats · alertas por email (doble opt-in, datos mínimos)
 -- Solo el servidor (service role) accede a estas tablas. RLS activado y sin políticas públicas.
 
 

@@ -5,7 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { CAPITALES, FIRST, LAST, archiveUrl, countHeat } from "../src/lib/cruces/clima.mjs";
 
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url) {
   for (let i = 0; i < 6; i++) {

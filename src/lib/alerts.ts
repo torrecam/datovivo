@@ -9,7 +9,7 @@ import { fmtValue, madridDay } from "./format";
 
 export const CONSENT_VERSION = "2026-12-02";
 export const CONSENT_TEXT =
-  "Acepto que DatoVivo guarde mi email solo para enviarme las alertas que elija, según la política de privacidad. Puedo darme de baja en cualquier momento con un clic.";
+  "Acepto que Powstats guarde mi email solo para enviarme las alertas que elija, según la política de privacidad. Puedo darme de baja en cualquier momento con un clic.";
 
 export type SubscribeInput = {
   email: string;
@@ -88,7 +88,7 @@ export async function subscribe(input: SubscribeInput) {
 
   const link = `${env.siteUrl}/alertas/confirmar?token=${confirmToken}`;
   const { html, text } = layoutEmail({
-    title: "Confirma tu alerta de DatoVivo",
+    title: "Confirma tu alerta de Powstats",
     paragraphs: [
       `Alguien (esperamos que tú) ha pedido recibir un aviso ${describe(row, series)}.`,
       "Para activarla, confirma con el botón. Si no has sido tú, ignora este mensaje: sin confirmación no te enviaremos nada y borraremos el email en 7 días.",
@@ -96,7 +96,7 @@ export async function subscribe(input: SubscribeInput) {
     cta: { href: link, label: "Confirmar alerta" },
     footer: LEGAL_FOOTER,
   });
-  await sendEmail({ to: row.email, subject: "Confirma tu alerta de DatoVivo", html, text });
+  await sendEmail({ to: row.email, subject: "Confirma tu alerta de Powstats", html, text });
   return { ok: true as const };
 }
 
@@ -193,10 +193,10 @@ export async function runAlertsCron(opts: { force?: boolean; day?: string } = {}
           a.kind === "umbral" ? `Tu alerta: avisar ${describe(a, s)}.` : `Recibes este aviso porque te suscribiste ${describe(a, s)}.`,
           `Tabla oficial: ${tableUrl(s.tableId)}`,
         ],
-        cta: { href: `${env.siteUrl}${s.path}`, label: "Ver en DatoVivo" },
+        cta: { href: `${env.siteUrl}${s.path}`, label: "Ver en Powstats" },
         footer: [...LEGAL_FOOTER, `Darte de baja con un clic: <a href="${unsubscribeUrl}">${unsubscribeUrl}</a>`],
       });
-      const r = await sendEmail({ to: a.email, subject: `DatoVivo · ${s.title}: ${valueTxt}`, html, text, unsubscribeUrl: oneClickUrl(a.unsubscribe_token) });
+      const r = await sendEmail({ to: a.email, subject: `Powstats · ${s.title}: ${valueTxt}`, html, text, unsubscribeUrl: oneClickUrl(a.unsubscribe_token) });
       if (r.ok) {
         sent++;
         await sb.from("alerts").update({ last_notified_period: latest.period, last_notified_at: new Date().toISOString() }).eq("id", a.id);

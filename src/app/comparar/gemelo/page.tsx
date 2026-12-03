@@ -64,7 +64,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                 </tbody>
               </table>
             </div>
-            <How>Distancia entre cinco rasgos estandarizados ({GEMELO_FEATS.join(", ")}) entre los municipios de {n0.format(GEMELO_MIN_POP)} habitantes o más con todos los datos, siempre de otra provincia. Parecido = 100 / (1 + distancia). Es un cálculo de DatoVivo, no una estadística oficial.</How>
+            <How>Distancia entre cinco rasgos estandarizados ({GEMELO_FEATS.join(", ")}) entre los municipios de {n0.format(GEMELO_MIN_POP)} habitantes o más con todos los datos, siempre de otra provincia. Parecido = 100 / (1 + distancia). Es un cálculo de Powstats, no una estadística oficial.</How>
           </section>
         ) : <p className="card mt-6 p-5 text-muted">Hace falta alquiler, renta y paro publicados y al menos {n0.format(GEMELO_MIN_POP)} habitantes para buscar gemelos de {me.n}.</p>
       ) : <p className="mt-6 text-muted">Escribe un municipio para ver sus gemelos.</p>}

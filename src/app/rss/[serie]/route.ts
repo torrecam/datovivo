@@ -27,7 +27,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ serie: 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(`DatoVivo · ${s.title}`)}</title>
+    <title>${esc(`Powstats · ${s.title}`)}</title>
     <link>${esc(link)}</link>
     <atom:link href="${esc(`${env.siteUrl}/rss/${s.id}`)}" rel="self" type="application/rss+xml" />
     <description>${esc(`Últimos datos de ${s.title}. Elaboración propia con datos extraídos del sitio web del INE: www.ine.es. El INE no participa ni patrocina este servicio. Sin fines comerciales.`)}</description>

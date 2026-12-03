@@ -126,7 +126,7 @@ export function ProvinceMap({ data, geo }: { data: ProvincialData; geo: MapGeo }
             <div className="mt-1 flex justify-between text-[12px] text-muted">{ind.scale.map((s) => <span key={s[0]}>{s[0]}</span>)}</div>
           </div>
           <p className="mt-2 text-[13px] text-muted">{ind.desc}</p>
-          <div className="mt-3"><ShareButton title={`${ind.name} por provincia · DatoVivo`} label="Compartir este mapa" className="dv-chip" /></div>
+          <div className="mt-3"><ShareButton title={`${ind.name} por provincia · Powstats`} label="Compartir este mapa" className="dv-chip" /></div>
         </div>
 
         <div className="space-y-4">

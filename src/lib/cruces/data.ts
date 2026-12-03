@@ -21,7 +21,7 @@ export type Vivienda = { rentYear: number; rentaYear: number | null; munis: Muni
 export type RadarRow = [string, string, number | null, (number | null)[], number[] | null, number[] | null, Record<string, number> | null];
 export type Radar = { months: string[]; pobYear: number | null; munis: Record<string, RadarRow>; prov: Record<string, { n: string; pop: number; paro: number[] }>; es: { pop: number; paro: number[] } };
 
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 // Solo URL fijas de la lista blanca de sources.mjs: ningún dato del usuario forma parte de la petición.
 async function getText(url: string, timeoutMs = 20000) {
   const r = await fetch(url, { next: { revalidate: CRUCES_REVALIDATE }, signal: AbortSignal.timeout(timeoutMs), headers: UA });

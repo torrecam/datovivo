@@ -19,9 +19,9 @@ export async function TuVidaView({ lock }: { lock?: string } = {}) {
       </div>
       <VizSource tables={tables} fetchedAt={fetchedAt} live={life.live}
         notes={[
-          `Personas por edad y provincia a ${ages.date ? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ages.date}T00:00:00Z`)) : "1 de enero"} (Estadística Continua de Población, copia anual incluida en DatoVivo). La última edad agrupa 100 años o más.`,
+          `Personas por edad y provincia a ${ages.date ? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ages.date}T00:00:00Z`)) : "1 de enero"} (Estadística Continua de Población, copia anual incluida en Powstats). La última edad agrupa 100 años o más.`,
           "Esperanza de vida y supervivencia: tablas de mortalidad de España por sexo; son medias nacionales, no una predicción individual.",
-          "Percentil del sueldo aproximado: el INE publica los percentiles 10, 25, 50, 75 y 90 de la ganancia anual por comunidad autónoma; DatoVivo interpola linealmente entre ellos y extrapola las colas. Ceuta y Melilla usan el dato nacional.",
+          "Percentil del sueldo aproximado: el INE publica los percentiles 10, 25, 50, 75 y 90 de la ganancia anual por comunidad autónoma; Powstats interpola linealmente entre ellos y extrapola las colas. Ceuta y Melilla usan el dato nacional.",
           "IPC general y de vivienda en alquiler, nacional, base 2021; las series enlazadas solo están disponibles desde enero de 2002.",
           "Todos los cálculos se hacen en tu navegador y no se guardan.",
         ]} />

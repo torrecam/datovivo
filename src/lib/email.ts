@@ -32,7 +32,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export function layoutEmail(opts: { title: string; paragraphs: string[]; cta?: { href: string; label: string }; footer: string[] }) {
   const html = `<!doctype html><html lang="es"><body style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;margin:0;padding:24px;color:#111827">
 <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;border:1px solid #e5e7eb">
-<p style="font-weight:700;color:#0f766e;margin:0 0 12px">DatoVivo</p>
+<p style="font-weight:800;letter-spacing:-0.03em;font-size:20px;margin:0 0 12px"><span style="color:#0f766e">Pow</span><span style="color:#111827">stats</span></p>
 <h1 style="font-size:20px;margin:0 0 16px">${esc(opts.title)}</h1>
 ${opts.paragraphs.map((p) => `<p style="line-height:1.5">${esc(p)}</p>`).join("\n")}
 ${opts.cta ? `<p style="margin:24px 0"><a href="${esc(opts.cta.href)}" style="background:#0f766e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">${esc(opts.cta.label)}</a></p>` : ""}
@@ -45,5 +45,5 @@ ${opts.footer.map((p) => `<p style="font-size:12px;color:#4b5563;line-height:1.5
 
 export const LEGAL_FOOTER = [
   "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es. El INE no participa ni patrocina este servicio.",
-  "DatoVivo es un proyecto sin fines comerciales.",
+  "Powstats es un proyecto sin fines comerciales.",
 ];

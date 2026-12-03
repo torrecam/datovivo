@@ -6,7 +6,7 @@ export const env = {
   supabaseUrl: process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "",
   supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
   resendKey: process.env.RESEND_API_KEY || "",
-  emailFrom: process.env.ALERTS_FROM_EMAIL || "DatoVivo <alertas@example.com>",
+  emailFrom: process.env.ALERTS_FROM_EMAIL || "Powstats <alertas@example.com>",
   cronSecret: process.env.CRON_SECRET || "",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   ownerName: process.env.NEXT_PUBLIC_OWNER_NAME || "",

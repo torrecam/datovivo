@@ -13,7 +13,7 @@ import { dotEnc } from "@/lib/dotcode";
 
 /** Revalidación diaria; si el INE falla, instantánea del repositorio (npm run v10:data). */
 export const V10_REVALIDATE = 86400;
-const UA = { "User-Agent": "DatoVivo/1.0 (proyecto sin fines comerciales)" };
+const UA = { "User-Agent": "Powstats/1.0 (proyecto sin fines comerciales)" };
 type Meta = { fetchedAt: string; live: boolean };
 const warn = (k: string, e: unknown) => console.warn(`[v10] ${k}: instantánea (${e instanceof Error ? e.message : e})`);
 const getJson = async (url: string) => { const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(30000), headers: UA }); if (!r.ok) throw new Error(`${r.status} INE`); return r.json(); };

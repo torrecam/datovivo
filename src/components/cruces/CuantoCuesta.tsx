@@ -120,7 +120,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
       </p>
 
       <div className="mt-4"><MortgageInputs value={s} onChange={setS} base={base} /></div>
-      <div className="mt-3"><ShareButton title={`¿Cuánto cuesta vivir en ${name}? · DatoVivo`} text={`Alquilar en ${name} se lleva el ${pct(rp)} de los ingresos de un hogar medio.`} /></div>
+      <div className="mt-3"><ShareButton title={`¿Cuánto cuesta vivir en ${name}? · Powstats`} text={`Alquilar en ${name} se lleva el ${pct(rp)} de los ingresos de un hogar medio.`} /></div>
 
       <section className="card mt-6 p-5" aria-labelledby="cc-sc">
         <h2 id="cc-sc" className="font-display text-xl font-bold tracking-tight">Todos los municipios de un vistazo</h2>

@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><g fill="#fff"><rect x="14" y="36" width="8" height="14" rx="2"/><rect x="28" y="24" width="8" height="26" rx="2"/><rect x="42" y="14" width="8" height="36" rx="2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Powstats">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset=".55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path fill="#fff" d="M15 12.5h18.1c9.05 0 14.9 5.25 14.9 13.6 0 8.4-5.85 13.65-14.9 13.65H23.7V51.5H15V12.5zm8.7 7.8v11.65h9c4.05 0 6.45-2.1 6.45-5.8 0-3.7-2.4-5.85-6.45-5.85h-9z"/>
+  <g fill="#fff">
+    <rect x="44.2" y="42.2" width="4.4" height="9.3" rx="1.1"/>
+    <rect x="50.2" y="35.6" width="4.4" height="15.9" rx="1.1"/>
+  </g>
+</svg>

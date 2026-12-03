@@ -243,7 +243,7 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
             {hito ? <button type="button" className="btn-ghost mt-3" onClick={() => { stop(); setCur(hito); }}>Ir a {hito}</button> : null}
           </div>
           <div className="md:col-span-2">
-            <ShareButton title={`España en ${yr}: la pirámide de población · DatoVivo`} label={`Compartir la pirámide de ${yr}`} className="dv-chip" />
+            <ShareButton title={`España en ${yr}: la pirámide de población · Powstats`} label={`Compartir la pirámide de ${yr}`} className="dv-chip" />
           </div>
         </div>
       ) : (

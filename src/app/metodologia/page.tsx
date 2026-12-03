@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = { title: "Metodología", description: "Cómo calcula DatoVivo cada cifra: fuentes, tablas del INE, cruces con otros organismos y limitaciones.", alternates: { canonical: "/metodologia" } };
+export const metadata: Metadata = { title: "Metodología", description: "Cómo calcula Powstats cada cifra: fuentes, tablas del INE, cruces con otros organismos y limitaciones.", alternates: { canonical: "/metodologia" } };
 
 export default function Metodologia() {
   return (
@@ -95,7 +95,7 @@ export default function Metodologia() {
       </p>
       <h2>Ficha de tu municipio y municipio gemelo <small>(ficha · Comparar)</small></h2>
       <p>
-        Una página por municipio (<code>/municipio/código-nombre</code>) reúne los cruces de DatoVivo. Paro registrado por municipio del SEPE (CC BY 4.0) de los últimos 24 meses, con su desglose por sexo, edad y sector;
+        Una página por municipio (<code>/municipio/código-nombre</code>) reúne los cruces de Powstats. Paro registrado por municipio del SEPE (CC BY 4.0) de los últimos 24 meses, con su desglose por sexo, edad y sector;
         población del Padrón continuo del INE (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=29005">29005</a>); alquiler de SERPAVI y renta del ADRH; precios de carburantes del MITECO; y, como contexto, la edad y el clima de la provincia y los indicadores de Eurostat de la comunidad.
         Los «parados por cada 100 habitantes» usan toda la población empadronada y no equivalen a la tasa de paro de la EPA. El SEPE oculta los valores inferiores a 5.
         El <strong>municipio gemelo</strong> es el de otra provincia más cercano en distancia euclídea sobre cinco rasgos estandarizados (población en escala logarítmica, renta neta por hogar, alquiler mediano, parados por 100 habitantes y esfuerzo del alquiler), entre los municipios de 1.000 habitantes o más con todos los datos.
@@ -155,7 +155,7 @@ export default function Metodologia() {
         <strong> La espiral de los precios</strong>: tasa de variación anual del IPC general nacional de cada mes desde 1962 (INE, serie IPC290750): el ángulo es el mes y la distancia al centro, la tasa.
         <strong> Alquiler en movimiento</strong>: habitantes (padrón, escala logarítmica) frente al alquiler mediano de vivienda colectiva (SERPAVI, MIVAU) de cada municipio, 2011–último año; si falta un año se mantiene el valor más cercano.
         <strong> Huella</strong> (ficha · Comparar): percentil del municipio entre todos los de España en renta por hogar, alquiler, esfuerzo del alquiler, paro registrado por 100 habitantes, % de viviendas turísticas, variación del padrón desde 1996 y empresas por 1.000 habitantes.
-        Sustituciones: la pirámide animada y el mapa provincial animado ya existían (La pirámide del tiempo, España se mueve), así que no se duplican; no hay un mapa municipal de La Rioja porque DatoVivo no incluye geometrías municipales con licencia verificada.
+        Sustituciones: la pirámide animada y el mapa provincial animado ya existían (La pirámide del tiempo, España se mueve), así que no se duplican; no hay un mapa municipal de La Rioja porque Powstats no incluye geometrías municipales con licencia verificada.
       </p>
       <p>
         <strong>v10 · España, punto a punto</strong>: cada municipio es un punto (área proporcional a los habitantes, color según el cambio frente a 1996) con el padrón de cada año (INE, tabla 29005).

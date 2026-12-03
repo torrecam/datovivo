@@ -1,8 +1,8 @@
 {
-  "name": "datovivo",
+  "name": "powstats",
   "version": "0.1.0",
   "private": true,
-  "description": "DatoVivo: estadísticas oficiales del INE explicadas, cruzadas y con alertas. Proyecto sin fines comerciales.",
+  "description": "Powstats: estadísticas oficiales del INE explicadas, cruzadas y con alertas. Proyecto sin fines comerciales.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

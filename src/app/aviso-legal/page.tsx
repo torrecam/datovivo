@@ -5,7 +5,7 @@ import { TABLES } from "@/lib/catalog";
 export const metadata: Metadata = { title: "Aviso legal y fuentes" };
 
 export default function AvisoLegal() {
-  const owner = process.env.NEXT_PUBLIC_OWNER_NAME || "la persona responsable de DatoVivo";
+  const owner = process.env.NEXT_PUBLIC_OWNER_NAME || "la persona responsable de Powstats";
   const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   const tables = Object.values(TABLES);
   return (
@@ -36,9 +36,9 @@ export default function AvisoLegal() {
       </ul>
       <h2>Sin relación con el INE ni con los demás organismos</h2>
       <p>
-        El Instituto Nacional de Estadística <strong>no participa, no patrocina ni respalda</strong> DatoVivo, ni los cálculos, cruces e
+        El Instituto Nacional de Estadística <strong>no participa, no patrocina ni respalda</strong> Powstats, ni los cálculos, cruces e
         indicadores que aquí se publican (por ejemplo, la inflación personal o el indicador de tensión del alquiler), que son
-        responsabilidad exclusiva de DatoVivo. Tampoco participan ni patrocinan esta web los demás organismos citados. Este sitio no usa logotipos ni signos distintivos del INE.
+        responsabilidad exclusiva de Powstats. Tampoco participan ni patrocinan esta web los demás organismos citados. Este sitio no usa logotipos ni signos distintivos del INE.
       </p>
       <h2>Exactitud</h2>
       <p>

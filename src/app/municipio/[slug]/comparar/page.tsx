@@ -35,7 +35,7 @@ export default async function Comparar({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              <How>Distancia entre cinco rasgos estandarizados ({GEMELO_FEATS.join(", ")}) entre los municipios de {n0.format(GEMELO_MIN_POP)} habitantes o más con todos los datos. Parecido = 100 / (1 + distancia). Es un cálculo de DatoVivo, no una estadística oficial.</How>
+              <How>Distancia entre cinco rasgos estandarizados ({GEMELO_FEATS.join(", ")}) entre los municipios de {n0.format(GEMELO_MIN_POP)} habitantes o más con todos los datos. Parecido = 100 / (1 + distancia). Es un cálculo de Powstats, no una estadística oficial.</How>
             </>
           ) : <p className="mt-1 text-sm text-muted">Hace falta alquiler, renta y paro publicados y al menos {n0.format(GEMELO_MIN_POP)} habitantes para buscar gemelos.</p>}
         </div>
