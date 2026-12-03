@@ -76,20 +76,20 @@ export function Stories({ cards, code, name, by, onClose }: { cards: Card[]; cod
         </div>
         <section key={c.id} data-id={c.id} className={`dv-story-card ${dir > 0 ? "in-next" : "in-prev"}`} aria-roledescription="tarjeta" aria-label={`${i + 1} de ${n}`}>
           {c.final ? (
-            <div className="flex h-full flex-col">
+            <div className="dv-st-final">
               <p className="dv-st-k">{c.kicker}</p>
               <h2 className="dv-st-title">Tu historia<br />en datos</h2>
-              <ul className="mt-[3cqh] grid gap-[1.6cqh]" data-noswipe="">
+              <ul data-noswipe="">
                 {facts.slice(0, 5).map((x, k) => <li key={x.l} className="dv-st-fact" style={{ animationDelay: `${120 + k * 110}ms` }}><b>{x.v}</b><span>{x.l}</span></li>)}
               </ul>
-              <div className="mt-auto grid gap-2 pt-4">
+              <div className="dv-st-actions">
                 <button type="button" className="dv-story-cta" onClick={() => png(true)}>📲 Compartir imagen (9:16)</button>
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" className="dv-story-cta ghost" onClick={() => png(false)}>⬇︎ Descargar</button>
                   <button type="button" className="dv-story-cta ghost" onClick={copy}>🔗 Copiar enlace</button>
                 </div>
                 <Link href={muniHref(code, name)} className="dv-story-cta ghost">Explora más: la ficha de {name} →</Link>
-                <span role="status" aria-live="polite" className="min-h-[1.2em] text-center text-[13px]">{msg}</span>
+                {msg ? <span role="status" aria-live="polite" className="text-center text-[13px]">{msg}</span> : null}
               </div>
             </div>
           ) : (
