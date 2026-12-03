@@ -48,7 +48,7 @@ export default async function PoblacionVaciado({ params }: Props) {
         </section>
       ) : <p className="card p-5 text-muted">Sin serie de padrón para {name}.</p>}
 
-      <div className="dv-stagger mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="dv-stagger dv-cards-sm mt-4">
         <Kpi size="md" icon="👥" label={`Población desde ${v?.years[iFirst] ?? 1996}`} value={p0 && p1 ? sg((p1 / p0 - 1) * 100) : "—"} unit="%" tone={p0 && p1 && p1 < p0 ? "danger" : "ok"} hint={p0 && p1 ? `${n0.format(p0)} → ${n0.format(p1)} hab.` : undefined} color="#f43f5e" />
         <Kpi size="md" icon="📉" label="Frente a su máximo" value={peak && p1 ? sg((p1 / peak - 1) * 100) : "—"} unit="%" hint={peak && v ? `máximo en ${v.years[v.pop.indexOf(peak)]}` : undefined} color="#fb7185" />
         <Kpi size="md" icon="⛽" label="Gasolineras hoy" value={n0.format(gas)} hint={p1 && gas ? `${n1.format((gas / p1) * 10000)} por 10.000 hab.` : gas ? undefined : `ninguna en el municipio (MITECO, ${F.fecha})`} color="#f59e0b" />

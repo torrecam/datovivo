@@ -59,7 +59,7 @@ export default async function ExplorarPage() {
     "/explorar/comunidades": panel ? { big: n2.format(panel.paro.latest.value), unit: "% de paro", cap: `en España (EPA, ${panel.paro.latest.label}); IPC ${n1.format(panel.ipc.latest.value)} % (${panel.ipc.latest.label})`, viz: { v: panel.paro.rows.map((r) => r.spain).filter((x): x is number => x != null), kind: "line" } } : { big: "19", unit: "comunidades y ciudades", cap: "" },
   };
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar" title="Explorar" highlight="España" lead="El país de un vistazo, sin elegir municipio." />
       <section aria-labelledby="mov-t" className="mb-10">
         <div className="mb-3 flex items-end justify-between gap-2"><h2 id="mov-t" className="dv-h2 flex items-center gap-2.5"><span className="dv-anim" style={{ "--c": "#f43f5e" } as React.CSSProperties} aria-hidden="true">▶</span>En movimiento</h2><span className="text-[13px] text-muted">{EXPLORAR.filter((e) => e.anim).length} gráficas animadas</span></div>
@@ -68,7 +68,7 @@ export default async function ExplorarPage() {
       {TOPICS.map((tp) => { const items = EXPLORAR.filter((e) => e.topic === tp); if (!items.length) return null; return (
         <section key={tp} aria-labelledby={`tp-${tp}`} className="mb-10">
           <h2 id={`tp-${tp}`} className="dv-h2 mb-3 text-[1.6rem]">{tp}</h2>
-          <ul className="dv-stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="dv-stagger dv-cards">
             {items.map((e) => { const f = facts[e.href]; return (
               <li key={e.href} className="dv-scrollin">
                 <Link href={e.href} className="dv-hub h-full min-h-[15rem]" style={{ "--c": e.color } as React.CSSProperties}>

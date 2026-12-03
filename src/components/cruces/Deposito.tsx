@@ -72,7 +72,7 @@ export function Deposito({ data }: { data: DepositoData }) {
         </label>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-live="polite" aria-busy={busy}>
+      <div className="dv-cards-sm mt-4" aria-live="polite" aria-busy={busy}>
         <Kpi icon="⛽" label={`Llenar ${liters} L en ${mf.provName} hoy`} value={provFill ? n2.format(provFill) : "—"} unit="€" delta={vs(P?.med, E.med, "España", { digits: 1 })} />
         <Kpi icon="🏷️" label={best ? `La más barata ${list.scope === "muni" ? `en ${mf.name}` : `de ${mf.provName}`}: ${best.r}` : "Sin gasolineras con este carburante"} value={best ? n2.format(best.v * liters) : "—"} unit="€"
           hint={best ? `${n3.format(best.v)} €/l` : undefined} />

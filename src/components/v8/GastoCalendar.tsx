@@ -44,7 +44,7 @@ export function GastoCalendar({ years }: { years: CalYear[] }) {
         <span>menos</span>{CAL_STEPS.map((s) => <i key={s.l} title={s.l} className="inline-block h-3 w-3 rounded-[3px]" style={{ background: s.c }} />)}<span>más</span>
         <span className="ml-2">100 = día medio de {Y.y}</span>
       </div>
-      <ol className="dv-stagger mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <ol className="dv-stagger dv-cards-sm mt-4">
         {Y.peaks.map((p, i) => (
           <li key={p.k} className="card dv-kpi relative p-3" style={{ "--c": col(p.v) } as React.CSSProperties}>
             <span className="text-[12px] font-bold text-muted">#{i + 1} · {fmtDay(p.k)}</span>

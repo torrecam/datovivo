@@ -24,7 +24,7 @@ export default async function Comparar({ params }: Props) {
           {twins.length ? (
             <>
               <p className="text-sm text-muted">Los de otras provincias que más se parecen a {name} en tamaño, renta, alquiler y paro.</p>
-              <ul className="mt-3 grid gap-3 md:grid-cols-3">
+              <ul className="dv-cards mt-3">
                 {twins.map((g) => (
                   <li key={g.code}>
                     <Link href={muniHref(g.code, g.r[0])} className="block h-full rounded-2xl border border-border bg-surface-2 p-4 no-underline hover:border-accent">
@@ -40,7 +40,7 @@ export default async function Comparar({ params }: Props) {
           ) : <p className="mt-1 text-sm text-muted">Hace falta alquiler, renta y paro publicados y al menos {n0.format(GEMELO_MIN_POP)} habitantes para buscar gemelos.</p>}
         </div>
         {reg ? (
-          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="dv-cards-sm mt-3">
             <Kpi size="md" icon="💰" label={`PIB por habitante · ${reg.n}`} value={n0.format((reg.v.pib / eu.eu.pib) * 100)} unit="% de la UE" />
             <Kpi size="md" icon="💼" label="Tasa de paro (EPA/Eurostat)" value={n1.format(reg.v.paro)} unit="%" delta={vs(reg.v.paro, eu.eu.paro, "la UE", { unit: "pp", digits: 1 })} />
             <Kpi size="md" icon="🎂" label="Edad mediana" value={n1.format(reg.v.edad)} unit="años" hint={`UE: ${n1.format(eu.eu.edad)}`} />

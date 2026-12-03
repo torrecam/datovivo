@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 export default function Page() {
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/comparar/europa" title="Tu región" highlight="en Europa" lead="Tu comunidad entre las regiones de la UE, y a cuál se parece más." />
       <HubTabs items={COMPARAR} current="/comparar/europa" label="Comparar" />
       <EuropaView />

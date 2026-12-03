@@ -15,7 +15,7 @@ export async function MigView({ p }: { p: string }) {
   const mx = Math.max(...ranked.map(([, v]) => Math.abs(v)));
   return (
     <>
-      <div className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="dv-stagger dv-cards-sm">
         <Kpi size="md" icon="➡️" label={`Llegan de otras provincias (${Y.y})`} value={n0.format(Y.tin)} hint={top ? `sobre todo de ${D.names[top[0]]} (${n0.format(top[1])})` : undefined} color="#22d3ee" />
         <Kpi size="md" icon="⬅️" label="Se van a otras provincias" value={n0.format(Y.tout)} hint={topOut ? `sobre todo a ${D.names[topOut[0]]} (${n0.format(topOut[1])})` : undefined} color="#818cf8" />
         <Kpi size="md" icon="⚖️" label={`Saldo ${D.years[0].y}–${Y.y}`} value={sg(sum)} tone={sum >= 0 ? "ok" : "danger"} hint={nets.map((x) => sg(x)).join(" · ")} color="#f43f5e" />
@@ -27,7 +27,7 @@ export async function MigView({ p }: { p: string }) {
       </section>
       <section className="card mt-4 p-4 sm:p-5">
         <h3 className="font-display text-lg font-bold">Las 52 provincias · saldo {Y.y}</h3>
-        <ol className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+        <ol className="dv-cards mt-3 gap-x-6 gap-y-1">
           {ranked.map(([c, v], i) => (
             <li key={c} className={`grid grid-cols-[1.6rem_minmax(0,8rem)_1fr_4rem] items-center gap-2 text-[13px] ${c === p ? "font-bold" : ""}`}>
               <span className="text-faint tabular-nums">{i + 1}</span><span className="truncate">{D.names[c]}</span>

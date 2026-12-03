@@ -4,6 +4,7 @@ import {
 } from "recharts";
 
 import { useEffect, useState } from "react";
+import { useElementSize } from "@/lib/use-element-size";
 
 /** Animar al montar salvo con «reducir movimiento» (en el servidor no se dibuja nada: ResponsiveContainer necesita medir). */
 function useAnim() {
@@ -23,9 +24,11 @@ export function CompareLineChart({
   unit?: string; decimals?: number; ariaLabel: string; height?: number; zeroLine?: boolean;
 }) {
   const f = nf(decimals); const anim = useAnim();
+  const [box, { w }] = useElementSize();
+  const h = Math.round(Math.min(560, Math.max(220, w ? Math.max(height, w * 0.28) : height)));
   return (
-    <figure role="img" aria-label={ariaLabel} className="w-full">
-      <div style={{ height }}>
+    <figure ref={box} role="img" aria-label={ariaLabel} className="w-full min-w-0">
+      <div style={{ height: h }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 16, bottom: 4, left: 0 }}>
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
@@ -48,9 +51,10 @@ export function CompareLineChart({
 
 export function ContributionBars({ data, ariaLabel }: { data: { name: string; rate: number; contribution: number }[]; ariaLabel: string }) {
   const f = nf(2); const anim = useAnim();
+  const [box, { w }] = useElementSize();
   return (
-    <figure role="img" aria-label={ariaLabel} className="w-full">
-      <div style={{ height: Math.max(320, data.length * 30) }}>
+    <figure ref={box} role="img" aria-label={ariaLabel} className="w-full min-w-0">
+      <div style={{ height: Math.max(320, data.length * 30, w ? Math.min(640, w * 0.2) : 0) }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, bottom: 4, left: 8 }}>
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />

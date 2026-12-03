@@ -92,7 +92,7 @@ export function Hipoteca({ data }: { data: HipotecaData }) {
       </div>
 
       {qNow && alqNow && now ? (
-        <section className="mt-4 grid gap-4 md:grid-cols-3" aria-live="polite" aria-label="Comparación con los datos más recientes">
+        <section className="dv-cards mt-4" aria-live="polite" aria-label="Comparación con los datos más recientes">
           <div className="card p-5">
             <p className="dv-eyebrow !text-muted">🔑 Cuota de una hipoteca nueva hoy</p>
             <p className="dv-bignum mt-2 text-5xl text-[var(--viz-warm)]">{eur(qNow)}<span className="text-lg font-normal text-muted">/mes</span></p>

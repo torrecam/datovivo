@@ -198,7 +198,7 @@ export function Pyramid({ data, variant = "full", projUntil }: Props) {
         {stats.g.map((c, i) => c > 0 ? <i key={i} className="block h-full" style={{ width: `${(c / stats.tot) * 100}%`, background: GENS[i].c }} title={`${GENS[i].k}: ${fM(c)}`} /> : null)}
       </div>
 
-      <div className={`mt-4 grid gap-3 ${variant === "hero" ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-2 lg:grid-cols-4"}`}>
+      <div className="dv-cards-sm mt-4">
         {[
           ["Población", fM(stats.tot), "personas a 1 de enero"],
           ["Edad media", `${f1(stats.mean)} años`, proj ? "proyección" : "calculada sobre la pirámide"],

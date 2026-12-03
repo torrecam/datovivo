@@ -1,5 +1,5 @@
 /** Wordmark Powstats: icono P+barras y «Pow» destacado con el degradado de marca. */
-export function BrandIcon({ className = "h-7 w-7" }: { className?: string }) {
+export function BrandIcon({ className = "h-6 w-6 sm:h-7 sm:w-7" }: { className?: string }) {
   return (
     <svg className={`dv-logo shrink-0 ${className}`} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
@@ -22,7 +22,7 @@ export function BrandIcon({ className = "h-7 w-7" }: { className?: string }) {
 
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display inline-flex items-center gap-2 text-xl font-bold tracking-tight text-text ${className}`}>
+    <span className={`font-display inline-flex items-center gap-1.5 text-[1.15rem] font-bold tracking-tight text-text sm:gap-2 sm:text-xl ${className}`}>
       <BrandIcon />
       <span className="leading-none">
         <span className="dv-grad">Pow</span>

@@ -43,7 +43,7 @@ export default async function PreciosGasto({ params }: Props) {
   return (
     <>
       <BlockHead id="precios" base={base} lead="Cuándo se compra: cada casilla, un día." />
-      <div className="dv-stagger grid gap-3 sm:grid-cols-3">
+      <div className="dv-stagger dv-cards">
         <Kpi size="md" icon="🏆" label={`Día récord de ${lastFull.y} en España`} value={`×${(rec.v / 100).toLocaleString("es-ES", { maximumFractionDigits: 1 })}`} hint={`${rec.name ?? ""} ${rec.k.slice(8)}/${rec.k.slice(5, 7)}: lo que vende un día medio, multiplicado`} color="#e11d48" />
         <Kpi size="md" icon="🛍️" label={`Black Friday ${lastFull.y}`} value={bf?.[1] != null ? `×${(bf[1] / 100).toLocaleString("es-ES", { maximumFractionDigits: 1 })}` : "—"} hint="frente al día medio del año" color="#f97316" />
         <Kpi size="md" icon="🎄" label={`${MES[hi][0].toUpperCase() + MES[hi].slice(1)} frente a ${MES[lo]} en ${ccaaName}`} value={sea ? pct((sea.idx[hi] / sea.idx[lo] - 1) * 100) : "—"} unit="%" hint={sea ? `ventas del comercio minorista, media ${sea.from}–${sea.to}` : "sin serie de la comunidad"} color="#f2b84b" />

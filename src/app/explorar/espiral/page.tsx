@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function Page() {
   const I = await getIpc();
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/espiral" title="La espiral de" highlight="los precios" lead="Cada vuelta, un año. Cuanto más lejos del centro, más suben los precios." />
       <HubTabs items={EXPLORAR} current="/explorar/espiral" label="Explorar España" />
       <section className="card dv-topline p-4 sm:p-5" style={{ "--c": "#f97316" } as React.CSSProperties}><Spiral s={I.s} /></section>

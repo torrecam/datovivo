@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const p = provParam((await searchParams).p);
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/reloj" title="El reloj" highlight="de la población" lead={`${p ? provinciaNames[p] : "España"}, ahora mismo.`} />
       <HubTabs items={EXPLORAR} current="/explorar/reloj" label="Explorar España" />
       <ProvSelect value={p} all="España" />

@@ -1,7 +1,7 @@
 /** Esqueleto de carga de las visualizaciones (se ve al navegar mientras llega la página). */
 export function VizSkeleton({ label, aside = false }: { label: string; aside?: boolean }) {
   return (
-    <div className="-mx-4 -mt-8 px-4 pt-8" role="status" aria-live="polite">
+    <div className="dv-pagehead pt-8" role="status" aria-live="polite">
       <span className="sr-only">Cargando {label}…</span>
       <div className="dv-skel h-3 w-40" />
       <div className="dv-skel mt-4 h-12 w-full max-w-3xl" />

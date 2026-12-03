@@ -46,7 +46,7 @@ export async function PanelView({ ccaa: ccaaParam }: { ccaa?: string }) {
 
       {!d ? <ErrorBox /> : (
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="dv-cards">
             <Stat icon="💼" label={`Tasa de paro · ${d.paro.latest.label}${d.paro.latest.provisional ? " (provisional)" : ""}`} value={`${fmt2(d.paro.latest.value)} %`}
               delta={d.isSpain ? null : vs(d.paro.latest.value, d.paro.latestEs.value, "España", { unit: "pp", digits: 1 })}
               hint={d.isSpain ? undefined : `España: ${fmt2(d.paro.latestEs.value)} %`} />

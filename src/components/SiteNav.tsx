@@ -28,7 +28,7 @@ export function SiteNav() {
       <Link href="/alertas" aria-label="Alertas por email" title="Alertas por email" aria-current={on("/alertas") ? "page" : undefined} className={`${ico} hidden md:inline-flex`}><span aria-hidden="true">🔔</span></Link>
       <Link href="/municipio" aria-label="Buscar municipio" title="Buscar municipio" className={`${ico} inline-flex md:hidden`}><span aria-hidden="true">⌕</span></Link>
       <Link href={pillHref} aria-current={pillOn ? "page" : undefined}
-        className={`inline-flex h-10 max-w-[13rem] shrink-0 items-center gap-2 rounded-full border-2 px-3.5 text-sm font-bold no-underline ${pillOn ? "border-accent bg-accent-soft text-text" : "border-accent text-text hover:bg-accent-soft"}`}>
+        className={`inline-flex h-10 max-w-[min(13rem,42vw)] min-w-0 items-center gap-2 rounded-full border-2 px-3.5 text-sm font-bold no-underline ${pillOn ? "border-accent bg-accent-soft text-text" : "border-accent text-text hover:bg-accent-soft"}`}>
         <i aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent" />
         <span className="truncate">{place ? place.n : "Tu municipio"}</span>
       </Link>

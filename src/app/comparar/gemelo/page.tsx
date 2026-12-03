@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const me = code ? row(code) : null;
   const tw = code ? gemelos(code, 6).map((g) => ({ ...row(g.code), sim: g.sim })) : [];
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/comparar/gemelo" title="Tu municipio" highlight="gemelo" lead="Los de otras provincias que más se le parecen en tamaño, renta, alquiler y paro." />
       <HubTabs items={COMPARAR} current="/comparar/gemelo" label="Comparar" />
       <div className="flex flex-wrap items-end gap-3"><MuniSearch current={me?.n ?? ""} path="/comparar/gemelo" label="Elige un municipio" />{me ? null : <MyPlaceLink to="/comparar/gemelo" className="dv-chip no-underline" />}</div>
@@ -37,7 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         tw.length ? (
           <section aria-labelledby="tw-t" className="mt-6">
             <h2 id="tw-t" className="font-display text-2xl font-bold">Gemelos de <Link href={muniHref(me.c, me.n)} className="text-accent">{me.n}</Link></h2>
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="dv-cards mt-3">
               {tw.map((t) => (
                 <li key={t.c}>
                   <Link href={muniHref(t.c, t.n)} className="card block h-full p-4 text-text no-underline hover:border-accent">

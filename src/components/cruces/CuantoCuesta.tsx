@@ -109,7 +109,7 @@ export function CuantoCuesta({ data }: { data: CuantoData }) {
         </section>
       </div>
 
-      <dl className="card mt-4 grid grid-cols-2 divide-border lg:grid-cols-4 [&>div]:p-4">
+      <dl className="card dv-cards-sm mt-4 divide-border [&>div]:p-4">
         <div><dt className="text-[12.5px] text-muted">Renta neta media por hogar ({data.rentaYear})</dt><dd className="dv-bignum text-2xl">{eur(rh)}<span className="text-sm font-normal text-muted"> /año</span></dd></div>
         <div><dt className="text-[12.5px] text-muted">Viviendas en alquiler declaradas ({data.rentYear})</dt><dd className="dv-bignum text-2xl">{viv ? n0.format(viv) : "—"}</dd></div>
         <div><dt className="text-[12.5px] text-muted">Valor tasado medio en {provName} ({t?.q ?? "—"})</dt><dd className="dv-bignum text-2xl">{t ? `${n0.format(t.v)} €/m²` : "—"}</dd></div>

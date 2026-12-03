@@ -5,7 +5,7 @@ const lk = "text-muted no-underline hover:text-accent hover:underline";
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-surface pb-4">
-      <div className="mx-auto max-w-6xl px-4 py-7 text-sm text-muted">
+      <div className="dv-shell py-7 text-sm text-muted">
         <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
           <Link className={lk} href="/municipio">📍 Tu municipio</Link>
           <Link className={lk} href="/explorar">Explorar España</Link>
@@ -16,7 +16,7 @@ export function SiteFooter() {
           <Link className={lk} href="/aviso-legal">Aviso legal y fuentes</Link>
           <Link className={lk} href="/privacidad">Privacidad</Link>
         </nav>
-        <p className="mt-5 border-t border-border pt-4 text-[13px]">
+        <p className="dv-measure mt-5 border-t border-border pt-4 text-[13px]">
           <b className="text-text">Powstats · sin fines comerciales.</b> Elaboración propia con datos extraídos del sitio web del INE:{" "}
           <a className="underline text-accent" href="https://www.ine.es" rel="noopener noreferrer">www.ine.es</a> y de los organismos citados en cada vista.
           Ninguno participa, patrocina ni avala esta web.

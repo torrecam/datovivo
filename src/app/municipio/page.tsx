@@ -22,7 +22,7 @@ export default async function MunicipioIndex({ searchParams }: { searchParams: P
   const big = Object.entries(R.munis).sort((a, b) => (b[1][2] ?? 0) - (a[1][2] ?? 0)).slice(0, 16);
   const suf = sub ? `/${sub}` : "";
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       {v ? <ForwardToPlace vista={v} /> : null}
       <PageHeader href="/municipio" title={block ? `${block.icon} ${tab ? tab.label : block.title}:` : "Tu municipio,"} highlight={block ? "elige tu municipio" : "en una ficha"}
         lead={block ? `Se abre en la ficha, en la pestaña ${block.title}.` : `${new Intl.NumberFormat("es-ES", { useGrouping: "always" }).format(Object.keys(R.munis).length)} municipios: vivienda, precios, trabajo, población y clima.`}>

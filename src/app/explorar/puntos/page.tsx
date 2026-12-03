@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const m = (await searchParams).m; const D = dotMapData(); const hl = m && /^\d{5}$/.test(m) && D.d.codes.includes(m) ? m : undefined;
   const R = getRadar(); const Y = D.d.years;
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/puntos" title="España," highlight="punto a punto" lead={`${n0.format(D.total)} municipios, de ${Y[0]} a ${Y.at(-1)}.`} />
       <HubTabs items={EXPLORAR} current="/explorar/puntos" label="Explorar España" />
       <Stage title={`Cada punto, un municipio${hl ? ` · ${R.munis[hl]?.[0]}` : ""}`} source={`INE, padrón ${Y[0]}–${Y.at(-1)} · Wikidata (CC0) · IGN (CC BY 4.0)`} color="#14b8a6" hero>

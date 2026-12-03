@@ -9,7 +9,7 @@ export function MonthHeat({ m, from, label }: { m: Record<string, number>; from:
   const mean = (y: number) => { const a = MES.map((_, i) => m[`${y}-${String(i + 1).padStart(2, "0")}`]).filter((x) => x != null) as number[]; return a.reduce((s, x) => s + x, 0) / a.length; };
   const C = 30, R = 18, L = 40, W = L + 12 * C, H = 16 + years.length * R;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="dv-wipe block h-auto w-full max-w-[640px]" role="img" aria-label={label}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="dv-wipe block h-auto w-full" role="img" aria-label={label}>
       {MES.map((t, i) => <text key={i} x={L + i * C + C / 2 - 2} y={11} fontSize="10" textAnchor="middle" fill="var(--faint)" fontFamily="ui-monospace,monospace">{t}</text>)}
       {years.map((y, r) => {
         const base = full(y) ? mean(y) : full(y - 1) ? mean(y - 1) : mean(y);

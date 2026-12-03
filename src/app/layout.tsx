@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="dv-body min-h-screen">
         <a href="#contenido" className="skip-link">Saltar al contenido</a>
         <SiteHeader />
-        <main id="contenido" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <main id="contenido" className="dv-shell py-[var(--dv-pad-y)]">{children}</main>
         <Motion />
         <SiteFooter />
       </body>

@@ -23,7 +23,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const L = D.years.length - 1;
   const ch = D.pts.filter((x) => x.rent[0] != null && x.rent[L] != null).map((x) => ({ x, d: (x.rent[L]! / x.rent[0]! - 1) * 100 })).sort((a, b) => b.d - a.d);
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/burbujas" title="Alquiler en" highlight="movimiento" lead={p ? `Municipios de ${provinciaNames[p]} con alquiler publicado.` : "Los municipios de 40.000 habitantes o más."} />
       <HubTabs items={EXPLORAR} current="/explorar/burbujas" label="Explorar España" />
       <ProvSelect value={p} all="España (≥40.000 hab.)" />

@@ -13,7 +13,7 @@ export function PageHeader({ href, title, highlight, lead, children, compact = f
         {s ? <><span aria-hidden="true">/</span>{s.href !== href ? <Link href={s.href} className="inline-flex items-center gap-1.5 text-muted no-underline hover:underline"><i aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />{s.title}</Link>
           : <span className="inline-flex items-center gap-1.5 text-muted"><i aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />{s.title}</span>}</> : null}
       </nav>
-      <h1 className={`dv-display mt-2 max-w-4xl ${compact ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>
+      <h1 className={`dv-display mt-2 ${compact ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>
         {title}{highlight ? <> <span className="dv-grad">{highlight}</span></> : null}
       </h1>
       <p className="dv-one mt-3">{lead}</p>

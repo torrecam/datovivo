@@ -34,14 +34,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const big = X.pts.filter((p) => p.vt1 >= 50 && (!prov || p.p === prov));
   const both = big.filter((p) => p.dv > 0 && p.dr > 0).length;
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/turismo" title="Huella del" highlight="turismo" lead="Pisos turísticos y alquiler, municipio a municipio." />
       <HubTabs items={EXPLORAR} current="/explorar/turismo" label="Explorar España" />
       <div className="mb-4"><AutoSelect name="p" label="Ámbito" value={prov}>
         <option value="">España</option>
         {Object.entries(provinciaNames).filter(([c]) => c !== "00").sort((a, b) => a[1].localeCompare(b[1], "es")).map(([c, n]) => <option key={c} value={c}>{n}</option>)}
       </AutoSelect></div>
-      <div className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="dv-stagger dv-cards-sm">
         <Kpi size="md" icon="🧳" label={`Viviendas turísticas · ${per(S.periods[iL])}`} value={n0.format(total)} hint={prov ? provinciaNames[prov] : "España"} color="#ec4899" />
         <Kpi size="md" icon="🔗" label={`¿Suben juntos? España (${n0.format(X.pts.filter((p) => p.vt1 >= 50).length)} municipios)`} value={X.rho.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} hint="correlación de rangos: 0 = sin relación" color="#a78bfa" />
         <Kpi size="md" icon="↗️" label="Suben las dos" value={big.length ? `${n0.format((both / big.length) * 100)}` : "—"} unit="%" hint={`de ${n0.format(big.length)} municipios con ≥50: más pisos turísticos y alquiler más caro`} color="#f43f5e" />

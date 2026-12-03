@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 export default function Page() {
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/calor" title="Más calor," highlight="más mayores" lead="Los días de 35 °C se han multiplicado desde 1961. ¿Dónde coincide con más mayores?" />
       <HubTabs items={EXPLORAR} current="/explorar/calor" label="Explorar España" />
       <CalorView />

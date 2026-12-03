@@ -22,7 +22,7 @@ export function Huella({ axes, me, others }: { axes: string[]; me: HuellaSet; ot
   const poly = (vals: number[]) => vals.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(",")).join(" ");
   return (
     <div className="grid items-center gap-4 md:grid-cols-[1fr_17rem]">
-      <svg viewBox="-125 -4 650 408" className="mx-auto block h-auto w-full max-w-[620px]" role="img" aria-label={`Huella de ${me.n} frente a ${target.n}: ${axes.map((a, i) => `${a} ${me.v[i] ?? "sin dato"}`).join("; ")} (percentiles)`}>
+      <svg viewBox="-125 -4 650 408" className="mx-auto block h-auto w-full max-h-[min(78vh,40rem)]" role="img" aria-label={`Huella de ${me.n} frente a ${target.n}: ${axes.map((a, i) => `${a} ${me.v[i] ?? "sin dato"}`).join("; ")} (percentiles)`}>
         {[25, 50, 75, 100].map((r) => <polygon key={r} points={poly(axes.map(() => r))} fill="none" stroke={r === 50 ? "var(--faint)" : "var(--border)"} strokeDasharray={r === 50 ? "4 4" : undefined} />)}
         {axes.map((a, i) => { const [x, y] = pt(i, 100); const [lx, ly] = pt(i, 122); return <g key={a}><line x1={C} y1={C} x2={x} y2={y} stroke="var(--border)" /><text x={lx} y={ly + 4} textAnchor={Math.abs(lx - C) < 10 ? "middle" : lx > C ? "start" : "end"} fontSize="12.5" fill="var(--muted)">{a}</text></g>; })}
         <polygon points={poly(cmp)} fill="var(--series-b)" fillOpacity={0.14} stroke="var(--series-b)" strokeWidth={2} strokeDasharray="5 4" />

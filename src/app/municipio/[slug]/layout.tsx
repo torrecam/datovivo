@@ -22,7 +22,7 @@ export default async function FichaLayout({ children, params }: { children: Reac
   const { R, V, K, F, tas, eur, eu, e, t } = f; const L = f.L;
   const base = muniHref(p.code, p.name);
   return (
-    <div className="dv-mesh -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-mesh dv-pagehead pt-8">
       <RememberPlace m={p.code} n={p.name} />
       <header>
         <nav aria-label="Estás en" className="dv-eyebrow flex flex-wrap items-center gap-2">

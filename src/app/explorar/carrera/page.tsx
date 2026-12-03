@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const gain = [...D.items].filter((x) => x.v[0] > 0).sort((a, b) => b.v[L] / b.v[0] - a.v[L] / a.v[0]);
   const top = gain[0], low = gain.at(-1);
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/carrera" title="La" highlight="carrera" lead={p ? `Los municipios de ${provinciaNames[p]}, año a año.` : "Las 52 provincias, año a año desde 1996."} />
       <HubTabs items={EXPLORAR} current="/explorar/carrera" label="Explorar España" />
       <ProvSelect value={p} all="España (provincias)" />

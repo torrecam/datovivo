@@ -23,7 +23,7 @@ export default async function Vivienda({ params }: Props) {
       {bub.pts.length >= 3 ? <Stage title={`Alquiler en movimiento · ${provName}`} source={`MIVAU (SERPAVI) · INE (padrón), ${bub.years[0]}–${bub.years.at(-1)}`} color="#6366f1" hero className="mb-5"><Bubbles years={bub.years} pts={bub.pts} hl={inBub ? code : undefined} label={`Habitantes y alquiler de los municipios de ${provName}`} />{inBub ? null : <p className="mt-2 text-[13px] text-muted">{name} no tiene alquiler publicado todos los años; se muestran los municipios de su provincia.</p>}</Stage> : null}
       {viv && inc ? (
           <div className="card p-5">
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="dv-cards">
               <Kpi size="md" label="El alquiler se lleva" value={n1.format((viv[3] / inc) * 100)} unit="% de los ingresos" tone={viv[3] / inc < 0.25 ? "ok" : viv[3] / inc < 0.3 ? "warn" : "danger"} />
               <Kpi size="md" label="La mitad de los contratos, entre" value={viv[4] && viv[5] ? `${n0.format(viv[4])}–${n0.format(viv[5])}` : "—"} unit="€/mes" />
               <Kpi size="md" label="Entrada y gastos para comprar" value={price ? n0.format((price * (SUPUESTOS_BASE.entrada + SUPUESTOS_BASE.gastos)) / 100) : "—"} unit="€" hint={price ? `vivienda de unos ${n0.format(price)} €` : undefined} />

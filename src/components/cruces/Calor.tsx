@@ -33,7 +33,7 @@ export function Calor({ data }: { data: CalorProps }) {
         <ProvincePicker label="Tu provincia" options={Object.keys(data.prov).map((c) => ({ code: c, name: data.names[c] ?? c }))} value={sel} onChange={setSel} size="lg" accent="#f43f5e" className="min-w-[16rem]" />
         <span className="dv-chip">🗓️ {data.first}-1990 frente a {data.last - 29}-{data.last}</span>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-live="polite">
+      <div className="dv-cards-sm mt-4" aria-live="polite">
         <Kpi icon="🌡️" label={`Días de 35 °C o más al año en ${x.cap}`} value={n1.format(x.d35b)} unit={`antes ${n1.format(x.d35a)}`} delta={{ text: `${gain >= 0 ? "+" : "−"}${n1.format(Math.abs(gain))} días`, dir: gain > 0 ? "up" : gain < 0 ? "down" : "eq", good: gain > 0 ? false : null }} />
         <Kpi icon="🌙" label="Noches tropicales (mínima ≥ 20 °C)" value={n1.format(x.n20b)} unit={`antes ${n1.format(x.n20a)}`} delta={{ text: `${x.n20b - x.n20a >= 0 ? "+" : "−"}${n1.format(Math.abs(x.n20b - x.n20a))} al año`, dir: x.n20b > x.n20a ? "up" : "down", good: x.n20b > x.n20a ? false : null }} />
         <Kpi icon="👵" label={`Tienen 65 años o más en ${data.names[sel]}`} value={x.pct65 != null ? n1.format(x.pct65) : "—"} unit="%"
@@ -84,7 +84,7 @@ export function Calor({ data }: { data: CalorProps }) {
       <section className="card mt-4 p-4 sm:p-5" aria-labelledby="cl-rk">
         <h2 id="cl-rk" className="font-display text-xl font-bold tracking-tight">Mayores expuestos</h2>
         <p className="text-sm text-muted">Personas de 80 años o más × días de 35 °C al año ({data.last - 29}-{data.last}).</p>
-        <ol className="mt-3 grid gap-x-8 sm:grid-cols-2">
+        <ol className="dv-cards mt-3 gap-x-8">
           {expo.slice(0, 10).map((e, i) => (
             <li key={e.c} className="grid grid-cols-[1.5rem_minmax(0,8rem)_1fr_4rem] items-center gap-2 border-t border-border py-1.5 text-[14px]">
               <span className="text-faint tabular-nums">{i + 1}</span>

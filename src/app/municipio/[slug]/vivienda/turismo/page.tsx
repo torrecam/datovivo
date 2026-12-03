@@ -37,7 +37,7 @@ export default async function ViviendaTurismo({ params }: Props) {
       <BlockHead id="vivienda" base={base} lead="Pisos turísticos y alquiler: ¿suben juntos?" />
       {t && lastI >= 0 ? (
         <>
-          <div className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="dv-stagger dv-cards-sm">
             <Kpi size="md" icon="🧳" label={`Viviendas turísticas (${per(t.periods[lastI])})`} value={n0.format(t.vt[lastI]!)} hint={firstI >= 0 && firstI !== lastI ? `${sg((t.vt[lastI]! / t.vt[firstI]! - 1) * 100)} % desde ${per(t.periods[firstI])}` : undefined} color="#f43f5e" />
             <Kpi size="md" icon="🏘️" label="De cada 100 viviendas" value={t.pct[t.pct.findLastIndex((v) => v != null)] != null ? n2.format(t.pct[t.pct.findLastIndex((v) => v != null)]!) : "—"} unit="%" hint={myRank >= 0 ? `puesto ${myRank + 1} de ${rankProv.length} en ${provName}` : undefined} color="#f43f5e" />
             <Kpi size="md" icon="🔑" label={`Alquiler ${X.ry0}→${X.ry1}`} value={me ? sg(me.dr) : "—"} unit="%" hint={hist?.[X.ry1] ? `${n0.format(hist[X.ry1])} €/mes en ${X.ry1}` : "sin dato SERPAVI"} color="#2dd4bf" />

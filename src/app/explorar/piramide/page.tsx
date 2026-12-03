@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 export default function Page() {
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/piramide" title="La pirámide del tiempo:" highlight="un país que se da la vuelta" lead="Pulsa ▶ Reproducir y mira subir a los baby boomers." />
       <HubTabs items={EXPLORAR} current="/explorar/piramide" label="Explorar España" />
       <PiramideView />

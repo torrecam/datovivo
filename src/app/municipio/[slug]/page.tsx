@@ -23,7 +23,7 @@ export default async function Resumen({ params }: Props) {
   return (
     <>
       {life.length ? <Stage title={`La línea de vida de ${name}`} source="INE (padrón, DIRCE) · MIVAU (SERPAVI) · SEPE" color="#14b8a6" hero className="mb-6"><LifeLine chapters={life} grid /></Stage> : null}
-      <section aria-label="Resumen" className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <section aria-label="Resumen" className="dv-stagger dv-cards-sm">
         <Kpi color={COL.casa} icon="🏠" label="Alquiler mediano" value={viv ? n0.format(viv[3]) : "—"} unit={viv ? "€/mes" : undefined} href={`${base}/vivienda`}
           delta={viv ? vs(viv[3], esRent, "la mediana") : null} hint={viv && inc ? `${n1.format((viv[3] / inc) * 100)} % de lo que ingresa un hogar` : "SERPAVI no publica dato aquí"} />
         <Kpi color={COL.casa} icon="🔑" label="Hipoteca nueva" value={q ? n0.format(q) : "—"} unit={q ? "€/mes" : undefined} href={`${base}/vivienda`}
@@ -44,7 +44,7 @@ export default async function Resumen({ params }: Props) {
       </section>
       <nav aria-label="Más de la ficha" className="dv-reveal mt-8">
         <h2 className="text-[13px] font-bold uppercase tracking-wider text-muted">Sigue explorando {name}</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="dv-cards mt-3">
           {BLOCKS.filter((b) => b.id !== "resumen").map((b) => (
             <li key={b.id} className="min-w-0">
               <Link href={`${base}/${b.id}`} className="card dv-kpi dv-lift flex items-center gap-3 p-3.5 text-text no-underline" style={{ "--c": b.color } as React.CSSProperties}>

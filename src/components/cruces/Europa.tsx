@@ -84,7 +84,7 @@ export function Europa({ data }: { data: EuropaData }) {
       <section className="card mt-6 p-5" aria-labelledby="eu-tw">
         <h2 id="eu-tw" className="font-display text-xl font-bold tracking-tight">Las regiones gemelas de {me.n}</h2>
         <p className="mt-1 text-sm text-muted">Las regiones de otros países más parecidas en los cinco indicadores. Entre paréntesis, {me.n}.</p>
-        <ul className="mt-3 grid gap-3 md:grid-cols-3">
+        <ul className="dv-cards mt-3">
           {twins.map(({ r, d }) => (
             <li key={r.c} className="rounded-2xl border border-border bg-surface-2 p-4">
               <span className="font-mono text-[12px] text-muted">{CN[r.c.slice(0, 2)]} · {r.c} · parecido {Math.round(100 / (1 + d))} %</span>

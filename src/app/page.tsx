@@ -37,7 +37,7 @@ export default async function Home() {
 
   return (
     <div className="space-y-14">
-      <section className="dv-glow -mx-4 -mt-8 px-4 pb-2 pt-12 text-center" aria-labelledby="hero-t">
+      <section className="dv-glow dv-pagehead pb-2 pt-12 text-center" aria-labelledby="hero-t">
         <p className="dv-eyebrow">{n0.format(total)} municipios · datos oficiales</p>
         <h1 id="hero-t" className="dv-display mt-3 text-[3.4rem] leading-[.95] sm:text-8xl">¿Dónde <span className="dv-grad dv-grad-anim">vives</span>?</h1>
         <p className="dv-one mx-auto mt-4">Una búsqueda, una ficha: vivienda, precios, trabajo, población y clima.</p>
@@ -62,7 +62,7 @@ export default async function Home() {
           <h2 id="hoy-t" className="dv-h2">Hoy en los datos</h2>
           <p className="text-sm capitalize-first text-muted">{today} · último dato publicado</p>
         </div>
-        <ul className="dv-stagger mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="dv-stagger dv-cards mt-5">
           {hoy.map((c) => (
             <li key={c.id}>
               <Link href={c.href} className="card dv-kpi dv-lift dv-topline flex h-full flex-col p-5 text-text no-underline" style={{ "--c": c.color } as React.CSSProperties}>
@@ -82,7 +82,7 @@ export default async function Home() {
       <section aria-labelledby="ficha-t">
         <h2 id="ficha-t" className="dv-h2">Lo que verás en tu ficha</h2>
         <p className="mt-1 text-[15px] text-muted">Ejemplo real: <Link href={ex} className="font-semibold text-accent">{name} →</Link></p>
-        <ul className="dv-reveal mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <ul className="dv-reveal dv-cards-sm mt-5">
           {preview.map((p) => (
             <li key={p.b.id}>
               <Link href={p.b.id === "resumen" ? ex : `${ex}/${p.b.id}`} className="card dv-kpi dv-lift dv-topline block h-full p-4 text-text no-underline" style={{ "--c": p.b.color } as React.CSSProperties}>

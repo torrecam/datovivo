@@ -15,7 +15,7 @@ export default async function Poblacion({ params }: Props) {
     <>
       <BlockHead id="poblacion" base={base} lead="Cuántos son y cuántos años tienen." />
       <div className="mb-5"><RelojView p={code.slice(0, 2)} hero sources={false} /></div>
-          <div className="dv-stagger grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <div className="dv-stagger dv-cards-sm">
             <Kpi size="md" icon="👥" label={`Habitantes (${R.pobYear})`} value={pop ? n0.format(pop) : "—"} />
             <Kpi size="md" icon="👵" label={`65 o más en ${provName}`} value={k?.pct65 != null ? n1.format(k.pct65) : "—"} unit="%" />
             <Kpi size="md" icon="🧓" label={`80 o más en ${provName}`} value={k ? n0.format(k.pop80) : "—"} unit="personas" />

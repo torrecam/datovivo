@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 export default function Page() {
   return (
-    <div className="dv-glow -mx-4 -mt-8 px-4 pt-8">
+    <div className="dv-glow dv-pagehead pt-8">
       <PageHeader href="/explorar/mapa" title="España se mueve:" highlight="medio siglo, provincia a provincia" lead="Elige un indicador y pulsa ▶ Reproducir." />
       <HubTabs items={EXPLORAR} current="/explorar/mapa" label="Explorar España" />
       <MapaView />
