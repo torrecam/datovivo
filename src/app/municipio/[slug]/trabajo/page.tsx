@@ -1,4 +1,5 @@
 import { fichaMeta, loadFicha, resolve, type SlugParams, n0, n2, cnt, ok } from "@/lib/ficha-ctx";
+import { Fold } from "@/components/Fold";
 import { BlockHead } from "@/components/ficha/BlockHead";
 import Link from "next/link";
 import { AnimLines } from "@/components/v10/AnimLines";
@@ -25,7 +26,7 @@ export default async function Trabajo({ params }: Props) {
     <>
       <BlockHead id="trabajo" base={base} lead="Paro registrado y a qué se dedicaban." />
       <div className="mb-5"><EmpleoView p={prov} hero sources={false} /></div>
-        <div className="card p-5">
+        <Fold title={`Paro registrado en ${name}: ${cnt(last)} personas · mes a mes, por edad y sector`}>
           <p className="text-[15px]"><b className="dv-bignum text-2xl">{cnt(last)}</b> parados registrados en {monthLabel(R.months[L])} · <b>{per100 != null ? n2.format(per100) : "—"}</b> por 100 habitantes (provincia {provPer100 != null ? n2.format(provPer100) : "—"}, España {n2.format(esPer100)})</p>
           <div className="mt-3"><AnimLines labels={R.months.map((mo) => monthShort(mo))} base={100} digits={1} label={`Paro registrado en ${name}, ${provName} y España, índice base 100`}
             series={[{ name, color: "#3b82f6", v: R.months.map((_, i) => idx(paro, i)) }, ...(P ? [{ name: provName, color: "#a78bfa", v: R.months.map((_, i) => idx(P.paro, i)), dashed: true }] : []), { name: "España", color: "#f59e0b", v: R.months.map((_, i) => idx(R.es.paro, i)), dashed: true }]} /></div>
@@ -39,7 +40,7 @@ export default async function Trabajo({ params }: Props) {
           ) : null}
           <p className="mt-3 text-sm font-semibold"><Link href={`/explorar/comunidades?ccaa=${PROV_CCAA[prov] ?? "00"}`} className="text-accent">Tasa de paro (EPA), IPC y población de tu comunidad →</Link></p>
           <How>Índice base 100 = {firstOk >= 0 ? monthLabel(R.months[firstOk]) : "primer mes"}. Paro registrado del SEPE (demandantes inscritos el último día del mes), no la tasa de paro de la EPA. «Por 100 habitantes» usa toda la población empadronada. El SEPE oculta los valores menores de 5 («&lt;5»).</How>
-        </div>
+        </Fold>
       <CrossSource sources={[{ key: "ine", name: "Encuesta de Población Activa: ocupados por sector económico y provincia (tabla 65354)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=65354", period: `${E.q[0]} a ${E.q.at(-1)}`, fetchedAt: E.fetchedAt, live: E.live }]} notes={["El río del empleo es de la provincia (la EPA no da cifras municipales); el paro registrado sí es del municipio."]} />
     </>
   );

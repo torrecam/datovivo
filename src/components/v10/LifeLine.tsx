@@ -49,6 +49,6 @@ function ChapterView({ c, i, dot }: { c: Chapter; i: number; dot: boolean }) {
 }
 
 /** Línea de vida de un municipio: capítulos que se dibujan a medida que bajas (scrollytelling). */
-export function LifeLine({ chapters, grid = false }: { chapters: Chapter[]; grid?: boolean }) {
-  return <ol className={grid ? "grid gap-4 xl:grid-cols-2" : "relative space-y-4 sm:ml-6 sm:border-l sm:border-dashed sm:border-border sm:pl-5"}>{chapters.map((c, i) => <ChapterView key={c.key} c={c} i={i} dot={!grid} />)}</ol>;
+export function LifeLine({ chapters, grid = false, start = 0 }: { chapters: Chapter[]; grid?: boolean; start?: number }) {
+  return <ol className={grid ? "grid gap-4 xl:grid-cols-2" : "relative space-y-4 sm:ml-6 sm:border-l sm:border-dashed sm:border-border sm:pl-5"}>{chapters.map((c, i) => <ChapterView key={c.key} c={c} i={i + start} dot={!grid} />)}</ol>;
 }

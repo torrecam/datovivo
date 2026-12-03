@@ -1,4 +1,5 @@
 import { fichaMeta, loadFicha, resolve, type SlugParams, n0, n3 } from "@/lib/ficha-ctx";
+import { Fold } from "@/components/Fold";
 import { BlockHead } from "@/components/ficha/BlockHead";
 import { Kpi, How } from "@/components/ui";
 import { Stage } from "@/components/v10/Stage";
@@ -18,6 +19,7 @@ export default async function Precios({ params }: Props) {
     <>
       <BlockHead id="precios" base={base} lead="Lo que cuesta el día a día aquí." />
       <Stage title="La espiral de los precios · España" source={`INE, IPC general, tasa anual (serie IPC290750), ${ipc.s[0][0].slice(0, 4)}–${ipc.s.at(-1)![0].slice(0, 4)}`} color="#f59e0b" hero className="mb-5"><Spiral s={ipc.s} /></Stage>
+          <Fold title="Ver renta, carburantes y las gasolineras más baratas">
           <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.2fr]">
             <div className="grid grid-cols-2 gap-3">
               <Kpi size="md" icon="💶" label={`Renta neta por hogar (${V.rentaYear})`} value={viv ? n0.format(viv[8]) : "—"} unit="€" />
@@ -35,6 +37,7 @@ export default async function Precios({ params }: Props) {
               <How>Precios publicados por las gasolineras en el MITECO ({F.fecha}). Se cruzan con el municipio por su nombre; si no hay ninguna, se muestra la provincia.</How>
             </div>
           </div>
+          </Fold>
     </>
   );
 }
