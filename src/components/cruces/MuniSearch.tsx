@@ -6,7 +6,7 @@ import { muniHref, setPlace } from "@/lib/place";
 export type Item = { code: string; name: string; prov: string };
 /** Buscador de municipio (combobox WAI-ARIA) con sugerencias desde /api/municipios; al elegir, navega a `${path}?m=`. */
 /** `vista`: abre esa pantalla de la ficha (p. ej. «vivienda/comprar»). `keepTab`: dentro de la ficha, conserva la pestaña actual. */
-export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista, keepTab, remember = true, autoFocus = false }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string; keepTab?: boolean; remember?: boolean; autoFocus?: boolean }) {
+export function MuniSearch({ current, path = "/municipio", label = "Busca tu municipio", onPick, vista, keepTab, remember = true, autoFocus = false, compact = false }: { current: string; path?: string; label?: string; onPick?: (it: Item) => void; vista?: string; keepTab?: boolean; remember?: boolean; autoFocus?: boolean; compact?: boolean }) {
   const id = useId(); const router = useRouter(); const pathname = usePathname();
   const [q, setQ] = useState(current); const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState(false); const [active, setActive] = useState(0); const [busy, setBusy] = useState(false);
@@ -32,7 +32,7 @@ export function MuniSearch({ current, path = "/municipio", label = "Busca tu mun
       <label htmlFor={`${id}-i`} className="mb-1 block text-sm text-muted">{label}</label>
       <input id={`${id}-i`} type="text" role="combobox" aria-expanded={open && items.length > 0} aria-controls={`${id}-l`} aria-autocomplete="list" autoFocus={autoFocus}
         aria-activedescendant={open && items[active] ? `${id}-o-${items[active].code}` : undefined} autoComplete="off" spellCheck={false}
-        className="dv-field dv-search font-display text-lg font-bold sm:text-2xl"
+        className={`dv-field dv-search font-display font-bold ${compact ? "text-base sm:text-lg" : "text-lg sm:text-2xl"}`}
         value={q} placeholder="Logroño, Vigo, Albacete…"
         onFocus={(e) => { e.currentTarget.select(); setOpen(true); }} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
